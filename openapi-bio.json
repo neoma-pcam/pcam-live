@@ -12,8 +12,8 @@
   },
   "servers": [
     {
-      "url": "https://api.neoma-pcam.com",
-      "description": "Production Edge Gateway"
+      "url": "https://bio.neoma-pcam.com",
+      "description": "Production Bio Enclave Gateway"
     },
     {
       "url": "http://localhost:8000",

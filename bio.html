@@ -374,8 +374,8 @@
         <div class="subtitle">Sub-0.02ms Room-Temperature Physical Silicon Co-Processor for In Silico R&D (5 Domains)</div>
 
         <div class="badges">
-            <a href="https://api.neoma-pcam.com/bio/docs" class="badge badge-emerald" target="_blank">Bio Swagger Docs (/bio/docs)</a>
-            <a href="https://api.neoma-pcam.com/bio/openapi.json" class="badge badge-blue" target="_blank">Bio OpenAPI JSON</a>
+            <a href="https://bio.neoma-pcam.com/bio/docs" class="badge badge-emerald" target="_blank">Bio Swagger Docs (/bio/docs)</a>
+            <a href="https://bio.neoma-pcam.com/bio/openapi.json" class="badge badge-blue" target="_blank">Bio OpenAPI JSON</a>
             <span class="badge badge-emerald">ZERO-PHI / ZERO-PII CERTIFIED</span>
             <span class="badge badge-purple">Azure Marketplace & Biopharma R&D</span>
             <a href="https://github.com/neoma-pcam/pcam-live" class="badge badge-dark" target="_blank">GitHub Repository</a>
@@ -649,7 +649,7 @@ async function callBioEndpoint(type) {
     const preEl = document.getElementById('result-' + type);
     preEl.textContent = 'Submitting state vector to NEOMA Silicon Enclave...';
     
-    let url = 'https://api.neoma-pcam.com';
+    let url = 'https://bio.neoma-pcam.com';
     let path = '';
     let body = {};
     

@@ -39,7 +39,7 @@ Connect **Claude Desktop, Cursor, Windsurf, n8n, or any MCP-compatible AI agent*
 [![Live Console (Physical 12D)](https://img.shields.io/badge/Live_Console_(Physical_12D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
 [![Bio-Homeostasis (Life Science 5D)](https://img.shields.io/badge/Bio--Homeostasis_(Life_Science_5D)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
 [![Physical Swagger Docs](https://img.shields.io/badge/Physical_Swagger_(12D)-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
-[![Bio Swagger Docs](https://img.shields.io/badge/Bio_Swagger_(5D)-8b5cf6?style=for-the-badge)](https://api.neoma-pcam.com/bio/docs)
+[![Bio Swagger Docs](https://img.shields.io/badge/Bio_Swagger_(5D)-8b5cf6?style=for-the-badge)](https://bio.neoma-pcam.com/bio/docs)
 [![AWS Marketplace](https://img.shields.io/badge/AWS_Marketplace-SaaS_Ready-FF9900?style=for-the-badge)](https://api.neoma-pcam.com/aws-marketplace/register)
 [![Azure Marketplace](https://img.shields.io/badge/Azure_Marketplace-Bio_R%26D_Ready-0078D4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
 [![dimod BQM Compatible](https://img.shields.io/badge/Interface-dimod%20BQM%20Compatible-00d2ff)](https://github.com/neoma-pcam/pcam-live/tree/main/pcam-sampler)
@@ -90,7 +90,7 @@ Exclusively engineered for high-throughput industrial and physical control syste
 
 ### 🧬 Part 2: Bio-Medical Homeostasis & Life Science API (Track B — 5 Domains)
 Strictly engineered for **non-clinical in silico research, physiological digital twins, and bioprocess control**.
-* **Interactive Bio Swagger UI:** 👉 [https://api.neoma-pcam.com/bio/docs](https://api.neoma-pcam.com/bio/docs)
+* **Interactive Bio Swagger UI:** 👉 [https://bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs)
 * **Static Bio OpenAPI Schema:** 👉 [`openapi-bio.json`](openapi-bio.json)
 * **Dedicated Bio Landing Page:** 👉 [`bio.html`](bio.html)
 * **Regulatory Compliance:** Every response carries mandatory compliance headers:
