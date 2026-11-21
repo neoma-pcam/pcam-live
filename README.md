@@ -98,13 +98,13 @@ Strictly engineered for **non-clinical in silico research, physiological digital
   - `phi_retention`: `"ZERO_PII_SCALAR_ONLY"`
 * **Authentication:** Isolated `RAPIDAPI_BIO_SECRET` / `x-neoma-bio-api-key` / `x-neoma-api-key`.
 
-| Bio Domain | Route Path | Life Science & Bioprocess Focus | Output Attestation |
+| Bio Domain | Domain Name | Route Path | Master Example Request JSON |
 | :---: | :--- | :--- | :--- |
-| **B1** | `POST /v1/bio/rehab-homeostasis` | Rehabilitation Exoskeleton EMG Tremor Damping | `emg_shock_damping_ratio`, `tremor_phase_stabilization_coeff` |
-| **B2** | `POST /v1/bio/physiological-twin` | Cardiac & Neural Physiological Digital Twin | `cardiac_neural_phase_convergence`, `twin_homeostasis_index` |
-| **B3** | `POST /v1/bio/prognostic-synthesis` | Physics-Bounded Synthetic Longitudinal Trajectory | `synthetic_biotarget_trajectory`, `physical_boundary_conformance` |
-| **B4** | `POST /v1/pharma/predict` | Bioreactor Hydrodynamic Kinematics & Culture Stability | Fluid Shear Stress Damping, Dissolved $O_2$ Equilibrium |
-| **B5** | `POST /v1/chemistry/predict` | Continuous Flow Reactor Precision Synthesis | Exothermic Runaway Damping, Catalyst Stabilization |
+| **B1** | **Neuromuscular Rehabilitation** | `POST /v1/bio/rehab-homeostasis` | `{"state_scalars": [0.64, 0.28, -0.35, 0.72], "context_id": "exo-emg-tremor-sim-01", "target_damping": 1.05}` |
+| **B2** | **Physiological Digital Twin** | `POST /v1/bio/physiological-twin` | `{"state_scalars": [0.58, -0.22, 0.41, 0.67], "context_id": "cardiac-neural-twin-01", "target_damping": 1.08}` |
+| **B3** | **Prognostic Bio-Trajectory** | `POST /v1/bio/prognostic-synthesis` | `{"state_scalars": [0.71, 0.34, -0.19, 0.83], "context_id": "zero-phi-trajectory-sim-01", "target_damping": 1.06}` |
+| **B4** | **Bioreactor Kinematics** | `POST /v1/pharma/predict` | `{"flux_potential_v": 0.64, "gradient_velocity": 610.0, "gradient_acceleration": 18500.0, "active_strain": 1.45}` |
+| **B5** | **Precision Synthesis** | `POST /v1/chemistry/predict` | `{"flux_potential_v": 0.78, "gradient_velocity": 820.0, "gradient_acceleration": 24000.0, "active_strain": 1.72}` |
 
 
 

@@ -430,34 +430,42 @@
             <h2 style="font-size: 1.4rem; margin-bottom: 1rem; color: #f8fafc;">Bio-Medical & Precision Chemistry Domains (5 Endpoints)</h2>
 
             <div class="tabs-header">
-                <button class="tab-btn active" onclick="switchBioTab('rehab')">1. Rehab Exoskeleton</button>
-                <button class="tab-btn" onclick="switchBioTab('twin')">2. Physiological Twin</button>
-                <button class="tab-btn" onclick="switchBioTab('prognostic')">3. Prognostic Synthesis</button>
-                <button class="tab-btn" onclick="switchBioTab('pharma')">4. Bioreactor Kinematics</button>
-                <button class="tab-btn" onclick="switchBioTab('chemistry')">5. Precision Chemistry</button>
+                <button class="tab-btn active" onclick="switchBioTab('rehab')">B1 | Neuromuscular Rehabilitation</button>
+                <button class="tab-btn" onclick="switchBioTab('twin')">B2 | Physiological Digital Twin</button>
+                <button class="tab-btn" onclick="switchBioTab('prognostic')">B3 | Prognostic Bio-Trajectory</button>
+                <button class="tab-btn" onclick="switchBioTab('pharma')">B4 | Bioreactor Kinematics</button>
+                <button class="tab-btn" onclick="switchBioTab('chemistry')">B5 | Precision Synthesis</button>
             </div>
 
             <!-- Tab 1: Rehab Exoskeleton -->
             <div id="tab-rehab" class="tab-pane active">
                 <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>POST /v1/bio/rehab-homeostasis:</strong> Sub-0.02ms neuromuscular tremor damping & involuntary mechanical compliance stabilizer for robotic prosthetics and rehabilitation exoskeletons.
+                    <strong>B1 | POST /v1/bio/rehab-homeostasis:</strong> Neuromuscular Rehabilitation tremor damping & involuntary mechanical compliance stabilizer for robotic prosthetics and rehabilitation exoskeletons.
                 </p>
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>EMG Channel 1 (Biceps, 0-1):</label>
-                        <input type="number" id="rehab-s0" value="0.35" step="0.01">
+                        <label>State Scalar [0]:</label>
+                        <input type="number" id="rehab-s0" value="0.64" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>EMG Channel 2 (Triceps, 0-1):</label>
-                        <input type="number" id="rehab-s1" value="0.42" step="0.01">
+                        <label>State Scalar [1]:</label>
+                        <input type="number" id="rehab-s1" value="0.28" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Joint Velocity Shock (0-1):</label>
-                        <input type="number" id="rehab-s2" value="0.38" step="0.01">
+                        <label>State Scalar [2]:</label>
+                        <input type="number" id="rehab-s2" value="-0.35" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Compliance Strain (0-1):</label>
-                        <input type="number" id="rehab-s3" value="0.40" step="0.01">
+                        <label>State Scalar [3]:</label>
+                        <input type="number" id="rehab-s3" value="0.72" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Context ID:</label>
+                        <input type="text" id="rehab-ctx" value="exo-emg-tremor-sim-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Damping (ζ):</label>
+                        <input type="number" id="rehab-target" value="1.05" step="0.01">
                     </div>
                 </div>
                 <button class="btn-solve" onclick="callBioEndpoint('rehab')">⚡ Execute Neuromuscular Damping</button>
@@ -467,24 +475,32 @@
             <!-- Tab 2: Physiological Twin -->
             <div id="tab-twin" class="tab-pane">
                 <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>POST /v1/bio/physiological-twin:</strong> Continuous organ-level cardiovascular & neural digital twin phase convergence under pharmacological perturbations.
+                    <strong>B2 | POST /v1/bio/physiological-twin:</strong> Continuous organ-level cardiovascular & neural digital twin phase convergence under pharmacological perturbations.
                 </p>
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Cardiac Phase State (0-1):</label>
-                        <input type="number" id="twin-s0" value="0.48" step="0.01">
+                        <label>State Scalar [0]:</label>
+                        <input type="number" id="twin-s0" value="0.58" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Neural Coupling Vector (0-1):</label>
-                        <input type="number" id="twin-s1" value="0.51" step="0.01">
+                        <label>State Scalar [1]:</label>
+                        <input type="number" id="twin-s1" value="-0.22" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Vascular Drift Scalar (0-1):</label>
-                        <input type="number" id="twin-s2" value="0.49" step="0.01">
+                        <label>State Scalar [2]:</label>
+                        <input type="number" id="twin-s2" value="0.41" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Homeostasis Damping Target:</label>
-                        <input type="number" id="twin-s3" value="0.50" step="0.01">
+                        <label>State Scalar [3]:</label>
+                        <input type="number" id="twin-s3" value="0.67" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Context ID:</label>
+                        <input type="text" id="twin-ctx" value="cardiac-neural-twin-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Damping (ζ):</label>
+                        <input type="number" id="twin-target" value="1.08" step="0.01">
                     </div>
                 </div>
                 <button class="btn-solve" onclick="callBioEndpoint('twin')">⚡ Converge Physiological Twin</button>
@@ -494,24 +510,32 @@
             <!-- Tab 3: Prognostic Synthesis -->
             <div id="tab-prognostic" class="tab-pane">
                 <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>POST /v1/bio/prognostic-synthesis:</strong> Generates physics-bounded synthetic longitudinal biometric trajectories for in silico clinical trials without holding patient records.
+                    <strong>B3 | POST /v1/bio/prognostic-synthesis:</strong> Generates physics-bounded synthetic longitudinal biometric trajectories for in silico clinical trials without holding patient records (Zero-PHI).
                 </p>
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Baseline Biomarker Vector A:</label>
-                        <input type="number" id="prog-s0" value="0.42" step="0.01">
+                        <label>State Scalar [0]:</label>
+                        <input type="number" id="prog-s0" value="0.71" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Thermodynamic Drift Scalar B:</label>
-                        <input type="number" id="prog-s1" value="0.44" step="0.01">
+                        <label>State Scalar [1]:</label>
+                        <input type="number" id="prog-s1" value="0.34" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Cohort Perturbation C:</label>
-                        <input type="number" id="prog-s2" value="0.41" step="0.01">
+                        <label>State Scalar [2]:</label>
+                        <input type="number" id="prog-s2" value="-0.19" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Boundary Curvature D:</label>
-                        <input type="number" id="prog-s3" value="0.43" step="0.01">
+                        <label>State Scalar [3]:</label>
+                        <input type="number" id="prog-s3" value="0.83" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Context ID:</label>
+                        <input type="text" id="prog-ctx" value="zero-phi-trajectory-sim-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Damping (ζ):</label>
+                        <input type="number" id="prog-target" value="1.06" step="0.01">
                     </div>
                 </div>
                 <button class="btn-solve" onclick="callBioEndpoint('prognostic')">⚡ Synthesize Physics-Bounded Trajectory</button>
@@ -521,20 +545,24 @@
             <!-- Tab 4: Bioreactor Kinematics -->
             <div id="tab-pharma" class="tab-pane">
                 <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>POST /v1/pharma/predict:</strong> Cellular culture bioreactor hydrodynamic shear equilibrium and dissolved oxygen phase stabilization co-processor.
+                    <strong>B4 | POST /v1/pharma/predict:</strong> Bioreactor Kinematics cellular culture hydrodynamic shear equilibrium and dissolved oxygen phase stabilization co-processor.
                 </p>
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Impeller Shear Stress (Pa, 0-50):</label>
-                        <input type="number" id="pharma-shear" value="18.4" step="0.1">
+                        <label>Flux Potential V (V):</label>
+                        <input type="number" id="pharma-flux" value="0.64" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Dissolved Oxygen (%, 0-100):</label>
-                        <input type="number" id="pharma-o2" value="42.0" step="0.5">
+                        <label>Gradient Velocity (deg/s):</label>
+                        <input type="number" id="pharma-vel" value="610.0" step="1.0">
                     </div>
                     <div class="form-group">
-                        <label>Broth Viscosity (cP, 0.5-5000):</label>
-                        <input type="number" id="pharma-visc" value="210.0" step="1.0">
+                        <label>Gradient Acceleration (deg/s²):</label>
+                        <input type="number" id="pharma-acc" value="18500.0" step="10.0">
+                    </div>
+                    <div class="form-group">
+                        <label>Active Strain (dimensionless):</label>
+                        <input type="number" id="pharma-strain" value="1.45" step="0.01">
                     </div>
                 </div>
                 <button class="btn-solve" onclick="callBioEndpoint('pharma')">⚡ Damp Bioreactor Shear Stress</button>
@@ -544,20 +572,24 @@
             <!-- Tab 5: Precision Chemistry -->
             <div id="tab-chemistry" class="tab-pane">
                 <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>POST /v1/chemistry/predict:</strong> Continuous flow chemical reactor exothermic phase runaway damping and catalyst activation stabilization.
+                    <strong>B5 | POST /v1/chemistry/predict:</strong> Precision Synthesis continuous flow chemical reactor exothermic phase runaway damping and catalyst activation stabilization.
                 </p>
                 <div class="form-grid">
                     <div class="form-group">
-                        <label>Reactor Core Temp (K, 250-600):</label>
-                        <input type="number" id="chem-temp" value="395.0" step="1.0">
+                        <label>Flux Potential V (V):</label>
+                        <input type="number" id="chem-flux" value="0.78" step="0.01">
                     </div>
                     <div class="form-group">
-                        <label>Exothermic Heat Flux (W/m², 0-25000):</label>
-                        <input type="number" id="chem-flux" value="5800.0" step="50.0">
+                        <label>Gradient Velocity (deg/s):</label>
+                        <input type="number" id="chem-vel" value="820.0" step="1.0">
                     </div>
                     <div class="form-group">
-                        <label>Catalyst Activity Index (0-1):</label>
-                        <input type="number" id="chem-cat" value="0.88" step="0.01">
+                        <label>Gradient Acceleration (deg/s²):</label>
+                        <input type="number" id="chem-acc" value="24000.0" step="10.0">
+                    </div>
+                    <div class="form-group">
+                        <label>Active Strain (dimensionless):</label>
+                        <input type="number" id="chem-strain" value="1.72" step="0.01">
                     </div>
                 </div>
                 <button class="btn-solve" onclick="callBioEndpoint('chemistry')">⚡ Quench Chemical Runaway</button>
@@ -657,48 +689,53 @@ async function callBioEndpoint(type) {
         path = '/v1/bio/rehab-homeostasis';
         body = {
             state_scalars: [
-                parseFloat(document.getElementById('rehab-s0').value) || 0.35,
-                parseFloat(document.getElementById('rehab-s1').value) || 0.42,
-                parseFloat(document.getElementById('rehab-s2').value) || 0.38,
-                parseFloat(document.getElementById('rehab-s3').value) || 0.40
+                parseFloat(document.getElementById('rehab-s0').value),
+                parseFloat(document.getElementById('rehab-s1').value),
+                parseFloat(document.getElementById('rehab-s2').value),
+                parseFloat(document.getElementById('rehab-s3').value)
             ],
-            context_id: 'exoskeleton-arm-session-01'
+            context_id: document.getElementById('rehab-ctx').value || 'exo-emg-tremor-sim-01',
+            target_damping: parseFloat(document.getElementById('rehab-target').value) || 1.05
         };
     } else if (type === 'twin') {
         path = '/v1/bio/physiological-twin';
         body = {
             state_scalars: [
-                parseFloat(document.getElementById('twin-s0').value) || 0.48,
-                parseFloat(document.getElementById('twin-s1').value) || 0.51,
-                parseFloat(document.getElementById('twin-s2').value) || 0.49,
-                parseFloat(document.getElementById('twin-s3').value) || 0.50
+                parseFloat(document.getElementById('twin-s0').value),
+                parseFloat(document.getElementById('twin-s1').value),
+                parseFloat(document.getElementById('twin-s2').value),
+                parseFloat(document.getElementById('twin-s3').value)
             ],
-            context_id: 'twin-cardiac-session-42'
+            context_id: document.getElementById('twin-ctx').value || 'cardiac-neural-twin-01',
+            target_damping: parseFloat(document.getElementById('twin-target').value) || 1.08
         };
     } else if (type === 'prognostic') {
         path = '/v1/bio/prognostic-synthesis';
         body = {
             state_scalars: [
-                parseFloat(document.getElementById('prog-s0').value) || 0.42,
-                parseFloat(document.getElementById('prog-s1').value) || 0.44,
-                parseFloat(document.getElementById('prog-s2').value) || 0.41,
-                parseFloat(document.getElementById('prog-s3').value) || 0.43
+                parseFloat(document.getElementById('prog-s0').value),
+                parseFloat(document.getElementById('prog-s1').value),
+                parseFloat(document.getElementById('prog-s2').value),
+                parseFloat(document.getElementById('prog-s3').value)
             ],
-            context_id: 'cohort-synthesis-batch-09'
+            context_id: document.getElementById('prog-ctx').value || 'zero-phi-trajectory-sim-01',
+            target_damping: parseFloat(document.getElementById('prog-target').value) || 1.06
         };
     } else if (type === 'pharma') {
         path = '/v1/pharma/predict';
         body = {
-            impeller_shear_stress_pa: parseFloat(document.getElementById('pharma-shear').value) || 18.4,
-            dissolved_oxygen_pct: parseFloat(document.getElementById('pharma-o2').value) || 42.0,
-            broth_viscosity_cp: parseFloat(document.getElementById('pharma-visc').value) || 210.0
+            flux_potential_v: parseFloat(document.getElementById('pharma-flux').value),
+            gradient_velocity: parseFloat(document.getElementById('pharma-vel').value),
+            gradient_acceleration: parseFloat(document.getElementById('pharma-acc').value),
+            active_strain: parseFloat(document.getElementById('pharma-strain').value)
         };
     } else if (type === 'chemistry') {
         path = '/v1/chemistry/predict';
         body = {
-            reactor_temp_k: parseFloat(document.getElementById('chem-temp').value) || 395.0,
-            exothermic_heat_flux_w_m2: parseFloat(document.getElementById('chem-flux').value) || 5800.0,
-            catalyst_activity_index: parseFloat(document.getElementById('chem-cat').value) || 0.88
+            flux_potential_v: parseFloat(document.getElementById('chem-flux').value),
+            gradient_velocity: parseFloat(document.getElementById('chem-vel').value),
+            gradient_acceleration: parseFloat(document.getElementById('chem-acc').value),
+            active_strain: parseFloat(document.getElementById('chem-strain').value)
         };
     }
     
