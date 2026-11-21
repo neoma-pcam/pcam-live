@@ -36,6 +36,7 @@ Connect **Claude Desktop, Cursor, Windsurf, n8n, or any MCP-compatible AI agent*
 
 # NEOMA P-CAM: Dual-Track Physical AI & Life Science Co-Processor (v5.7.0)
 
+[![NEOMA P-CAM Physical AI & Ising MCP server](https://mcprush.com/badge/neoma-p-cam-physical-ai-ising-mcp/card.svg)](https://mcprush.com/to/neoma-p-cam-physical-ai-ising-mcp?ref=badge)
 [![Live Console (Physical 12D)](https://img.shields.io/badge/Live_Console_(Physical_12D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
 [![Bio-Homeostasis (Life Science 5D)](https://img.shields.io/badge/Bio--Homeostasis_(Life_Science_5D)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
 [![Physical Swagger Docs](https://img.shields.io/badge/Physical_Swagger_(12D)-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
