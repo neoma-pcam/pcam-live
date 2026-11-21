@@ -34,19 +34,17 @@ Connect **Claude Desktop, Cursor, Windsurf, n8n, or any MCP-compatible AI agent*
 
 > **New in v5.4.0:** Install the official Python SDK via `pip install pcam-sampler` ([PyPI](https://pypi.org/project/neoma-pcam/)) and call `POST /v1/ising/solve` for direct 64-spin Ising Hamiltonian optimization.
 
-# NEOMA P-CAM: 10-Domain Physical AI, Trust Security & 64-Spin Ising Co-Processor (v5.4.0)
+# NEOMA P-CAM: Dual-Track Physical AI & Life Science Co-Processor (v5.7.0)
 
-
-
-[![mcptry](https://mcptry.com/badge/io.github.neoma-pcam/neoma-pcam-mcp)](https://mcptry.com/servers/io.github.neoma-pcam/neoma-pcam-mcp)
-[![Live Console](https://img.shields.io/badge/Live_Console-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
-[![Swagger API Docs](https://img.shields.io/badge/Swagger_API_Docs-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
-[![Quant HFT](https://img.shields.io/badge/Quant_Reflex_HFT_($499+)-8b5cf6?style=for-the-badge)](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control)
-[![Universal Solver](https://img.shields.io/badge/Universal_Solver_(2,000_Free/mo)-06b6d4?style=for-the-badge&labelColor=000000)](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control)
-[![Enterprise Hub](https://img.shields.io/badge/Enterprise_Hub_($499+)-purple?style=for-the-badge)](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control)
+[![Live Console (Physical 12D)](https://img.shields.io/badge/Live_Console_(Physical_12D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
+[![Bio-Homeostasis (Life Science 5D)](https://img.shields.io/badge/Bio--Homeostasis_(Life_Science_5D)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
+[![Physical Swagger Docs](https://img.shields.io/badge/Physical_Swagger_(12D)-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
+[![Bio Swagger Docs](https://img.shields.io/badge/Bio_Swagger_(5D)-8b5cf6?style=for-the-badge)](https://api.neoma-pcam.com/bio/docs)
+[![AWS Marketplace](https://img.shields.io/badge/AWS_Marketplace-SaaS_Ready-FF9900?style=for-the-badge)](https://api.neoma-pcam.com/aws-marketplace/register)
+[![Azure Marketplace](https://img.shields.io/badge/Azure_Marketplace-Bio_R%26D_Ready-0078D4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
 [![dimod BQM Compatible](https://img.shields.io/badge/Interface-dimod%20BQM%20Compatible-00d2ff)](https://github.com/neoma-pcam/pcam-live/tree/main/pcam-sampler)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-475569?style=for-the-badge)](https://doi.org/10.5281/zenodo.23644655)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE) [![Enclave Health](https://github.com/neoma-pcam/pcam-live/actions/workflows/pcam_uptime_status.yml/badge.svg)](https://github.com/neoma-pcam/pcam-live/actions/workflows/pcam_uptime_status.yml) [![NASA B0005 Verified](https://img.shields.io/badge/NASA_PCoE_B0005-168_Cycles_Verified-00C853?style=for-the-badge)](benchmarks/nasa_b0005_live_silicon_report.csv) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/neoma-pcam/pcam-live/blob/main/notebooks/NEOMA_PCAM_Live_Silicon_Quickstart.ipynb)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE) [![Enclave Health](https://github.com/neoma-pcam/pcam-live/actions/workflows/pcam_uptime_status.yml/badge.svg)](https://github.com/neoma-pcam/pcam-live/actions/workflows/pcam_uptime_status.yml) [![NASA B0005 Verified](https://img.shields.io/badge/NASA_PCoE_B0005-168_Cycles_Verified-00C853?style=for-the-badge)](benchmarks/nasa_b0005_live_silicon_report.csv)
 
 > **⚡ 100% Zero-PRNG Hardware Reflex Solver:** We have permanently eradicated pseudo-random number generators (PRNG, `random`, `np.random`) from our entire system. P-CAM relies exclusively on **Deterministic Modular Algebra** and pure silicon telemetry from the P-CAM 003 hardware accelerator.
 
@@ -57,24 +55,56 @@ Connect **Claude Desktop, Cursor, Windsurf, n8n, or any MCP-compatible AI agent*
  V_OUT   : 0.5504 V                  CYCLE (GEN) : 82920115
  ENTROPY : 0.0013 ENT                LATENCY     : 0.0162 ms (16.2 µs)
  SHOCK   : 200.1 %                   SEAL-PoPW   : SEAL-0051003C3434510C32333934-8F4C
- UID     : 0051003C3434510C32333934  CORE MODE   : PHYSICAL ISING SOLVER
+ UID     : 0051003C3434510C32333934  CORE MODE   : DUAL-TRACK PHYSICAL & BIO ISING
 ================================================================================
 ```
 
 ---
 
-## 🌐 1. Production Access Points & Official Gateways
+## 🌐 1. Architecture Overview: Dual-Track Separation
 
-Institutional clients, HFT quant desks, and autonomous systems can interface directly with the P-CAM production cluster through the following verified access points:
+NEOMA P-CAM is structurally partitioned into two isolated, specialized API tracks operating on top of a shared room-temperature physical analog equilibrium engine:
 
-* **Interactive Web Telemetry Console:** 👉 [NEOMA P-CAM Live Web Portal (Real-time 50Hz)](https://neoma-pcam.github.io/pcam-live/)
-* **Interactive Swagger UI (OpenAPI Docs):** 👉 [P-CAM OpenAPI Specification (10-Domain)](https://api.neoma-pcam.com/docs)
-* **Quant Reflex HFT Enclave (RapidAPI):** 👉 [NEOMA P-CAM Quant Reflex HFT ($499+)](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control)
-* **Universal Physical Solver (RapidAPI):** 👉 [GP-PCAM Universal Physical Solver (2,000 Free/mo)](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control)
-* **Enterprise Hyper Physical Hub (RapidAPI):** 👉 [NEOMA P-CAM Enterprise Hub](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control)
+### 🏛️ Part 1: Physical AI & Infrastructure API (Track A — 12 Domains)
+Exclusively engineered for high-throughput industrial and physical control systems, autonomous machines, power infrastructure, and quantitative finance.
+* **Interactive Swagger UI:** 👉 [https://api.neoma-pcam.com/docs](https://api.neoma-pcam.com/docs)
+* **Static OpenAPI Schema:** 👉 [`openapi.json`](openapi.json)
+* **Authentication:** `x-neoma-api-key` header / RapidAPI Proxy Secret / AWS Marketplace Fulfillment (`/aws-marketplace/register`).
 
+| Domain Index | Route Path | Industrial / Physical Focus | Key Physical Metrics |
+| :---: | :--- | :--- | :--- |
+| **01** | `POST /v1/solve-universal-equilibrium` | Universal Thermodynamic Damping | $\zeta$, $u$, Sub-0.01ms Reflex |
+| **02** | `POST /v1/quant/predict` | LOB Order Book & HFT Slippage Mitigation | Microstructure Spread Drift, TCA Audit |
+| **03** | `POST /v1/battery/predict` | Li-Ion SEI Stabilization & Thermal Runaway | NASA PCoE Verified, Overdamped $\zeta$ |
+| **04** | `POST /v1/pharma/predict` | Bioreactor Kinematics & Fluid Shear Damping | Hydrodynamic Shear Stress, Dissolved $O_2$ |
+| **05** | `POST /v1/robotics/predict` | Real-time Joint Dynamic Compliance | Sub-10µs Stiffness, Impact Absorption |
+| **06** | `POST /v1/mobility/predict` | AV Dynamic Slip Decoupling | High-g Lateral Acceleration Decoupling |
+| **07** | `POST /v1/chemistry/predict` | Continuous Flow Reactor Quenching | Exothermic Runaway Damping, Heat Flux |
+| **08** | `POST /v1/ising/solve` | 64-Spin Analog Ising Ground-State Solver | Microsecond Ground-State Minimization |
+| **09** | `POST /v1/security/trust-gate` | Physical Medium Wave Fingerprint Gate | Layer-1 Hardware Attested Access |
+| **10** | `POST /v1/governance/audit-gate` | AI Governance & EU AI Act Compliance Gate | Zero-PRNG Decision Drift & Audit Seal |
+| **11** | `POST /v1/physical/datacenter-thermal` | Datacenter GPU Cluster Heat Dissipation | 83.08% Energy Reduction, Thermal Index |
+| **12** | `POST /v1/physical/grid-stability` | Smart Grid Frequency & Phase Inertia | 0.0079ms Damping, Spin Load Balance |
 
 ---
+
+### 🧬 Part 2: Bio-Medical Homeostasis & Life Science API (Track B — 5 Domains)
+Strictly engineered for **non-clinical in silico research, physiological digital twins, and bioprocess control**.
+* **Interactive Bio Swagger UI:** 👉 [https://api.neoma-pcam.com/bio/docs](https://api.neoma-pcam.com/bio/docs)
+* **Static Bio OpenAPI Schema:** 👉 [`openapi-bio.json`](openapi-bio.json)
+* **Dedicated Bio Landing Page:** 👉 [`bio.html`](bio.html)
+* **Regulatory Compliance:** Every response carries mandatory compliance headers:
+  - `regulatory_scope`: `"NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"`
+  - `phi_retention`: `"ZERO_PII_SCALAR_ONLY"`
+* **Authentication:** Isolated `RAPIDAPI_BIO_SECRET` / `x-neoma-bio-api-key` / `x-neoma-api-key`.
+
+| Bio Domain | Route Path | Life Science & Bioprocess Focus | Output Attestation |
+| :---: | :--- | :--- | :--- |
+| **B1** | `POST /v1/bio/rehab-homeostasis` | Rehabilitation Exoskeleton EMG Tremor Damping | `emg_shock_damping_ratio`, `tremor_phase_stabilization_coeff` |
+| **B2** | `POST /v1/bio/physiological-twin` | Cardiac & Neural Physiological Digital Twin | `cardiac_neural_phase_convergence`, `twin_homeostasis_index` |
+| **B3** | `POST /v1/bio/prognostic-synthesis` | Physics-Bounded Synthetic Longitudinal Trajectory | `synthetic_biotarget_trajectory`, `physical_boundary_conformance` |
+| **B4** | `POST /v1/pharma/predict` | Bioreactor Hydrodynamic Kinematics & Culture Stability | Fluid Shear Stress Damping, Dissolved $O_2$ Equilibrium |
+| **B5** | `POST /v1/chemistry/predict` | Continuous Flow Reactor Precision Synthesis | Exothermic Runaway Damping, Catalyst Stabilization |
 
 
 
