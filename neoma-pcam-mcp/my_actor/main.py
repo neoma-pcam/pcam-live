@@ -1,8 +1,17 @@
-﻿import os
+import os
 from typing import Any, Literal
 import httpx
 from apify import Actor
 from fastmcp import FastMCP
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.middleware import Middleware
+from starlette.responses import JSONResponse
+
+# 1. Internal Apify API Key configuration from environment (replaces user prompt/input)
+APIFY_API_KEY = (os.getenv("APIFY_API_KEY") or os.getenv("APIFY_TOKEN") or "").strip()
+if APIFY_API_KEY:
+    os.environ["APIFY_TOKEN"] = APIFY_API_KEY
+    os.environ["APIFY_API_KEY"] = APIFY_API_KEY
 
 PCAM_BASE_URL = os.getenv("PCAM_BASE_URL", "https://api.neoma-pcam.com")
 PCAM_API_KEY = os.getenv("PCAM_API_KEY", "neoma_apify_actor_57087cb54637c7f01ef1089e11320c67")
@@ -19,10 +28,28 @@ DOMAIN_ENDPOINTS = {
     "governance": "/v1/governance/audit-gate",
     "ising": "/v1/ising/solve",
 }
+
 server = FastMCP("neoma-pcam-mcp")
 
 # Log API key presence at initialization without exposing secret values
 print(f"[NEOMA] API key loaded: {bool(os.environ.get('NEOMA_API_KEY', '').strip())}", flush=True)
+
+
+# 2. MCPRush Authentication Middleware (verifies x-mcprush-token against MCPRUSH_TOKEN)
+class MCPRushAuthMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        if request.method == "OPTIONS":
+            return await call_next(request)
+
+        expected_token = (os.getenv("MCPRUSH_TOKEN") or "").strip()
+        if expected_token:
+            token = request.headers.get("x-mcprush-token", "").strip()
+            if token != expected_token:
+                return JSONResponse(
+                    {"error": "Unauthorized: Invalid or missing x-mcprush-token"},
+                    status_code=401,
+                )
+        return await call_next(request)
 
 
 async def _call_pcam_gateway(endpoint: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -156,10 +183,22 @@ async def pcam_ai_governance_audit(
 
 
 async def main() -> None:
+    # Ensure internal Apify API Key from environment is used instead of user prompt/input
+    apify_key = (os.getenv("APIFY_API_KEY") or os.getenv("APIFY_TOKEN") or "").strip()
+    if apify_key:
+        os.environ["APIFY_TOKEN"] = apify_key
+        os.environ["APIFY_API_KEY"] = apify_key
+
     async with Actor:
         if os.environ.get("APIFY_META_ORIGIN") == "STANDBY":
             port = int(os.environ.get("ACTOR_STANDBY_PORT") or os.environ.get("APIFY_CONTAINER_PORT") or 4321)
-            await server.run_async(transport="streamable-http", host="0.0.0.0", port=port, path="/mcp")
+            await server.run_async(
+                transport="streamable-http",
+                host="0.0.0.0",
+                port=port,
+                path="/mcp",
+                middleware=[Middleware(MCPRushAuthMiddleware)],
+            )
         else:
             inp = await Actor.get_input() or {}
             res = await solve_nonlinear_equilibrium(
