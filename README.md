@@ -34,13 +34,13 @@ Connect **Claude Desktop, Cursor, Windsurf, n8n, or any MCP-compatible AI agent*
 
 > **New in v5.4.0:** Install the official Python SDK via `pip install pcam-sampler` ([PyPI](https://pypi.org/project/neoma-pcam/)) and call `POST /v1/ising/solve` for direct 64-spin Ising Hamiltonian optimization.
 
-# NEOMA P-CAM: Dual-Track Physical AI & Life Science Co-Processor (v5.7.0)
+# NEOMA P-CAM: Dual-Track Physical AI & Life Science Co-Processor (v5.8.0)
 
 [![NEOMA P-CAM Physical AI & Ising MCP on mcprush](https://mcprush.com/badge/neoma-p-cam-physical-ai-ising-mcp/score.svg)](https://mcprush.com/to/neoma-p-cam-physical-ai-ising-mcp?ref=badge)
-[![Live Console (Physical 12D)](https://img.shields.io/badge/Live_Console_(Physical_12D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
-[![Bio-Homeostasis (Life Science 5D)](https://img.shields.io/badge/Bio--Homeostasis_(Life_Science_5D)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
-[![Physical Swagger Docs](https://img.shields.io/badge/Physical_Swagger_(12D)-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
-[![Bio Swagger Docs](https://img.shields.io/badge/Bio_Swagger_(5D)-8b5cf6?style=for-the-badge)](https://bio.neoma-pcam.com/bio/docs)
+[![Live Console (Physical 14D)](https://img.shields.io/badge/Live_Console_(Physical_14D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
+[![Bio-Homeostasis (Life Science 8D)](https://img.shields.io/badge/Bio--Homeostasis_(Life_Science_8D)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
+[![Physical Swagger Docs](https://img.shields.io/badge/Physical_Swagger_(14D)-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
+[![Bio Swagger Docs](https://img.shields.io/badge/Bio_Swagger_(8D)-8b5cf6?style=for-the-badge)](https://bio.neoma-pcam.com/bio/docs)
 [![AWS Marketplace](https://img.shields.io/badge/AWS_Marketplace-SaaS_Ready-FF9900?style=for-the-badge)](https://api.neoma-pcam.com/aws-marketplace/register)
 [![Azure Marketplace](https://img.shields.io/badge/Azure_Marketplace-Bio_R%26D_Ready-0078D4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
 [![dimod BQM Compatible](https://img.shields.io/badge/Interface-dimod%20BQM%20Compatible-00d2ff)](https://github.com/neoma-pcam/pcam-live/tree/main/pcam-sampler)
@@ -66,7 +66,7 @@ Connect **Claude Desktop, Cursor, Windsurf, n8n, or any MCP-compatible AI agent*
 
 NEOMA P-CAM is structurally partitioned into two isolated, specialized API tracks operating on top of a shared room-temperature physical analog equilibrium engine:
 
-### 🏛️ Part 1: Physical AI & Infrastructure API (Track A — 12 Domains)
+### 🏛️ Part 1: Physical AI & Infrastructure API (Track A — 14 Domains)
 Exclusively engineered for high-throughput industrial and physical control systems, autonomous machines, power infrastructure, and quantitative finance.
 * **Interactive Swagger UI:** 👉 [https://api.neoma-pcam.com/docs](https://api.neoma-pcam.com/docs)
 * **Static OpenAPI Schema:** 👉 [`openapi.json`](openapi.json)
@@ -86,10 +86,12 @@ Exclusively engineered for high-throughput industrial and physical control syste
 | **10** | `POST /v1/governance/audit-gate` | AI Governance & EU AI Act Compliance Gate | Zero-PRNG Decision Drift & Audit Seal |
 | **11** | `POST /v1/physical/datacenter-thermal` | Datacenter GPU Cluster Heat Dissipation | 83.08% Energy Reduction, Thermal Index |
 | **12** | `POST /v1/physical/grid-stability` | Smart Grid Frequency & Phase Inertia | 0.0079ms Damping, Spin Load Balance |
+| **L1** | `POST /v1/logistics/coldchain-homeostasis` | Cold-Chain Latent Heat Phase Homeostasis | Recrystallization Margin, Door-Open Damping |
+| **S1** | `POST /v1/semicon/thermal-twin` | Semicon ESC & Chamber Thermal Digital Twin | Plasma Ignition Arrest, R2R Recipe Offset |
 
 ---
 
-### 🧬 Part 2: Bio-Medical Homeostasis & Life Science API (Track B — 5 Domains)
+### 🧬 Part 2: Bio-Medical Homeostasis & Life Science API (Track B — 8 Domains)
 Strictly engineered for **non-clinical in silico research, physiological digital twins, and bioprocess control**.
 * **Interactive Bio Swagger UI:** 👉 [https://bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs)
 * **Static Bio OpenAPI Schema:** 👉 [`openapi-bio.json`](openapi-bio.json)
@@ -106,6 +108,9 @@ Strictly engineered for **non-clinical in silico research, physiological digital
 | **B3** | **Prognostic Bio-Trajectory** | `POST /v1/bio/prognostic-synthesis` | `{"state_scalars": [0.71, 0.34, -0.19, 0.83], "context_id": "zero-phi-trajectory-sim-01", "target_damping": 1.06}` |
 | **B4** | **Bioreactor Kinematics** | `POST /v1/pharma/predict` | `{"flux_potential_v": 0.64, "gradient_velocity": 610.0, "gradient_acceleration": 18500.0, "active_strain": 1.45}` |
 | **B5** | **Precision Synthesis** | `POST /v1/chemistry/predict` | `{"flux_potential_v": 0.78, "gradient_velocity": 820.0, "gradient_acceleration": 24000.0, "active_strain": 1.72}` |
+| **B6** | **Stem Cell Isothermal Homeostasis** | `POST /v1/bio/stemcell-thermal` | `{"state_scalars": [0.62, 0.18, -0.14, 0.75], "context_id": "ipsc-incubator-isothermal-01", "target_damping": 1.04}` |
+| **B7** | **Cryopreservation & Thawing Homeostasis** | `POST /v1/bio/cryo-homeostasis` | `{"state_scalars": [0.79, -0.41, 0.36, 0.88], "context_id": "crf-latent-heat-quench-01", "target_damping": 1.09}` |
+| **B8** | **AgTech & Seed Thermal Homeostasis** | `POST /v1/bio/agtech-seed-thermal` | `{"state_scalars": [0.55, 0.21, -0.17, 0.69], "context_id": "f1-seed-priming-chamber-01", "target_damping": 1.03}` |
 
 
 

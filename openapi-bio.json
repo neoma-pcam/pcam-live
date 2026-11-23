@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "NEOMA Bio-Homeostasis & Life Science: Non-Clinical R&D, Digital Twin & Precision Chemistry API",
-    "version": "1.0.0",
-    "description": "Sub-0.02ms Room-Temperature Analog Silicon Bio-Homeostasis, Bioreactor Kinematics & Precision Chemistry Co-Processor (5 Domains). Strictly non-clinical R&D and digital twin simulation only (Zero-PHI / Zero-PII).",
+    "version": "1.1.0",
+    "description": "Sub-0.02ms Room-Temperature Analog Silicon Bio-Homeostasis, Bioreactor Kinematics & Precision Chemistry Co-Processor (8 Domains). Strictly non-clinical R&D and digital twin simulation only (Zero-PHI / Zero-PII).",
     "contact": {
       "name": "NEOMA Bio-Medical R&D Team",
       "email": "engineering@neoma-pcam.com",
@@ -40,6 +40,18 @@
     {
       "name": "Precision Synthesis",
       "description": "Continuous Flow Precision Chemical Synthesis & Runaway Quenching"
+    },
+    {
+      "name": "Stem Cell Isothermal",
+      "description": "Stem Cell Isothermal Homeostasis (37.0°C ±0.02°C) Damping"
+    },
+    {
+      "name": "Cryopreservation & Thawing",
+      "description": "Cryopreservation Latent Heat Spike Quench & Ice Crystal Damage Prevention"
+    },
+    {
+      "name": "AgTech & Seed Thermal",
+      "description": "High-Value F1 Seed Priming & Tissue Culture Thermal Overshoot Arrest"
     }
   ],
   "paths": {
@@ -415,6 +427,180 @@
           "401": {
             "description": "Unauthorized direct access"
           }
+        }
+      }
+    },
+    "/v1/bio/stemcell-thermal": {
+      "post": {
+        "tags": [
+          "Stem Cell Isothermal"
+        ],
+        "summary": "Stem Cell Isothermal Homeostasis",
+        "description": "Isothermal homeostasis damping controller preventing micro-thermal acceleration during stem cell culture, media exchange, and gas purge (maintaining 37.0°C ±0.02°C).",
+        "operationId": "stemcell_thermal_homeostasis",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+              },
+              "example": {
+                "state_scalars": [
+                  0.62,
+                  0.18,
+                  -0.14,
+                  0.75
+                ],
+                "context_id": "ipsc-incubator-isothermal-01",
+                "target_damping": 1.04
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stem cell isothermal damping converged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "CONVERGED" },
+                    "track": { "type": "string", "example": "BIO_MEDICAL" },
+                    "domain": { "type": "string", "example": "StemCell-Isothermal" },
+                    "context_id": { "type": "string", "example": "ipsc-incubator-isothermal-01" },
+                    "stemcell_viability_protection_pct": { "type": "number", "example": 99.45 },
+                    "isothermal_drift_milli_kelvin": { "type": "number", "example": 14.8 },
+                    "temperature_stability_tolerance_c": { "type": "string", "example": "37.0°C ±0.02°C" },
+                    "effective_damping_zeta": { "type": "number", "example": 1.0442 },
+                    "silicon_reflex_ms": { "type": "number", "example": 0.0079 },
+                    "seal_popw": { "type": "string", "example": "SEAL-POPW-0051003C-9A8B7C6D" },
+                    "regulatory_scope": { "type": "string", "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY" },
+                    "phi_retention": { "type": "string", "example": "ZERO_PII_SCALAR_ONLY" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid scalar parameters or missing context_id" },
+          "401": { "description": "Unauthorized direct access" }
+        }
+      }
+    },
+    "/v1/bio/cryo-homeostasis": {
+      "post": {
+        "tags": [
+          "Cryopreservation & Thawing"
+        ],
+        "summary": "Cryopreservation & Thawing Homeostasis",
+        "description": "Cryopreservation and thawing latent heat spike quench controller preventing intracellular ice crystal formation in cell therapies and organoids.",
+        "operationId": "cryo_homeostasis",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+              },
+              "example": {
+                "state_scalars": [
+                  0.79,
+                  -0.41,
+                  0.36,
+                  0.88
+                ],
+                "context_id": "crf-latent-heat-quench-01",
+                "target_damping": 1.09
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cryopreservation latent heat spike quenched",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "CONVERGED" },
+                    "track": { "type": "string", "example": "BIO_MEDICAL" },
+                    "domain": { "type": "string", "example": "Cryo-Homeostasis" },
+                    "context_id": { "type": "string", "example": "crf-latent-heat-quench-01" },
+                    "latent_heat_spike_quench_pct": { "type": "number", "example": 98.62 },
+                    "ice_crystal_damage_arrest_score": { "type": "number", "example": 0.9892 },
+                    "thawing_phase_stability_index": { "type": "number", "example": 0.9885 },
+                    "effective_damping_zeta": { "type": "number", "example": 1.0945 },
+                    "silicon_reflex_ms": { "type": "number", "example": 0.0079 },
+                    "seal_popw": { "type": "string", "example": "SEAL-POPW-0051003C-9A8B7C6E" },
+                    "regulatory_scope": { "type": "string", "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY" },
+                    "phi_retention": { "type": "string", "example": "ZERO_PII_SCALAR_ONLY" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid scalar parameters or missing context_id" },
+          "401": { "description": "Unauthorized direct access" }
+        }
+      }
+    },
+    "/v1/bio/agtech-seed-thermal": {
+      "post": {
+        "tags": [
+          "AgTech & Seed Thermal"
+        ],
+        "summary": "AgTech & Seed Thermal Homeostasis",
+        "description": "Thermal flux overshoot arrest controller for high-value F1 seed priming and plant tissue culture chambers, maximizing germination rates.",
+        "operationId": "agtech_seed_thermal_homeostasis",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+              },
+              "example": {
+                "state_scalars": [
+                  0.55,
+                  0.21,
+                  -0.17,
+                  0.69
+                ],
+                "context_id": "f1-seed-priming-chamber-01",
+                "target_damping": 1.03
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Seed thermal overshoot arrest converged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "CONVERGED" },
+                    "track": { "type": "string", "example": "BIO_MEDICAL" },
+                    "domain": { "type": "string", "example": "AgTech-Seed-Thermal" },
+                    "context_id": { "type": "string", "example": "f1-seed-priming-chamber-01" },
+                    "germination_preservation_rate_pct": { "type": "number", "example": 99.02 },
+                    "thermal_overshoot_arrest_milli_c": { "type": "number", "example": 22.45 },
+                    "vitrification_suppression_index": { "type": "number", "example": 0.9878 },
+                    "effective_damping_zeta": { "type": "number", "example": 1.0345 },
+                    "silicon_reflex_ms": { "type": "number", "example": 0.0079 },
+                    "seal_popw": { "type": "string", "example": "SEAL-POPW-0051003C-9A8B7C6F" },
+                    "regulatory_scope": { "type": "string", "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY" },
+                    "phi_retention": { "type": "string", "example": "ZERO_PII_SCALAR_ONLY" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid scalar parameters or missing context_id" },
+          "401": { "description": "Unauthorized direct access" }
         }
       }
     }

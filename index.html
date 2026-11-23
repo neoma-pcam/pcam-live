@@ -670,15 +670,18 @@
 
 <div class="container">
     <header>
-        <h1>NEOMA P-CAM: Physical AI & Infrastructure (v5.7.0)</h1>
-        <div class="subtitle">Room-Temperature Physical AI, 12-Domain Co-Processor, Datacenter Thermal, Grid Stability & Silicon Root-of-Trust</div>
+        <h1>NEOMA P-CAM: Physical AI & Infrastructure (v5.8.0)</h1>
+        <div class="subtitle">Room-Temperature Physical AI, 14-Domain Co-Processor, Datacenter Thermal, Cold-Chain, Semicon Digital Twin & Silicon Root-of-Trust</div>
         <div class="badges">
-            <a href="bio.html" class="badge" style="background: linear-gradient(135deg, #10b981, #06b6d4); color: #041019; font-weight: 800;">🧬 Switch to Bio-Medical & Life Science Track (5 Domains) →</a>
+            <a href="bio.html" class="badge" style="background: linear-gradient(135deg, #10b981, #06b6d4); color: #041019; font-weight: 800;">🧬 Switch to Bio-Medical & Life Science Track (8 Domains) →</a>
             <a href="https://neoma-pcam.com" class="badge badge-emerald" target="_blank">Live Console</a>
-            <a href="https://api.neoma-pcam.com/docs" class="badge badge-blue" target="_blank">Swagger API Docs (12 Domains)</a>
+            <a href="https://api.neoma-pcam.com/docs" class="badge badge-blue" target="_blank">Swagger API Docs (14 Domains)</a>
             <a href="https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control" class="badge badge-purple" target="_blank">RapidAPI Hub (2,000 Free / $499+)</a>
             <a href="https://github.com/neoma-pcam/pcam-live/tree/main/pcam-sampler" class="badge badge-dark" target="_blank">dimod BQM Compatible</a>
             <a href="https://doi.org/10.5281/zenodo.23644655" class="badge badge-gray" target="_blank">Zenodo DOI</a>
+        </div>
+        <div style="margin-top: 14px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 12px 16px; font-size: 0.9rem; color: #bae6fd;">
+            <strong>☁️ Cloud SaaS Architecture Alignment:</strong> Tailored exclusively for ultra-precise isothermal control, latent heat phase transition, and thermal digital twin simulations (Cold-Chain L1, Semicon S1, Stem Cell B6, Cryo B7, AgTech B8) where sub-0.02ms hardware reflex operates without network-lag barriers.
         </div>
         <p class="slogan">
             <span class="highlight">100% Zero-PRNG:</span> Eradicated pseudo-random number generators. Deterministic Modular Algebra & Pure Silicon Telemetry.
@@ -1012,6 +1015,22 @@
             rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
             payload: { "agent_id": "agent-autonomous-01", "model_id": "frontier-reasoning-node", "risk_classification": "high_risk_eu_ai_act", "autonomy_pressure": 0.35, "drift_score": 0.12, "hallucination_index": 0.08, "human_oversight_active": false },
             response: { "status": "hardware_active", "domain": "AI-Governance-Compliance", "governance_verdict": "COMPLIANT_EXECUTE", "execution_permitted": true, "compliance_certificate_seal": "SEAL-GOV-CH17-0051003C-..." }
+        },
+        {
+            id: 'coldchain',
+            name: 'Cold-Chain Phase (L1)',
+            endpoint: '/v1/logistics/coldchain-homeostasis',
+            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            payload: { "flux_potential_v": 0.52, "gradient_velocity": 480.0, "gradient_acceleration": 14200.0, "active_strain": 1.28 },
+            response: { "status": "hardware_active", "domain": "ColdChain-Phase", "zeta": 0.985, "hardware_reflex_ms": 0.0075, "domain_metrics": { "latent_heat_intrusion_damping_pct": 98.2, "recrystallization_prevention_margin_k": 3.8, "door_open_thermal_recovery_ms": 16.4 } }
+        },
+        {
+            id: 'semicon',
+            name: 'Semicon Thermal Twin (S1)',
+            endpoint: '/v1/semicon/thermal-twin',
+            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            payload: { "flux_potential_v": 0.84, "gradient_velocity": 910.0, "gradient_acceleration": 27500.0, "active_strain": 1.85 },
+            response: { "status": "hardware_active", "domain": "Semicon-Thermal-Twin", "zeta": 0.992, "hardware_reflex_ms": 0.0078, "digital_twin_scope": "CLOUD_R2R_DIGITAL_TWIN_ONLY", "domain_metrics": { "plasma_ignition_thermal_flux_arrest_pct": 98.9, "r2r_temperature_recipe_correction_milli_c": 12.4, "esc_isothermal_stability_index": 0.995 } }
         }
     ];
 

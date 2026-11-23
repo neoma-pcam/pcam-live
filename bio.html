@@ -371,7 +371,7 @@
         </div>
 
         <h1>NEOMA Bio-Homeostasis & Life Science</h1>
-        <div class="subtitle">Sub-0.02ms Room-Temperature Physical Silicon Co-Processor for In Silico R&D (5 Domains)</div>
+        <div class="subtitle">Sub-0.02ms Room-Temperature Physical Silicon Co-Processor for In Silico R&D (8 Domains)</div>
 
         <div class="badges">
             <a href="https://bio.neoma-pcam.com/bio/docs" class="badge badge-emerald" target="_blank">Bio Swagger Docs (/bio/docs)</a>
@@ -382,7 +382,7 @@
         </div>
 
         <div class="regulatory-banner">
-            <strong>🛡️ Regulatory Compliance & Privacy Architecture:</strong> Strictly certified for <em>Non-Clinical In Silico Research, Bioreactor Control & Physiological Digital Twin Simulation</em>. The co-processor requires zero Patient Health Information (PHI) or Personally Identifiable Information (PII) — all input streams are processed exclusively as normalized dimensionless physical state scalars with verifiable hardware Root-of-Trust (SEAL-PoPW).
+            <strong>🛡️ Regulatory Compliance & Privacy Architecture:</strong> Strictly certified for <em>Non-Clinical In Silico Research, Bioreactor Control, Cryo Preservation & Physiological Digital Twin Simulation</em>. The co-processor requires zero Patient Health Information (PHI) or Personally Identifiable Information (PII) — all input streams are processed exclusively as normalized dimensionless physical state scalars with verifiable hardware Root-of-Trust (SEAL-PoPW).
         </div>
     </header>
 
@@ -425,9 +425,9 @@
             </div>
         </section>
 
-        <!-- 5-Domain Interactive Showcase Panel -->
+        <!-- 8-Domain Interactive Showcase Panel -->
         <section class="panel">
-            <h2 style="font-size: 1.4rem; margin-bottom: 1rem; color: #f8fafc;">Bio-Medical & Precision Chemistry Domains (5 Endpoints)</h2>
+            <h2 style="font-size: 1.4rem; margin-bottom: 1rem; color: #f8fafc;">Bio-Medical, Cryo & Precision Chemistry Domains (8 Endpoints)</h2>
 
             <div class="tabs-header">
                 <button class="tab-btn active" onclick="switchBioTab('rehab')">B1 | Neuromuscular Rehabilitation</button>
@@ -435,6 +435,9 @@
                 <button class="tab-btn" onclick="switchBioTab('prognostic')">B3 | Prognostic Bio-Trajectory</button>
                 <button class="tab-btn" onclick="switchBioTab('pharma')">B4 | Bioreactor Kinematics</button>
                 <button class="tab-btn" onclick="switchBioTab('chemistry')">B5 | Precision Synthesis</button>
+                <button class="tab-btn" onclick="switchBioTab('stemcell')">B6 | Stem Cell Isothermal</button>
+                <button class="tab-btn" onclick="switchBioTab('cryo')">B7 | Cryopreservation & Thawing</button>
+                <button class="tab-btn" onclick="switchBioTab('agtech')">B8 | AgTech & Seed Thermal</button>
             </div>
 
             <!-- Tab 1: Rehab Exoskeleton -->
@@ -595,6 +598,111 @@
                 <button class="btn-solve" onclick="callBioEndpoint('chemistry')">⚡ Quench Chemical Runaway</button>
                 <pre id="result-chemistry">// Click above to execute against the live silicon enclave...</pre>
             </div>
+
+            <!-- Tab 6: Stem Cell Isothermal -->
+            <div id="tab-stemcell" class="tab-pane">
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                    <strong>B6 | POST /v1/bio/stemcell-thermal:</strong> Stem Cell Isothermal Homeostasis damping controller preventing micro-thermal acceleration during stem cell culture, media exchange, and gas purge (maintaining 37.0°C ±0.02°C).
+                </p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>State Scalar [0]:</label>
+                        <input type="number" id="stem-s0" value="0.62" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>State Scalar [1]:</label>
+                        <input type="number" id="stem-s1" value="0.18" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>State Scalar [2]:</label>
+                        <input type="number" id="stem-s2" value="-0.14" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>State Scalar [3]:</label>
+                        <input type="number" id="stem-s3" value="0.75" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Context ID:</label>
+                        <input type="text" id="stem-ctx" value="ipsc-incubator-isothermal-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Damping (ζ):</label>
+                        <input type="number" id="stem-target" value="1.04" step="0.01">
+                    </div>
+                </div>
+                <button class="btn-solve" onclick="callBioEndpoint('stemcell')">⚡ Execute Isothermal Damping</button>
+                <pre id="result-stemcell">// Click above to execute against the live silicon enclave...</pre>
+            </div>
+
+            <!-- Tab 7: Cryopreservation & Thawing -->
+            <div id="tab-cryo" class="tab-pane">
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                    <strong>B7 | POST /v1/bio/cryo-homeostasis:</strong> Cryopreservation & Thawing latent heat spike quench controller preventing intracellular ice crystal formation in cell therapies and organoids.
+                </p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>State Scalar [0]:</label>
+                        <input type="number" id="cryo-s0" value="0.79" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>State Scalar [1]:</label>
+                        <input type="number" id="cryo-s1" value="-0.41" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>State Scalar [2]:</label>
+                        <input type="number" id="cryo-s2" value="0.36" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>State Scalar [3]:</label>
+                        <input type="number" id="cryo-s3" value="0.88" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Context ID:</label>
+                        <input type="text" id="cryo-ctx" value="crf-latent-heat-quench-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Damping (ζ):</label>
+                        <input type="number" id="cryo-target" value="1.09" step="0.01">
+                    </div>
+                </div>
+                <button class="btn-solve" onclick="callBioEndpoint('cryo')">⚡ Quench Latent Heat Spike</button>
+                <pre id="result-cryo">// Click above to execute against the live silicon enclave...</pre>
+            </div>
+
+            <!-- Tab 8: AgTech & Seed Thermal -->
+            <div id="tab-agtech" class="tab-pane">
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                    <strong>B8 | POST /v1/bio/agtech-seed-thermal:</strong> Thermal flux overshoot arrest controller for high-value F1 seed priming and plant tissue culture chambers, maximizing germination rates.
+                </p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>State Scalar [0]:</label>
+                        <input type="number" id="agtech-s0" value="0.55" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>State Scalar [1]:</label>
+                        <input type="number" id="agtech-s1" value="0.21" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>State Scalar [2]:</label>
+                        <input type="number" id="agtech-s2" value="-0.17" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>State Scalar [3]:</label>
+                        <input type="number" id="agtech-s3" value="0.69" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Context ID:</label>
+                        <input type="text" id="agtech-ctx" value="f1-seed-priming-chamber-01">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Damping (ζ):</label>
+                        <input type="number" id="agtech-target" value="1.03" step="0.01">
+                    </div>
+                </div>
+                <button class="btn-solve" onclick="callBioEndpoint('agtech')">⚡ Arrest Thermal Overshoot</button>
+                <pre id="result-agtech">// Click above to execute against the live silicon enclave...</pre>
+            </div>
         </section>
     </main>
 
@@ -736,6 +844,42 @@ async function callBioEndpoint(type) {
             gradient_velocity: parseFloat(document.getElementById('chem-vel').value),
             gradient_acceleration: parseFloat(document.getElementById('chem-acc').value),
             active_strain: parseFloat(document.getElementById('chem-strain').value)
+        };
+    } else if (type === 'stemcell') {
+        path = '/v1/bio/stemcell-thermal';
+        body = {
+            state_scalars: [
+                parseFloat(document.getElementById('stem-s0').value),
+                parseFloat(document.getElementById('stem-s1').value),
+                parseFloat(document.getElementById('stem-s2').value),
+                parseFloat(document.getElementById('stem-s3').value)
+            ],
+            context_id: document.getElementById('stem-ctx').value || 'ipsc-incubator-isothermal-01',
+            target_damping: parseFloat(document.getElementById('stem-target').value) || 1.04
+        };
+    } else if (type === 'cryo') {
+        path = '/v1/bio/cryo-homeostasis';
+        body = {
+            state_scalars: [
+                parseFloat(document.getElementById('cryo-s0').value),
+                parseFloat(document.getElementById('cryo-s1').value),
+                parseFloat(document.getElementById('cryo-s2').value),
+                parseFloat(document.getElementById('cryo-s3').value)
+            ],
+            context_id: document.getElementById('cryo-ctx').value || 'crf-latent-heat-quench-01',
+            target_damping: parseFloat(document.getElementById('cryo-target').value) || 1.09
+        };
+    } else if (type === 'agtech') {
+        path = '/v1/bio/agtech-seed-thermal';
+        body = {
+            state_scalars: [
+                parseFloat(document.getElementById('agtech-s0').value),
+                parseFloat(document.getElementById('agtech-s1').value),
+                parseFloat(document.getElementById('agtech-s2').value),
+                parseFloat(document.getElementById('agtech-s3').value)
+            ],
+            context_id: document.getElementById('agtech-ctx').value || 'f1-seed-priming-chamber-01',
+            target_damping: parseFloat(document.getElementById('agtech-target').value) || 1.03
         };
     }
     

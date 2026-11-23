@@ -1605,6 +1605,108 @@
           }
         }
       }
+    },
+    "/v1/logistics/coldchain-homeostasis": {
+      "post": {
+        "tags": [
+          "Cold-Chain Logistics"
+        ],
+        "summary": "Cold-Chain Phase Homeostasis",
+        "description": "Predictive cloud damping controller anticipating latent heat intrusion during refrigerated truck / cold storage door openings and defrost cycles to arrest recrystallization.",
+        "operationId": "coldchain_phase_homeostasis",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisturbancePayload"
+              },
+              "example": {
+                "flux_potential_v": 0.52,
+                "gradient_velocity": 480.0,
+                "gradient_acceleration": 14200.0,
+                "active_strain": 1.28
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cold-chain latent heat phase damping converged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReflexSolutionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid scalar dimension or parameter out of bounds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access"
+          }
+        }
+      }
+    },
+    "/v1/semicon/thermal-twin": {
+      "post": {
+        "tags": [
+          "Semiconductor Digital Twin"
+        ],
+        "summary": "Semiconductor Thermal Digital Twin",
+        "description": "Cloud B2B digital twin simulating electrostatic chuck (ESC) and chamber thermal flux gradients before/after plasma ignition for Run-to-Run (R2R) recipe correction.",
+        "operationId": "semicon_thermal_twin",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisturbancePayload"
+              },
+              "example": {
+                "flux_potential_v": 0.84,
+                "gradient_velocity": 910.0,
+                "gradient_acceleration": 27500.0,
+                "active_strain": 1.85
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Semiconductor thermal digital twin simulation converged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReflexSolutionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid scalar dimension or parameter out of bounds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access"
+          }
+        }
+      }
     }
   },
   "security": [
@@ -1660,6 +1762,14 @@
     {
       "name": "Grid Stability",
       "description": "Smart Power Grid Frequency Transient Damping & Synchronous Phase Inertia"
+    },
+    {
+      "name": "Cold-Chain Logistics",
+      "description": "Cold-Chain Logistics Latent Heat Phase Homeostasis & Recrystallization Prevention"
+    },
+    {
+      "name": "Semiconductor Digital Twin",
+      "description": "Semiconductor ESC & Chamber Thermal Flux Cloud Digital Twin (Run-to-Run Recipe Correction)"
     }
   ]
 }
