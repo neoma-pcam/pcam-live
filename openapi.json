@@ -363,12 +363,12 @@
     }
   },
   "info": {
-    "description": "Sub-0.02ms Room-Temperature Analog Silicon 17-Domain Physical Equilibrium, 64-Spin Ising, Datacenter Thermal, Grid Stability, Cold-Chain, Semicon Digital Twin, Physical-Trust Security, AI Governance & Robotics Actuator Real-Time Diagnostics / 3-Year Lifecycle Prognostics / Multi-State Stress Matrix Simulation SaaS Co-Processor.",
+    "description": "Sub-0.02ms Room-Temperature Analog Silicon 17-Domain Track A Physical Equilibrium, 64-Spin Ising, Datacenter Thermal, Grid Stability, Cold-Chain, Semicon Digital Twin, Physical-Trust Security, AI Governance & Robotics Actuator Real-Time Diagnostics / 3-Year Lifecycle Prognostics / Multi-State Stress Matrix Simulation SaaS Co-Processor. Paired with Track B (23 Bio-Life Science Domains: Drug Discovery, Genomics/CGT, Cosmetics, FoodTech, Elite Sports/Equine at https://bio.neoma-pcam.com/bio/docs & /openapi-bio.json) for 40 total Zero-PRNG live endpoints.",
     "license": {
       "name": ""
     },
-    "title": "NEOMA P-CAM 17-Domain Deterministic Physical AI & Actuator Prognostics Gateway",
-    "version": "5.9.0"
+    "title": "NEOMA P-CAM v6.0.0: 17-Domain Physical AI & Actuator SaaS Gateway (40 Live Domains with Track B)",
+    "version": "6.0.0"
   },
   "openapi": "3.1.0",
   "paths": {

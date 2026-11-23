@@ -738,10 +738,13 @@ P-CAM enforces a 3-tier immutable defense mechanism grounded in raw physical ent
 
 ---
 
-## 📬 11. Enterprise Inquiries & Partnership
+## 📬 11. Enterprise Inquiries, Live Consoles & Partnership
 
-* **Official Web Portal:** https://neoma-pcam.github.io/pcam-live/
-* **Interactive API Docs:** https://api.neoma-pcam.com/docs
+* **Track A Live Console (17 Physical/Actuator Domains):** [https://neoma-pcam.github.io/pcam-live/](https://neoma-pcam.github.io/pcam-live/) (`index.html`)
+* **Track B Live Console (23 Bio-Life Science Domains):** [https://neoma-pcam.github.io/pcam-live/bio.html](https://neoma-pcam.github.io/pcam-live/bio.html) (`bio.html`)
+* **Track A Interactive Swagger UI (17 Domains):** [https://api.neoma-pcam.com/docs](https://api.neoma-pcam.com/docs) ([`openapi.json`](openapi.json) | [`openapi_apimarket.json`](openapi_apimarket.json))
+* **Track B Interactive Bio Swagger UI (23 Domains):** [https://bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs) ([`openapi-bio.json`](openapi-bio.json))
+* **RapidAPI Hub (Metered Enterprise & 2,000 Free/mo):** [https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control)
 * **Technical & Partnership Inquiry:** [contact@neoma-pcam.com](mailto:contact@neoma-pcam.com)
 * **Executive Office:** [ceo@neoma-pcam.com](mailto:ceo@neoma-pcam.com)
 
