@@ -1,13 +1,13 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "NEOMA Bio-Homeostasis & Life Science: Non-Clinical R&D, Digital Twin & Precision Chemistry API",
-    "version": "1.1.0",
-    "description": "Sub-0.02ms Room-Temperature Analog Silicon Bio-Homeostasis, Bioreactor Kinematics & Precision Chemistry Co-Processor (8 Domains). Strictly non-clinical R&D and digital twin simulation only (Zero-PHI / Zero-PII).",
+    "title": "NEOMA Bio-Homeostasis & Life Science: 23-Domain R&D, Drug Discovery, Cosmetics, FoodTech & Sports/Equine API",
+    "version": "6.0.0",
+    "description": "Sub-0.02ms Room-Temperature Analog Silicon 23-Domain Bio-Homeostasis & Life Science Co-Processor (B1-B23). Strictly non-clinical in silico R&D and digital twin simulation only (Zero-PHI / Zero-PII, 100% Zero-PRNG, Hardware SEAL-PoPW). All request fields are optional and deterministically normalized to HTTP 200 OK.",
     "contact": {
-      "name": "NEOMA Bio-Medical R&D Team",
+      "name": "NEOMA Bio-Life Science R&D Team",
       "email": "engineering@neoma-pcam.com",
-      "url": "https://neoma-pcam.com/bio.html"
+      "url": "https://neoma-pcam.github.io/pcam-live/bio.html"
     }
   },
   "servers": [
@@ -22,53 +22,67 @@
   ],
   "tags": [
     {
-      "name": "Neuromuscular Rehabilitation",
-      "description": "Rehabilitation Exoskeleton EMG Shock Damping & Tremor Phase Stabilization"
+      "name": "Clinical, Rehab & Cryo",
+      "description": "Neuromuscular Rehab, Physiological Twin, Bioreactor, Precision Synthesis, Stem Cell, Cryo & AgTech (B1-B8)"
     },
     {
-      "name": "Physiological Digital Twin",
-      "description": "Cardiovascular & Neural Physiological Digital Twin Phase Convergence"
+      "name": "Drug Discovery",
+      "description": "Molecular Docking Ising, LNP Formulation, Microfluidic PK/PD Twin & Lyophilization Stability (B9-B12)"
     },
     {
-      "name": "Prognostic Bio-Trajectory",
-      "description": "Physics-Bounded Synthetic Biometric Trajectory Synthesis (Zero-PHI)"
+      "name": "MedTech, Genomics & CGT",
+      "description": "Neuro-Modulation Sync, CRISPR Ising, Downstream TFF Filtration & 3D Bioprinting Rheology (B13-B16)"
     },
     {
-      "name": "Bioreactor Kinematics",
-      "description": "Bioreactor Hydrodynamic Kinematics & Culture Stability"
+      "name": "Cosmetics & Transdermal",
+      "description": "Cosmetic Emulsion 3-Year Stability & Liposomal Transdermal Delivery Digital Twin (B17-B18)"
     },
     {
-      "name": "Precision Synthesis",
-      "description": "Continuous Flow Precision Chemical Synthesis & Runaway Quenching"
+      "name": "FoodTech & Fermentation",
+      "description": "Precision Fermentation, Enzyme Kinetics/Probiotic Ising & Food Rheology Encapsulation (B19-B21)"
     },
     {
-      "name": "Stem Cell Isothermal",
-      "description": "Stem Cell Isothermal Homeostasis (37.0°C ±0.02°C) Damping"
-    },
-    {
-      "name": "Cryopreservation & Thawing",
-      "description": "Cryopreservation Latent Heat Spike Quench & Ice Crystal Damage Prevention"
-    },
-    {
-      "name": "AgTech & Seed Thermal",
-      "description": "High-Value F1 Seed Priming & Tissue Culture Thermal Overshoot Arrest"
+      "name": "Elite Sports & Equine",
+      "description": "Musculoskeletal Sports Biomechanics & Equine Thoroughbred Subclinical Lameness Diagnostics (B22-B23)"
     }
   ],
   "paths": {
     "/v1/bio/rehab-homeostasis": {
       "post": {
         "tags": [
-          "Neuromuscular Rehabilitation"
+          "Clinical, Rehab & Cryo"
         ],
-        "summary": "Neuromuscular Rehabilitation",
-        "description": "Sub-0.02ms neuromuscular tremor damping & involuntary mechanical compliance stabilizer for robotic prosthetics and rehabilitation exoskeletons.",
+        "summary": "B1 | Neuromuscular Rehabilitation",
+        "description": "Sub-0.02ms neuromuscular tremor damping & involuntary mechanical compliance stabilizer for robotic prosthetics and rehabilitation exoskeletons. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "rehab_homeostasis",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+                "type": "object",
+                "properties": {
+                  "state_scalars": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "example": [
+                      0.64,
+                      0.28,
+                      -0.35,
+                      0.72
+                    ]
+                  },
+                  "context_id": {
+                    "type": "string",
+                    "example": "exo-emg-tremor-sim-01"
+                  },
+                  "target_damping": {
+                    "type": "number",
+                    "example": 1.05
+                  }
+                }
               },
               "example": {
                 "state_scalars": [
@@ -79,71 +93,74 @@
                 ],
                 "context_id": "exo-emg-tremor-sim-01",
                 "target_damping": 1.05
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B1 | Neuromuscular Rehabilitation payload",
+                  "value": {
+                    "state_scalars": [
+                      0.64,
+                      0.28,
+                      -0.35,
+                      0.72
+                    ],
+                    "context_id": "exo-emg-tremor-sim-01",
+                    "target_damping": 1.05
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Neuromuscular damping and tremor stabilization converged",
+            "description": "B1 | Neuromuscular Rehabilitation converged (Zero-PRNG + SEAL-PoPW)",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "example": "CONVERGED"
-                    },
-                    "track": {
-                      "type": "string",
-                      "example": "BIO_MEDICAL"
-                    },
-                    "domain": {
-                      "type": "string",
-                      "example": "Rehab-Homeostasis"
-                    },
-                    "emg_shock_damping_ratio": {
-                      "type": "number",
-                      "example": 0.894
-                    },
-                    "tremor_phase_stabilization_coeff": {
-                      "type": "number",
-                      "example": 0.942
-                    },
-                    "regulatory_scope": {
-                      "type": "string",
-                      "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"
-                    },
-                    "phi_retention": {
-                      "type": "string",
-                      "example": "ZERO_PII_SCALAR_ONLY"
-                    },
-                    "effective_damping_zeta": {
-                      "type": "number",
-                      "example": 1.0542
-                    },
-                    "silicon_reflex_ms": {
-                      "type": "number",
-                      "example": 0.0079
-                    },
-                    "seal_popw": {
-                      "type": "string",
-                      "example": "SEAL-POPW-0051003C-4073FD8FD8338C33F7F4A864B255DB092E4CCA3585FAA02D6E8F08AB996A410A"
-                    },
-                    "telemetry": {
-                      "$ref": "#/components/schemas/HardwareTelemetryResponse"
-                    }
-                  }
+                  "type": "object"
+                },
+                "example": {
+                  "context_id": "exo-emg-tremor-sim-01",
+                  "domain": "Rehab-Homeostasis",
+                  "effective_damping_zeta": 1.078,
+                  "emg_shock_damping_ratio": 0.8979,
+                  "equilibrium_vector": [
+                    0.441,
+                    0.1933,
+                    -0.2402,
+                    0.4964
+                  ],
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-3C270F1B652832206B97579E7771EB9D",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-112778C3D2F7B9FC80CE41B71905D315",
+                  "silicon_reflex_ms": 0.0079,
+                  "state_scalars": [
+                    0.64,
+                    0.28,
+                    -0.35,
+                    0.72
+                  ],
+                  "status": "CONVERGED",
+                  "target_damping": 1.05,
+                  "telemetry": {
+                    "entropy_ent": 0.0011,
+                    "gen_cycle": 30446609,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5596
+                  },
+                  "track": "BIO_MEDICAL",
+                  "tremor_phase_stabilization_coeff": 0.9422
                 }
               }
             }
           },
-          "400": {
-            "description": "Invalid scalar dimension or parameter out of bounds"
-          },
           "401": {
-            "description": "Unauthorized direct access to Bio-Medical Homeostasis Track"
+            "description": "Unauthorized direct access to Bio-Life Science Track"
           }
         }
       }
@@ -151,17 +168,39 @@
     "/v1/bio/physiological-twin": {
       "post": {
         "tags": [
-          "Physiological Digital Twin"
+          "Clinical, Rehab & Cryo"
         ],
-        "summary": "Physiological Digital Twin",
-        "description": "Continuous organ-level cardiovascular & neural digital twin phase convergence under pharmacological perturbations.",
+        "summary": "B2 | Physiological Digital Twin",
+        "description": "Continuous organ-level cardiovascular & neural digital twin phase convergence under pharmacological perturbations. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "physiological_twin",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+                "type": "object",
+                "properties": {
+                  "state_scalars": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "example": [
+                      0.58,
+                      -0.22,
+                      0.41,
+                      0.67
+                    ]
+                  },
+                  "context_id": {
+                    "type": "string",
+                    "example": "cardiac-neural-twin-01"
+                  },
+                  "target_damping": {
+                    "type": "number",
+                    "example": 1.08
+                  }
+                }
               },
               "example": {
                 "state_scalars": [
@@ -172,71 +211,74 @@
                 ],
                 "context_id": "cardiac-neural-twin-01",
                 "target_damping": 1.08
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B2 | Physiological Digital Twin payload",
+                  "value": {
+                    "state_scalars": [
+                      0.58,
+                      -0.22,
+                      0.41,
+                      0.67
+                    ],
+                    "context_id": "cardiac-neural-twin-01",
+                    "target_damping": 1.08
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Physiological twin convergence success",
+            "description": "B2 | Physiological Digital Twin converged (Zero-PRNG + SEAL-PoPW)",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "example": "CONVERGED"
-                    },
-                    "track": {
-                      "type": "string",
-                      "example": "BIO_MEDICAL"
-                    },
-                    "domain": {
-                      "type": "string",
-                      "example": "Physiological-Twin"
-                    },
-                    "cardiac_neural_phase_convergence": {
-                      "type": "number",
-                      "example": 0.991
-                    },
-                    "twin_homeostasis_index": {
-                      "type": "number",
-                      "example": 0.985
-                    },
-                    "regulatory_scope": {
-                      "type": "string",
-                      "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"
-                    },
-                    "phi_retention": {
-                      "type": "string",
-                      "example": "ZERO_PII_SCALAR_ONLY"
-                    },
-                    "effective_damping_zeta": {
-                      "type": "number",
-                      "example": 1.0842
-                    },
-                    "silicon_reflex_ms": {
-                      "type": "number",
-                      "example": 0.0079
-                    },
-                    "seal_popw": {
-                      "type": "string",
-                      "example": "SEAL-POPW-0051003C-4073FD8FD8338C33F7F4A864B255DB092E4CCA3585FAA02D6E8F08AB996A410A"
-                    },
-                    "telemetry": {
-                      "$ref": "#/components/schemas/HardwareTelemetryResponse"
-                    }
-                  }
+                  "type": "object"
+                },
+                "example": {
+                  "cardiac_neural_phase_convergence": 0.9886,
+                  "context_id": "cardiac-neural-twin-01",
+                  "domain": "Physiological-Twin",
+                  "effective_damping_zeta": 1.1079,
+                  "equilibrium_vector": [
+                    0.3962,
+                    -0.1496,
+                    0.2805,
+                    0.458
+                  ],
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-BDE8BB1F6E4FC7B6D483EB46234BE57C",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-4E88702B23F0724F50395D52AAB215B2",
+                  "silicon_reflex_ms": 0.0079,
+                  "state_scalars": [
+                    0.58,
+                    -0.22,
+                    0.41,
+                    0.67
+                  ],
+                  "status": "CONVERGED",
+                  "target_damping": 1.08,
+                  "telemetry": {
+                    "entropy_ent": 0.0018,
+                    "gen_cycle": 30446611,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5581
+                  },
+                  "track": "BIO_MEDICAL",
+                  "twin_homeostasis_index": 0.9925
                 }
               }
             }
           },
-          "400": {
-            "description": "Invalid scalar dimension or parameter out of bounds"
-          },
           "401": {
-            "description": "Unauthorized direct access to Bio-Medical Homeostasis Track"
+            "description": "Unauthorized direct access to Bio-Life Science Track"
           }
         }
       }
@@ -244,17 +286,39 @@
     "/v1/bio/prognostic-synthesis": {
       "post": {
         "tags": [
-          "Prognostic Bio-Trajectory"
+          "Clinical, Rehab & Cryo"
         ],
-        "summary": "Prognostic Bio-Trajectory",
-        "description": "Generates physics-bounded synthetic longitudinal biometric trajectories for in silico clinical trials without holding patient records.",
+        "summary": "B3 | Prognostic Bio-Trajectory",
+        "description": "Generates physics-bounded synthetic longitudinal biometric trajectories for in silico trials without holding patient records (Zero-PHI). All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "prognostic_synthesis",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+                "type": "object",
+                "properties": {
+                  "state_scalars": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "example": [
+                      0.71,
+                      0.34,
+                      -0.19,
+                      0.83
+                    ]
+                  },
+                  "context_id": {
+                    "type": "string",
+                    "example": "zero-phi-trajectory-sim-01"
+                  },
+                  "target_damping": {
+                    "type": "number",
+                    "example": 1.06
+                  }
+                }
               },
               "example": {
                 "state_scalars": [
@@ -265,79 +329,79 @@
                 ],
                 "context_id": "zero-phi-trajectory-sim-01",
                 "target_damping": 1.06
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B3 | Prognostic Bio-Trajectory payload",
+                  "value": {
+                    "state_scalars": [
+                      0.71,
+                      0.34,
+                      -0.19,
+                      0.83
+                    ],
+                    "context_id": "zero-phi-trajectory-sim-01",
+                    "target_damping": 1.06
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Synthetic trajectory generated within thermodynamic physical boundaries",
+            "description": "B3 | Prognostic Bio-Trajectory converged (Zero-PRNG + SEAL-PoPW)",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "example": "CONVERGED"
-                    },
-                    "track": {
-                      "type": "string",
-                      "example": "BIO_MEDICAL"
-                    },
-                    "domain": {
-                      "type": "string",
-                      "example": "Prognostic-Synthesis"
-                    },
-                    "synthetic_biotarget_trajectory": {
-                      "type": "array",
-                      "items": {
-                        "type": "number"
-                      },
-                      "example": [
-                        0.3205,
-                        0.3354,
-                        0.3129,
-                        0.3281
-                      ]
-                    },
-                    "physical_boundary_conformance": {
-                      "type": "number",
-                      "example": 0.987
-                    },
-                    "regulatory_scope": {
-                      "type": "string",
-                      "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"
-                    },
-                    "phi_retention": {
-                      "type": "string",
-                      "example": "ZERO_PII_SCALAR_ONLY"
-                    },
-                    "effective_damping_zeta": {
-                      "type": "number",
-                      "example": 1.0642
-                    },
-                    "silicon_reflex_ms": {
-                      "type": "number",
-                      "example": 0.0079
-                    },
-                    "seal_popw": {
-                      "type": "string",
-                      "example": "SEAL-POPW-0051003C-4073FD8FD8338C33F7F4A864B255DB092E4CCA3585FAA02D6E8F08AB996A410A"
-                    },
-                    "telemetry": {
-                      "$ref": "#/components/schemas/HardwareTelemetryResponse"
-                    }
-                  }
+                  "type": "object"
+                },
+                "example": {
+                  "context_id": "zero-phi-trajectory-sim-01",
+                  "domain": "Prognostic-Synthesis",
+                  "effective_damping_zeta": 1.0878,
+                  "equilibrium_vector": [
+                    0.4878,
+                    0.2339,
+                    -0.1297,
+                    0.5705
+                  ],
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "physical_boundary_conformance": 0.9838,
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-374B05F7DAE5D1586E9F9FF83187757C",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-2C828F8478FDC5BC16F12AFA8A68A774",
+                  "silicon_reflex_ms": 0.0079,
+                  "state_scalars": [
+                    0.71,
+                    0.34,
+                    -0.19,
+                    0.83
+                  ],
+                  "status": "CONVERGED",
+                  "synthetic_biotarget_trajectory": [
+                    0.5222,
+                    0.2556,
+                    -0.1262,
+                    0.609
+                  ],
+                  "target_damping": 1.06,
+                  "telemetry": {
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30446613,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5553
+                  },
+                  "track": "BIO_MEDICAL"
                 }
               }
             }
           },
-          "400": {
-            "description": "Invalid scalar dimension or parameter out of bounds"
-          },
           "401": {
-            "description": "Unauthorized direct access to Bio-Medical Homeostasis Track"
+            "description": "Unauthorized direct access to Bio-Life Science Track"
           }
         }
       }
@@ -345,43 +409,102 @@
     "/v1/pharma/predict": {
       "post": {
         "tags": [
-          "Bioreactor Kinematics"
+          "Clinical, Rehab & Cryo"
         ],
-        "summary": "Bioreactor Kinematics",
-        "description": "Cellular culture bioreactor hydrodynamic shear equilibrium and dissolved oxygen phase stabilization co-processor.",
+        "summary": "B4 | Bioreactor Kinematics",
+        "description": "Cellular culture bioreactor hydrodynamic shear stress damping and dissolved oxygen phase stabilization. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "bioreactor_kinematics",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DisturbancePayload"
+                "type": "object",
+                "properties": {
+                  "impeller_shear_stress_pa": {
+                    "type": "number",
+                    "example": 18.4
+                  },
+                  "dissolved_oxygen_pct": {
+                    "type": "number",
+                    "example": 42.0
+                  },
+                  "broth_viscosity_cp": {
+                    "type": "number",
+                    "example": 210.0
+                  }
+                }
               },
               "example": {
-                "flux_potential_v": 0.64,
-                "gradient_velocity": 610.0,
-                "gradient_acceleration": 18500.0,
-                "active_strain": 1.45
+                "impeller_shear_stress_pa": 18.4,
+                "dissolved_oxygen_pct": 42.0,
+                "broth_viscosity_cp": 210.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B4 | Bioreactor Kinematics payload",
+                  "value": {
+                    "impeller_shear_stress_pa": 18.4,
+                    "dissolved_oxygen_pct": 42.0,
+                    "broth_viscosity_cp": 210.0
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Bioreactor hydrodynamic shear equilibrium converged",
+            "description": "B4 | Bioreactor Kinematics converged (Zero-PRNG + SEAL-PoPW)",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReflexSolutionResponse"
+                  "type": "object"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Pharma-Bioreactor | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.384,
+                  "domain": "Pharma-Bioreactor",
+                  "domain_metrics": {
+                    "agitation_shear_reduction_pa": 4.239,
+                    "cellular_viability_protection_pct": 95.03,
+                    "units": {
+                      "agitation_shear_reduction_pa": "Pascals (Pa)",
+                      "cellular_viability_protection_pct": "percent (%)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0072,
+                  "hardware_seal_id": "SEAL-0051003C-3885E6295E5D95D0ADCEB32B814C772C7C0D9FD132B3CF80013B0A600E6638EA",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-9BD19C0BCCA444F4A85E053E849451D9",
+                  "state_mode": 1,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30446614,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5599
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.866
                 }
               }
             }
           },
-          "400": {
-            "description": "Invalid disturbance parameters"
-          },
           "401": {
-            "description": "Unauthorized direct access"
+            "description": "Unauthorized direct access to Bio-Life Science Track"
           }
         }
       }
@@ -389,43 +512,102 @@
     "/v1/chemistry/predict": {
       "post": {
         "tags": [
-          "Precision Synthesis"
+          "Clinical, Rehab & Cryo"
         ],
-        "summary": "Precision Synthesis",
-        "description": "Continuous flow chemical reactor exothermic phase runaway damping and catalyst activation stabilization.",
+        "summary": "B5 | Precision Synthesis",
+        "description": "Continuous flow chemical reactor exothermic phase runaway damping and catalyst activation stabilization. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "precision_synthesis",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DisturbancePayload"
+                "type": "object",
+                "properties": {
+                  "reactor_temp_k": {
+                    "type": "number",
+                    "example": 395.0
+                  },
+                  "exothermic_heat_flux_w_m2": {
+                    "type": "number",
+                    "example": 5800.0
+                  },
+                  "catalyst_activity_index": {
+                    "type": "number",
+                    "example": 0.88
+                  }
+                }
               },
               "example": {
-                "flux_potential_v": 0.78,
-                "gradient_velocity": 820.0,
-                "gradient_acceleration": 24000.0,
-                "active_strain": 1.72
+                "reactor_temp_k": 395.0,
+                "exothermic_heat_flux_w_m2": 5800.0,
+                "catalyst_activity_index": 0.88
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B5 | Precision Synthesis payload",
+                  "value": {
+                    "reactor_temp_k": 395.0,
+                    "exothermic_heat_flux_w_m2": 5800.0,
+                    "catalyst_activity_index": 0.88
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Precision synthesis exothermic runaway quenched",
+            "description": "B5 | Precision Synthesis converged (Zero-PRNG + SEAL-PoPW)",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReflexSolutionResponse"
+                  "type": "object"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Precision-Chemistry | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.522,
+                  "domain": "Precision-Chemistry",
+                  "domain_metrics": {
+                    "exothermic_quenching_efficiency_pct": 100.0,
+                    "thermal_runaway_margin_k": 67.12,
+                    "units": {
+                      "exothermic_quenching_efficiency_pct": "percent (%)",
+                      "thermal_runaway_margin_k": "Kelvin (K)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0063,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-A94503033B994C6E6BE6A715F3D835C67ADFF778F67B14603008F1FCF50ACF4A",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2F2469DA95541759299395EC4F910F75",
+                  "state_mode": 3,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0019,
+                    "gen_cycle": 30446616,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5536
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.843
                 }
               }
             }
           },
-          "400": {
-            "description": "Invalid disturbance parameters"
-          },
           "401": {
-            "description": "Unauthorized direct access"
+            "description": "Unauthorized direct access to Bio-Life Science Track"
           }
         }
       }
@@ -433,17 +615,39 @@
     "/v1/bio/stemcell-thermal": {
       "post": {
         "tags": [
-          "Stem Cell Isothermal"
+          "Clinical, Rehab & Cryo"
         ],
-        "summary": "Stem Cell Isothermal Homeostasis",
-        "description": "Isothermal homeostasis damping controller preventing micro-thermal acceleration during stem cell culture, media exchange, and gas purge (maintaining 37.0°C ±0.02°C).",
+        "summary": "B6 | Stem Cell Isothermal Homeostasis",
+        "description": "Isothermal homeostasis damping controller maintaining 37.0°C ±0.02°C during stem cell culture and media exchange. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "stemcell_thermal_homeostasis",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+                "type": "object",
+                "properties": {
+                  "state_scalars": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "example": [
+                      0.62,
+                      0.18,
+                      -0.14,
+                      0.75
+                    ]
+                  },
+                  "context_id": {
+                    "type": "string",
+                    "example": "ipsc-incubator-isothermal-01"
+                  },
+                  "target_damping": {
+                    "type": "number",
+                    "example": 1.04
+                  }
+                }
               },
               "example": {
                 "state_scalars": [
@@ -454,76 +658,75 @@
                 ],
                 "context_id": "ipsc-incubator-isothermal-01",
                 "target_damping": 1.04
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B6 | Stem Cell Isothermal Homeostasis payload",
+                  "value": {
+                    "state_scalars": [
+                      0.62,
+                      0.18,
+                      -0.14,
+                      0.75
+                    ],
+                    "context_id": "ipsc-incubator-isothermal-01",
+                    "target_damping": 1.04
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Stem cell isothermal damping converged",
+            "description": "B6 | Stem Cell Isothermal Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "example": "CONVERGED"
-                    },
-                    "track": {
-                      "type": "string",
-                      "example": "BIO_MEDICAL"
-                    },
-                    "domain": {
-                      "type": "string",
-                      "example": "StemCell-Isothermal"
-                    },
-                    "context_id": {
-                      "type": "string",
-                      "example": "ipsc-incubator-isothermal-01"
-                    },
-                    "stemcell_viability_protection_pct": {
-                      "type": "number",
-                      "example": 99.45
-                    },
-                    "isothermal_drift_milli_kelvin": {
-                      "type": "number",
-                      "example": 14.8
-                    },
-                    "temperature_stability_tolerance_c": {
-                      "type": "string",
-                      "example": "37.0°C ±0.02°C"
-                    },
-                    "effective_damping_zeta": {
-                      "type": "number",
-                      "example": 1.0442
-                    },
-                    "silicon_reflex_ms": {
-                      "type": "number",
-                      "example": 0.0079
-                    },
-                    "seal_popw": {
-                      "type": "string",
-                      "example": "SEAL-POPW-0051003C-9A8B7C6D"
-                    },
-                    "regulatory_scope": {
-                      "type": "string",
-                      "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"
-                    },
-                    "phi_retention": {
-                      "type": "string",
-                      "example": "ZERO_PII_SCALAR_ONLY"
-                    }
-                  }
+                  "type": "object"
+                },
+                "example": {
+                  "context_id": "ipsc-incubator-isothermal-01",
+                  "domain": "StemCell-Isothermal",
+                  "effective_damping_zeta": 1.0681,
+                  "equilibrium_vector": [
+                    0.4284,
+                    0.1248,
+                    -0.0959,
+                    0.5186
+                  ],
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "isothermal_drift_milli_kelvin": 16.39,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-1E8F4C793FE3D1515CB789E448A8F3B1",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-D28411FFAD0F589719F32904F9E09B13",
+                  "silicon_reflex_ms": 0.0079,
+                  "state_scalars": [
+                    0.62,
+                    0.18,
+                    -0.14,
+                    0.75
+                  ],
+                  "status": "CONVERGED",
+                  "stemcell_viability_protection_pct": 99.6,
+                  "target_damping": 1.04,
+                  "telemetry": {
+                    "entropy_ent": 0.0014,
+                    "gen_cycle": 30446617,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5614
+                  },
+                  "temperature_stability_tolerance_c": "37.0°C ±0.02°C",
+                  "track": "BIO_MEDICAL"
                 }
               }
             }
           },
-          "400": {
-            "description": "Invalid scalar parameters or missing context_id"
-          },
           "401": {
-            "description": "Unauthorized direct access"
+            "description": "Unauthorized direct access to Bio-Life Science Track"
           }
         }
       }
@@ -531,17 +734,39 @@
     "/v1/bio/cryo-homeostasis": {
       "post": {
         "tags": [
-          "Cryopreservation & Thawing"
+          "Clinical, Rehab & Cryo"
         ],
-        "summary": "Cryopreservation & Thawing Homeostasis",
-        "description": "Cryopreservation and thawing latent heat spike quench controller preventing intracellular ice crystal formation in cell therapies and organoids.",
+        "summary": "B7 | Cryopreservation & Thawing Homeostasis",
+        "description": "Cryopreservation and thawing latent heat spike quench controller preventing intracellular ice crystal formation. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "cryo_homeostasis",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+                "type": "object",
+                "properties": {
+                  "state_scalars": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "example": [
+                      0.79,
+                      -0.41,
+                      0.36,
+                      0.88
+                    ]
+                  },
+                  "context_id": {
+                    "type": "string",
+                    "example": "crf-latent-heat-quench-01"
+                  },
+                  "target_damping": {
+                    "type": "number",
+                    "example": 1.09
+                  }
+                }
               },
               "example": {
                 "state_scalars": [
@@ -552,76 +777,75 @@
                 ],
                 "context_id": "crf-latent-heat-quench-01",
                 "target_damping": 1.09
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B7 | Cryopreservation & Thawing Homeostasis payload",
+                  "value": {
+                    "state_scalars": [
+                      0.79,
+                      -0.41,
+                      0.36,
+                      0.88
+                    ],
+                    "context_id": "crf-latent-heat-quench-01",
+                    "target_damping": 1.09
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Cryopreservation latent heat spike quenched",
+            "description": "B7 | Cryopreservation & Thawing Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "example": "CONVERGED"
-                    },
-                    "track": {
-                      "type": "string",
-                      "example": "BIO_MEDICAL"
-                    },
-                    "domain": {
-                      "type": "string",
-                      "example": "Cryo-Homeostasis"
-                    },
-                    "context_id": {
-                      "type": "string",
-                      "example": "crf-latent-heat-quench-01"
-                    },
-                    "latent_heat_spike_quench_pct": {
-                      "type": "number",
-                      "example": 98.62
-                    },
-                    "ice_crystal_damage_arrest_score": {
-                      "type": "number",
-                      "example": 0.9892
-                    },
-                    "thawing_phase_stability_index": {
-                      "type": "number",
-                      "example": 0.9885
-                    },
-                    "effective_damping_zeta": {
-                      "type": "number",
-                      "example": 1.0945
-                    },
-                    "silicon_reflex_ms": {
-                      "type": "number",
-                      "example": 0.0079
-                    },
-                    "seal_popw": {
-                      "type": "string",
-                      "example": "SEAL-POPW-0051003C-9A8B7C6E"
-                    },
-                    "regulatory_scope": {
-                      "type": "string",
-                      "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"
-                    },
-                    "phi_retention": {
-                      "type": "string",
-                      "example": "ZERO_PII_SCALAR_ONLY"
-                    }
-                  }
+                  "type": "object"
+                },
+                "example": {
+                  "context_id": "crf-latent-heat-quench-01",
+                  "domain": "Cryo-Homeostasis",
+                  "effective_damping_zeta": 1.118,
+                  "equilibrium_vector": [
+                    0.538,
+                    -0.2785,
+                    0.2456,
+                    0.5996
+                  ],
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "ice_crystal_damage_arrest_score": 0.9842,
+                  "latent_heat_spike_quench_pct": 98.81,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8D19284A6780F36096866A684B713129",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-36A8EC3D6469ED915506D69724222677",
+                  "silicon_reflex_ms": 0.0079,
+                  "state_scalars": [
+                    0.79,
+                    -0.41,
+                    0.36,
+                    0.88
+                  ],
+                  "status": "CONVERGED",
+                  "target_damping": 1.09,
+                  "telemetry": {
+                    "entropy_ent": 0.0019,
+                    "gen_cycle": 30446619,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5585
+                  },
+                  "thawing_phase_stability_index": 0.991,
+                  "track": "BIO_MEDICAL"
                 }
               }
             }
           },
-          "400": {
-            "description": "Invalid scalar parameters or missing context_id"
-          },
           "401": {
-            "description": "Unauthorized direct access"
+            "description": "Unauthorized direct access to Bio-Life Science Track"
           }
         }
       }
@@ -629,17 +853,39 @@
     "/v1/bio/agtech-seed-thermal": {
       "post": {
         "tags": [
-          "AgTech & Seed Thermal"
+          "Clinical, Rehab & Cryo"
         ],
-        "summary": "AgTech & Seed Thermal Homeostasis",
-        "description": "Thermal flux overshoot arrest controller for high-value F1 seed priming and plant tissue culture chambers, maximizing germination rates.",
+        "summary": "B8 | AgTech & Seed Thermal Homeostasis",
+        "description": "Thermal flux overshoot arrest controller for high-value F1 seed priming and plant tissue culture chambers. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "agtech_seed_thermal_homeostasis",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+                "type": "object",
+                "properties": {
+                  "state_scalars": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "example": [
+                      0.55,
+                      0.21,
+                      -0.17,
+                      0.69
+                    ]
+                  },
+                  "context_id": {
+                    "type": "string",
+                    "example": "f1-seed-priming-chamber-01"
+                  },
+                  "target_damping": {
+                    "type": "number",
+                    "example": 1.03
+                  }
+                }
               },
               "example": {
                 "state_scalars": [
@@ -650,76 +896,1530 @@
                 ],
                 "context_id": "f1-seed-priming-chamber-01",
                 "target_damping": 1.03
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B8 | AgTech & Seed Thermal Homeostasis payload",
+                  "value": {
+                    "state_scalars": [
+                      0.55,
+                      0.21,
+                      -0.17,
+                      0.69
+                    ],
+                    "context_id": "f1-seed-priming-chamber-01",
+                    "target_damping": 1.03
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Seed thermal overshoot arrest converged",
+            "description": "B8 | AgTech & Seed Thermal Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "example": "CONVERGED"
-                    },
-                    "track": {
-                      "type": "string",
-                      "example": "BIO_MEDICAL"
-                    },
-                    "domain": {
-                      "type": "string",
-                      "example": "AgTech-Seed-Thermal"
-                    },
-                    "context_id": {
-                      "type": "string",
-                      "example": "f1-seed-priming-chamber-01"
-                    },
-                    "germination_preservation_rate_pct": {
-                      "type": "number",
-                      "example": 99.02
-                    },
-                    "thermal_overshoot_arrest_milli_c": {
-                      "type": "number",
-                      "example": 22.45
-                    },
-                    "vitrification_suppression_index": {
-                      "type": "number",
-                      "example": 0.9878
-                    },
-                    "effective_damping_zeta": {
-                      "type": "number",
-                      "example": 1.0345
-                    },
-                    "silicon_reflex_ms": {
-                      "type": "number",
-                      "example": 0.0079
-                    },
-                    "seal_popw": {
-                      "type": "string",
-                      "example": "SEAL-POPW-0051003C-9A8B7C6F"
-                    },
-                    "regulatory_scope": {
-                      "type": "string",
-                      "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"
-                    },
-                    "phi_retention": {
-                      "type": "string",
-                      "example": "ZERO_PII_SCALAR_ONLY"
-                    }
-                  }
+                  "type": "object"
+                },
+                "example": {
+                  "context_id": "f1-seed-priming-chamber-01",
+                  "domain": "AgTech-Seed-Thermal",
+                  "effective_damping_zeta": 1.058,
+                  "equilibrium_vector": [
+                    0.3812,
+                    0.146,
+                    -0.117,
+                    0.4786
+                  ],
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "germination_preservation_rate_pct": 99.11,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-BD3718B810685645C0E74AB298EA11E0",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-AF43975097BD2073D94924681FB53C25",
+                  "silicon_reflex_ms": 0.0079,
+                  "state_scalars": [
+                    0.55,
+                    0.21,
+                    -0.17,
+                    0.69
+                  ],
+                  "status": "CONVERGED",
+                  "target_damping": 1.03,
+                  "telemetry": {
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30446621,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5599
+                  },
+                  "thermal_overshoot_arrest_milli_c": 22.88,
+                  "track": "BIO_MEDICAL",
+                  "vitrification_suppression_index": 0.9868
                 }
               }
             }
           },
-          "400": {
-            "description": "Invalid scalar parameters or missing context_id"
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/molecular-docking": {
+      "post": {
+        "tags": [
+          "Drug Discovery"
+        ],
+        "summary": "B9 | Molecular Docking Ising Optimizer",
+        "description": "Zero-PRNG analog Ising ground-state conformational solver for ligand-pocket binding free energy and conformational damping. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_molecular_docking",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ligand_mw_da": {
+                    "type": "number",
+                    "example": 420.0
+                  },
+                  "binding_pocket_hydrophobicity": {
+                    "type": "number",
+                    "example": 0.68
+                  },
+                  "torsion_angles_count": {
+                    "type": "number",
+                    "example": 6
+                  },
+                  "target_temp_k": {
+                    "type": "number",
+                    "example": 310.15
+                  }
+                }
+              },
+              "example": {
+                "ligand_mw_da": 420.0,
+                "binding_pocket_hydrophobicity": 0.68,
+                "torsion_angles_count": 6,
+                "target_temp_k": 310.15
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B9 | Molecular Docking Ising Optimizer payload",
+                  "value": {
+                    "ligand_mw_da": 420.0,
+                    "binding_pocket_hydrophobicity": 0.68,
+                    "torsion_angles_count": 6,
+                    "target_temp_k": 310.15
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B9 | Molecular Docking Ising Optimizer converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "binding_free_energy_kcal": -8.797,
+                  "conformational_zeta": 1.092,
+                  "control_intensity": 0.724,
+                  "docking_stability_grade": "MODERATE_STABLE",
+                  "domain": "Molecular-Docking-Ising",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0109,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-0C303AB052A4731DA76E394A986C584523D95F6A34DA3F127632CEABFD27E708",
+                  "ising_ground_state_energy": -22.2743,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-6D4ACE27D3778B8BDCB746DB345B92F9",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-0BDD7786DCEEE5CCC5E3637A32955F81",
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.0015,
+                    "gen_cycle": 30446623,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5564
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.092
+                }
+              }
+            }
           },
           "401": {
-            "description": "Unauthorized direct access"
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/lnp-formulation": {
+      "post": {
+        "tags": [
+          "Drug Discovery"
+        ],
+        "summary": "B10 | LNP Formulation Homeostasis",
+        "description": "Microfluidic lipid nanoparticle (mRNA/siRNA) encapsulation efficiency, shear damping zeta, PDI, and polymorphism risk controller. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_lnp_formulation",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "flow_rate_ratio": {
+                    "type": "number",
+                    "example": 3.0
+                  },
+                  "total_flow_ml_min": {
+                    "type": "number",
+                    "example": 12.0
+                  },
+                  "lipid_np_ratio": {
+                    "type": "number",
+                    "example": 6.0
+                  },
+                  "mixing_temp_c": {
+                    "type": "number",
+                    "example": 25.0
+                  }
+                }
+              },
+              "example": {
+                "flow_rate_ratio": 3.0,
+                "total_flow_ml_min": 12.0,
+                "lipid_np_ratio": 6.0,
+                "mixing_temp_c": 25.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B10 | LNP Formulation Homeostasis payload",
+                  "value": {
+                    "flow_rate_ratio": 3.0,
+                    "total_flow_ml_min": 12.0,
+                    "lipid_np_ratio": 6.0,
+                    "mixing_temp_c": 25.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B10 | LNP Formulation Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "control_intensity": 0.56,
+                  "domain": "LNP-Formulation-Homeostasis",
+                  "encapsulation_efficiency_pct": 98.31,
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0348,
+                  "hardware_seal_id": "SEAL-0051003C-B7CC27F958FA6173F96B2745CF596649356842BA08160C23C7091ED82DD4D59E",
+                  "particle_polydispersity_pdi": 0.045,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "polymorphism_risk": "LOW",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-5385D213637722AF1307B78E161F9D5B",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-7E1FD1B6128A8E8D0D366F7DF662C2C4",
+                  "shear_damping_zeta": 1.1327,
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.0014,
+                    "gen_cycle": 30446624,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.556
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.1327
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/microfluidic-pkpd": {
+      "post": {
+        "tags": [
+          "Drug Discovery"
+        ],
+        "summary": "B11 | Microfluidic Organoid PK/PD Digital Twin",
+        "description": "Organ-on-chip organoid uptake equilibrium, cellular clearance damping zeta, and hepatotoxicity safety margin predictor. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_microfluidic_pkpd",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "perfusate_shear_dyne": {
+                    "type": "number",
+                    "example": 1.5
+                  },
+                  "membrane_permeability_cm_s": {
+                    "type": "number",
+                    "example": 0.00045
+                  },
+                  "drug_conc_um": {
+                    "type": "number",
+                    "example": 12.5
+                  },
+                  "tissue_porosity": {
+                    "type": "number",
+                    "example": 0.42
+                  }
+                }
+              },
+              "example": {
+                "perfusate_shear_dyne": 1.5,
+                "membrane_permeability_cm_s": 0.00045,
+                "drug_conc_um": 12.5,
+                "tissue_porosity": 0.42
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B11 | Microfluidic Organoid PK/PD Digital Twin payload",
+                  "value": {
+                    "perfusate_shear_dyne": 1.5,
+                    "membrane_permeability_cm_s": 0.00045,
+                    "drug_conc_um": 12.5,
+                    "tissue_porosity": 0.42
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B11 | Microfluidic Organoid PK/PD Digital Twin converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "cellular_clearance_zeta": 1.0558,
+                  "control_intensity": 0.441,
+                  "domain": "Microfluidic-PKPD-Twin",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0239,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-81424C7C3674F686EC86686EE2C0BCCF0ECE37967A65610AB49080520AA39D94",
+                  "hepatotoxicity_margin": 98.18,
+                  "organoid_uptake_equilibrium": 0.7054,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "pkpd_convergence_ms": 0.01,
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-89BFF03759AE90BAC8FBF13CFF3B7986",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-CB9E7CCAC92FF60EB258EBBE44C1D054",
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30446626,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5543
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.0558
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/lyophilization-stability": {
+      "post": {
+        "tags": [
+          "Drug Discovery"
+        ],
+        "summary": "B12 | Lyophilization Sublimation Stability",
+        "description": "Freeze-drying sublimation heat damping, protein aggregation suppression, and glass transition margin controller. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_lyophilization_stability",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shelf_temp_c": {
+                    "type": "number",
+                    "example": -32.0
+                  },
+                  "chamber_pressure_mtorr": {
+                    "type": "number",
+                    "example": 85.0
+                  },
+                  "protein_conc_mg_ml": {
+                    "type": "number",
+                    "example": 50.0
+                  },
+                  "cake_moisture_pct": {
+                    "type": "number",
+                    "example": 1.8
+                  }
+                }
+              },
+              "example": {
+                "shelf_temp_c": -32.0,
+                "chamber_pressure_mtorr": 85.0,
+                "protein_conc_mg_ml": 50.0,
+                "cake_moisture_pct": 1.8
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B12 | Lyophilization Sublimation Stability payload",
+                  "value": {
+                    "shelf_temp_c": -32.0,
+                    "chamber_pressure_mtorr": 85.0,
+                    "protein_conc_mg_ml": 50.0,
+                    "cake_moisture_pct": 1.8
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B12 | Lyophilization Sublimation Stability converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "aggregation_suppression_pct": 92.68,
+                  "batch_integrity_grade": "PHARMACOPEIA_OPTIMAL",
+                  "control_intensity": 0.565,
+                  "domain": "Lyophilization-Stability",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "glass_transition_margin_c": 12.94,
+                  "hardware_reflex_ms": 0.0079,
+                  "hardware_seal_id": "SEAL-0051003C-FCC4BF00DD2282641DF8D498F64B9D6EDBCB2908D075621536A13E3F8A1456B5",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-32133E6B03581FCD6CCB2CA6735B8271",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-F1586579249F72ADAAE4790A24477683",
+                  "status": "CONVERGED",
+                  "sublimation_heat_damping_zeta": 1.0277,
+                  "telemetry": {
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30446627,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.559
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.0277
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/neuro-modulation": {
+      "post": {
+        "tags": [
+          "MedTech, Genomics & CGT"
+        ],
+        "summary": "B13 | Neuro-Modulation Phase Sync",
+        "description": "Closed-loop neural oscillation phase cancellation damping, anti-phase gain, and electrode thermal drift safety guard. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_neuro_modulation",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "neural_oscillation_hz": {
+                    "type": "number",
+                    "example": 22.0
+                  },
+                  "stimulation_current_ma": {
+                    "type": "number",
+                    "example": 2.4
+                  },
+                  "electrode_impedance_kohm": {
+                    "type": "number",
+                    "example": 1.8
+                  },
+                  "tissue_temp_rise_c": {
+                    "type": "number",
+                    "example": 0.35
+                  }
+                }
+              },
+              "example": {
+                "neural_oscillation_hz": 22.0,
+                "stimulation_current_ma": 2.4,
+                "electrode_impedance_kohm": 1.8,
+                "tissue_temp_rise_c": 0.35
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B13 | Neuro-Modulation Phase Sync payload",
+                  "value": {
+                    "neural_oscillation_hz": 22.0,
+                    "stimulation_current_ma": 2.4,
+                    "electrode_impedance_kohm": 1.8,
+                    "tissue_temp_rise_c": 0.35
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B13 | Neuro-Modulation Phase Sync converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "anti_phase_gain": 0.499,
+                  "control_intensity": 0.499,
+                  "domain": "Neuro-Modulation-Sync",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0066,
+                  "hardware_seal_id": "SEAL-0051003C-538F139697C0B0EA82683FE96D61A83A9757DD409E552A1D1BFF5D1B226D22B5",
+                  "phase_cancellation_zeta": 1.0539,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2B9E61B2624CB3ACECFD722DFEFFAE97",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-10364E442B1D221A5824CAB88D4E1606",
+                  "status": "CONVERGED",
+                  "stimulation_safety_status": "SAFE_THERMAL_ENVELOPE",
+                  "telemetry": {
+                    "entropy_ent": 0.0018,
+                    "gen_cycle": 30446629,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5582
+                  },
+                  "thermal_drift_suppression_pct": 92.49,
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.0539
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/genomic-ising": {
+      "post": {
+        "tags": [
+          "MedTech, Genomics & CGT"
+        ],
+        "summary": "B14 | Genomic CRISPR Ising Optimizer",
+        "description": "Analog Ising ground-state gRNA spacer optimization, off-target suppression ratio, and cleavage specificity damping. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_genomic_ising",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "gc_content_pct": {
+                    "type": "number",
+                    "example": 52.0
+                  },
+                  "off_target_candidates": {
+                    "type": "number",
+                    "example": 3
+                  },
+                  "spacer_length_nt": {
+                    "type": "number",
+                    "example": 20
+                  },
+                  "secondary_structure_dg": {
+                    "type": "number",
+                    "example": -2.8
+                  }
+                }
+              },
+              "example": {
+                "gc_content_pct": 52.0,
+                "off_target_candidates": 3,
+                "spacer_length_nt": 20,
+                "secondary_structure_dg": -2.8
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B14 | Genomic CRISPR Ising Optimizer payload",
+                  "value": {
+                    "gc_content_pct": 52.0,
+                    "off_target_candidates": 3,
+                    "spacer_length_nt": 20,
+                    "secondary_structure_dg": -2.8
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B14 | Genomic CRISPR Ising Optimizer converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "circuit_stability_grade": "HIGH_SPECIFICITY_CRISPR",
+                  "cleavage_specificity_zeta": 1.1156,
+                  "control_intensity": 0.459,
+                  "domain": "Genomic-CRISPR-Ising",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0239,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-ABDBDEBD62FB2AEDB20B00FD41BDDFE544053F61B6F1F9F41AF18FE8E291A9A4",
+                  "off_target_suppression_ratio": 0.9664,
+                  "optimal_grna_ising_energy": -17.5583,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-6BFA8D812860608753DFFFDB8313EC67",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-4E93BBAD091AF7C184D861D1A3C00611",
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.0018,
+                    "gen_cycle": 30446631,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5579
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.1156
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/downstream-filtration": {
+      "post": {
+        "tags": [
+          "MedTech, Genomics & CGT"
+        ],
+        "summary": "B15 | Downstream TFF Filtration",
+        "description": "CGT viral vector tangential flow filtration membrane fouling damping, capsid integrity retention, and optimal flux. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_downstream_filtration",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "transmembrane_pressure_bar": {
+                    "type": "number",
+                    "example": 1.2
+                  },
+                  "crossflow_shear_rate": {
+                    "type": "number",
+                    "example": 4200.0
+                  },
+                  "feed_viscosity_cp": {
+                    "type": "number",
+                    "example": 4.5
+                  },
+                  "capsid_conc_vg_ml": {
+                    "type": "number",
+                    "example": 10000000000000.0
+                  }
+                }
+              },
+              "example": {
+                "transmembrane_pressure_bar": 1.2,
+                "crossflow_shear_rate": 4200.0,
+                "feed_viscosity_cp": 4.5,
+                "capsid_conc_vg_ml": 10000000000000.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B15 | Downstream TFF Filtration payload",
+                  "value": {
+                    "transmembrane_pressure_bar": 1.2,
+                    "crossflow_shear_rate": 4200.0,
+                    "feed_viscosity_cp": 4.5,
+                    "capsid_conc_vg_ml": 10000000000000.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B15 | Downstream TFF Filtration converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "capsid_integrity_retention_pct": 94.23,
+                  "control_intensity": 0.542,
+                  "domain": "Downstream-TFF-Filtration",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "fouling_damping_zeta": 1.0256,
+                  "hardware_reflex_ms": 0.0129,
+                  "hardware_seal_id": "SEAL-0051003C-DD8DE3C483C9946088FDC38401F1ED79DD2B2381AF5C79A714B6FC25F7F7738C",
+                  "optimal_flux_lmh": 27.33,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-59474A8155864605710F282ADA93464B",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-3B1F996E7264CF61416B7F3E09632E37",
+                  "shear_denaturation_risk": "LOW",
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30446632,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5539
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.0256
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/bioprinting-rheology": {
+      "post": {
+        "tags": [
+          "MedTech, Genomics & CGT"
+        ],
+        "summary": "B16 | Bioprinting Scaffold Rheology",
+        "description": "3D bioink nozzle shear-thinning damping, cell viability retention, and thermal nutrient uniformity controller. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_bioprinting_rheology",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nozzle_pressure_kpa": {
+                    "type": "number",
+                    "example": 45.0
+                  },
+                  "bioink_viscosity_pa_s": {
+                    "type": "number",
+                    "example": 18.5
+                  },
+                  "printhead_temp_c": {
+                    "type": "number",
+                    "example": 36.5
+                  },
+                  "scaffold_porosity_pct": {
+                    "type": "number",
+                    "example": 78.0
+                  }
+                }
+              },
+              "example": {
+                "nozzle_pressure_kpa": 45.0,
+                "bioink_viscosity_pa_s": 18.5,
+                "printhead_temp_c": 36.5,
+                "scaffold_porosity_pct": 78.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B16 | Bioprinting Scaffold Rheology payload",
+                  "value": {
+                    "nozzle_pressure_kpa": 45.0,
+                    "bioink_viscosity_pa_s": 18.5,
+                    "printhead_temp_c": 36.5,
+                    "scaffold_porosity_pct": 78.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B16 | Bioprinting Scaffold Rheology converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "cell_viability_retention_pct": 97.59,
+                  "control_intensity": 0.512,
+                  "domain": "Bioprinting-Scaffold-Rheology",
+                  "extrusion_fidelity_grade": "CLINICAL_GRADE_FIDELITY",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0244,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-BF222CCBB7A811F512A67310DB31F9C742F896A7C63BEB113251F6FA75DE0C5E",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-16A8670191BF580E615C2CC7D66F0B1A",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-029E2301DEE1A1BFE399415F40E8C257",
+                  "shear_thinning_zeta": 1.0227,
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.0016,
+                    "gen_cycle": 30446634,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.557
+                  },
+                  "thermal_nutrient_uniformity": 0.9808,
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.0227
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/cosmetic-emulsion": {
+      "post": {
+        "tags": [
+          "Cosmetics & Transdermal"
+        ],
+        "summary": "B17 | Cosmetic Emulsion Stability",
+        "description": "Cosmeceutical emulsion damping zeta, droplet coalescence resistance, and 3-year phase separation risk forecast. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_cosmetic_emulsion",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "homogenizer_rpm": {
+                    "type": "number",
+                    "example": 6500.0
+                  },
+                  "interfacial_tension_mn_m": {
+                    "type": "number",
+                    "example": 8.5
+                  },
+                  "oil_phase_ratio": {
+                    "type": "number",
+                    "example": 0.28
+                  },
+                  "storage_temp_c": {
+                    "type": "number",
+                    "example": 40.0
+                  }
+                }
+              },
+              "example": {
+                "homogenizer_rpm": 6500.0,
+                "interfacial_tension_mn_m": 8.5,
+                "oil_phase_ratio": 0.28,
+                "storage_temp_c": 40.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B17 | Cosmetic Emulsion Stability payload",
+                  "value": {
+                    "homogenizer_rpm": 6500.0,
+                    "interfacial_tension_mn_m": 8.5,
+                    "oil_phase_ratio": 0.28,
+                    "storage_temp_c": 40.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B17 | Cosmetic Emulsion Stability converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "control_intensity": 0.529,
+                  "domain": "Cosmetic-Emulsion-Stability",
+                  "droplet_coalescence_resistance": 0.8918,
+                  "emulsion_damping_zeta": 0.9877,
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.023,
+                  "hardware_seal_id": "SEAL-0051003C-B31F7FEC9449FC9A8F69D4B2E57D509707011B588820A97C9644A336C94AF558",
+                  "phase_separation_3yr_risk_pct": 10.92,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-A716A5C4975714EED7AD29D212A4D7DD",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-D02B2466A081D57B15DB1103BA871DD3",
+                  "shelf_stability_grade": "ACCELERATED_WATCH",
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.0014,
+                    "gen_cycle": 30446635,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5559
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.9877
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/transdermal-delivery": {
+      "post": {
+        "tags": [
+          "Cosmetics & Transdermal"
+        ],
+        "summary": "B18 | Transdermal Delivery Twin",
+        "description": "Liposomal dermal diffusion equilibrium, encapsulation shear damping, penetration index, and irritation safety margin. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_transdermal_delivery",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "liposome_size_nm": {
+                    "type": "number",
+                    "example": 110.0
+                  },
+                  "active_conc_pct": {
+                    "type": "number",
+                    "example": 2.5
+                  },
+                  "stratum_corneum_hydration": {
+                    "type": "number",
+                    "example": 0.65
+                  },
+                  "skin_surface_temp_c": {
+                    "type": "number",
+                    "example": 33.5
+                  }
+                }
+              },
+              "example": {
+                "liposome_size_nm": 110.0,
+                "active_conc_pct": 2.5,
+                "stratum_corneum_hydration": 0.65,
+                "skin_surface_temp_c": 33.5
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B18 | Transdermal Delivery Twin payload",
+                  "value": {
+                    "liposome_size_nm": 110.0,
+                    "active_conc_pct": 2.5,
+                    "stratum_corneum_hydration": 0.65,
+                    "skin_surface_temp_c": 33.5
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B18 | Transdermal Delivery Twin converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "control_intensity": 0.5,
+                  "dermal_diffusion_equilibrium": 0.7458,
+                  "dermal_penetration_index": 68.63,
+                  "domain": "Transdermal-Delivery-Twin",
+                  "encapsulation_shear_zeta": 1.0524,
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0234,
+                  "hardware_seal_id": "SEAL-0051003C-EB25A7B73C3191FDC43EBB214BE0AA063C0ABC39208EC73B6D65C0B5F41A5B4F",
+                  "irritation_margin_grade": "DERMAL_SAFE_OPTIMAL",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2E6936415338C2394E034A1837B79F92",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-83D9E490684376D1063CB449EE76387B",
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.0018,
+                    "gen_cycle": 30446637,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.558
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.0524
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/fermentation-homeostasis": {
+      "post": {
+        "tags": [
+          "FoodTech & Fermentation"
+        ],
+        "summary": "B19 | Precision Fermentation & Yeast Homeostasis",
+        "description": "Precision fermentation metabolic flux damping, Crabtree overflow suppression, and recombinant protein yield gain. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_fermentation_homeostasis",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "glucose_feed_g_l_h": {
+                    "type": "number",
+                    "example": 14.5
+                  },
+                  "dissolved_oxygen_pct": {
+                    "type": "number",
+                    "example": 38.0
+                  },
+                  "agitation_rpm": {
+                    "type": "number",
+                    "example": 420.0
+                  },
+                  "broth_ph": {
+                    "type": "number",
+                    "example": 5.8
+                  }
+                }
+              },
+              "example": {
+                "glucose_feed_g_l_h": 14.5,
+                "dissolved_oxygen_pct": 38.0,
+                "agitation_rpm": 420.0,
+                "broth_ph": 5.8
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B19 | Precision Fermentation & Yeast Homeostasis payload",
+                  "value": {
+                    "glucose_feed_g_l_h": 14.5,
+                    "dissolved_oxygen_pct": 38.0,
+                    "agitation_rpm": 420.0,
+                    "broth_ph": 5.8
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B19 | Precision Fermentation & Yeast Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "control_intensity": 0.647,
+                  "crabtree_overflow_suppression_pct": 97.23,
+                  "domain": "Fermentation-Yeast-Homeostasis",
+                  "fermenter_regime": "RESPIRATORY_OPTIMAL",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0342,
+                  "hardware_seal_id": "SEAL-0051003C-145BF68823C688DDC60E5BE8E76AC87D9316775EFC0D4D14E1D5ED672232395C",
+                  "metabolic_flux_zeta": 1.0825,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-F9C52681A8B971EEAC36B5255889C9DA",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-F5B97699DD50BCFC2871E6B8A4BA8F85",
+                  "status": "CONVERGED",
+                  "target_protein_yield_gain_pct": 22.31,
+                  "telemetry": {
+                    "entropy_ent": 0.0019,
+                    "gen_cycle": 30446639,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5587
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.0825
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/enzyme-kinetics": {
+      "post": {
+        "tags": [
+          "FoodTech & Fermentation"
+        ],
+        "summary": "B20 | Enzyme Kinetics & Probiotic Ising",
+        "description": "Catalytic stability damping, thermal denaturation margin, and multi-strain probiotic symbiosis Ising ground-state energy. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_enzyme_kinetics",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reaction_temp_c": {
+                    "type": "number",
+                    "example": 42.0
+                  },
+                  "substrate_conc_mm": {
+                    "type": "number",
+                    "example": 25.0
+                  },
+                  "medium_ph": {
+                    "type": "number",
+                    "example": 6.8
+                  },
+                  "strain_count": {
+                    "type": "number",
+                    "example": 8
+                  }
+                }
+              },
+              "example": {
+                "reaction_temp_c": 42.0,
+                "substrate_conc_mm": 25.0,
+                "medium_ph": 6.8,
+                "strain_count": 8
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B20 | Enzyme Kinetics & Probiotic Ising payload",
+                  "value": {
+                    "reaction_temp_c": 42.0,
+                    "substrate_conc_mm": 25.0,
+                    "medium_ph": 6.8,
+                    "strain_count": 8
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B20 | Enzyme Kinetics & Probiotic Ising converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "activity_retention_pct": 98.81,
+                  "catalytic_stability_zeta": 1.0726,
+                  "control_intensity": 0.475,
+                  "domain": "Enzyme-Kinetics-Ising",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0195,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-9DB738B0BE82A4725270E735A71BC738F66E32E2D693844F78AF43DEFC4879BB",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "probiotic_symbiosis_ising_energy": -12.8181,
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-F54D44F8DB2F87E6F5C70184807C2470",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-5DB48D0A8CE97896E4F63156E27ADEF1",
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30446641,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.559
+                  },
+                  "thermal_denaturation_margin_c": 28.68,
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.0726
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/food-rheology-encapsulation": {
+      "post": {
+        "tags": [
+          "FoodTech & Fermentation"
+        ],
+        "summary": "B21 | Food Rheology & Probiotic Encapsulation",
+        "description": "High-moisture extrusion viscoelastic fibrous damping, probiotic viability preservation, and texture uniformity index. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_food_rheology_encapsulation",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "extruder_shear_rate": {
+                    "type": "number",
+                    "example": 180.0
+                  },
+                  "moisture_content_pct": {
+                    "type": "number",
+                    "example": 58.0
+                  },
+                  "die_cooling_temp_c": {
+                    "type": "number",
+                    "example": 62.0
+                  },
+                  "coating_viscosity_cp": {
+                    "type": "number",
+                    "example": 320.0
+                  }
+                }
+              },
+              "example": {
+                "extruder_shear_rate": 180.0,
+                "moisture_content_pct": 58.0,
+                "die_cooling_temp_c": 62.0,
+                "coating_viscosity_cp": 320.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B21 | Food Rheology & Probiotic Encapsulation payload",
+                  "value": {
+                    "extruder_shear_rate": 180.0,
+                    "moisture_content_pct": 58.0,
+                    "die_cooling_temp_c": 62.0,
+                    "coating_viscosity_cp": 320.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B21 | Food Rheology & Probiotic Encapsulation converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "control_intensity": 0.518,
+                  "domain": "Food-Rheology-Encapsulation",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0189,
+                  "hardware_seal_id": "SEAL-0051003C-438DCD4C754E9AD79F686365432FDDFE04B549E974FA8A1969E496FE81F635D9",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "probiotic_viability_pct": 93.17,
+                  "process_stability_grade": "FIBROUS_TEXTURE_OPTIMAL",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-FFDFF015160E47108BD0A060725B0649",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-0C3A8176808C0CDA6FCC34E88D96A71E",
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.0013,
+                    "gen_cycle": 30446643,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5558
+                  },
+                  "texture_uniformity_index": 0.9611,
+                  "track": "BIO_LIFE_SCIENCE",
+                  "viscoelastic_fibrous_zeta": 1.1154,
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.1154
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/sports-biomechanics": {
+      "post": {
+        "tags": [
+          "Elite Sports & Equine"
+        ],
+        "summary": "B22 | Elite Sports Biomechanics Prognostics",
+        "description": "Musculoskeletal ground-reaction-force asymmetry damping, soft-tissue fatigue margin, readiness verdict, and recovery tapering gain. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_sports_biomechanics",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "grf_asymmetry_pct": {
+                    "type": "number",
+                    "example": 3.2
+                  },
+                  "joint_impact_g": {
+                    "type": "number",
+                    "example": 6.4
+                  },
+                  "acwr_workload_ratio": {
+                    "type": "number",
+                    "example": 1.12
+                  },
+                  "hrv_recovery_ms": {
+                    "type": "number",
+                    "example": 74.0
+                  }
+                }
+              },
+              "example": {
+                "grf_asymmetry_pct": 3.2,
+                "joint_impact_g": 6.4,
+                "acwr_workload_ratio": 1.12,
+                "hrv_recovery_ms": 74.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B22 | Elite Sports Biomechanics Prognostics payload",
+                  "value": {
+                    "grf_asymmetry_pct": 3.2,
+                    "joint_impact_g": 6.4,
+                    "acwr_workload_ratio": 1.12,
+                    "hrv_recovery_ms": 74.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B22 | Elite Sports Biomechanics Prognostics converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "control_intensity": 0.257,
+                  "domain": "Sports-Biomechanics-Prognostics",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0081,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-4C23B478A856054588AC0AF5AEDED098AC891D7C7C02CD092AF03A0C1EA389EC",
+                  "musculoskeletal_damping_zeta": 1.1019,
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-75B3EB1B90E9B7CEBD470D60450F2763",
+                  "readiness_status": "OPTIMAL",
+                  "recovery_tapering_gain": 0.2568,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-83F3DE48B6628E89E59A2290CE62C8E9",
+                  "soft_tissue_fatigue_margin_pct": 80.13,
+                  "status": "CONVERGED",
+                  "telemetry": {
+                    "entropy_ent": 0.0014,
+                    "gen_cycle": 30446645,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5561
+                  },
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.1019
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
+          }
+        }
+      }
+    },
+    "/v1/bio/equine-diagnostics": {
+      "post": {
+        "tags": [
+          "Elite Sports & Equine"
+        ],
+        "summary": "B23 | Equine Subclinical Lameness Diagnostics",
+        "description": "Thoroughbred racehorse subclinical lameness index, SDFT tendon fracture damping, race readiness verdict, and sprint shock safety margin. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "operationId": "solve_equine_diagnostics",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "hoof_impact_asymmetry_pct": {
+                    "type": "number",
+                    "example": 2.4
+                  },
+                  "sdft_tendon_temp_delta_c": {
+                    "type": "number",
+                    "example": 0.85
+                  },
+                  "stride_length_decay_pct": {
+                    "type": "number",
+                    "example": 1.9
+                  },
+                  "post_gallop_hr_recovery_sec": {
+                    "type": "number",
+                    "example": 115.0
+                  }
+                }
+              },
+              "example": {
+                "hoof_impact_asymmetry_pct": 2.4,
+                "sdft_tendon_temp_delta_c": 0.85,
+                "stride_length_decay_pct": 1.9,
+                "post_gallop_hr_recovery_sec": 115.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical B23 | Equine Subclinical Lameness Diagnostics payload",
+                  "value": {
+                    "hoof_impact_asymmetry_pct": 2.4,
+                    "sdft_tendon_temp_delta_c": 0.85,
+                    "stride_length_decay_pct": 1.9,
+                    "post_gallop_hr_recovery_sec": 115.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "B23 | Equine Subclinical Lameness Diagnostics converged (Zero-PRNG + SEAL-PoPW)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "control_intensity": 0.36,
+                  "domain": "Equine-Lameness-Diagnostics",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0227,
+                  "hardware_seal_id": "SEAL-0051003C-DAFC617DD3CC2853708D6E8D0B8C2DA1502AD0E2E9C8CB0B9EA3C94ABA7CC534",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-67368431B37B8E2A924EBA870C7F7452",
+                  "race_readiness_verdict": "RACE_READY",
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "seal_popw": "SEAL-POPW-0051003C-46AE45E518358353D450699795BEF381",
+                  "sprint_shock_safety_margin": 80.46,
+                  "status": "CONVERGED",
+                  "subclinical_lameness_index": 22.21,
+                  "telemetry": {
+                    "entropy_ent": 0.0018,
+                    "gen_cycle": 30446646,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5579
+                  },
+                  "tendon_fracture_damping_zeta": 1.034,
+                  "track": "BIO_LIFE_SCIENCE",
+                  "zero_prng_deterministic": true,
+                  "zeta": 1.034
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized direct access to Bio-Life Science Track"
           }
         }
       }
@@ -727,209 +2427,34 @@
   },
   "components": {
     "schemas": {
-      "SubstrateScalarsRequest": {
-        "type": "object",
-        "required": [
-          "state_scalars",
-          "context_id"
-        ],
-        "properties": {
-          "state_scalars": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            },
-            "minItems": 4,
-            "maxItems": 4,
-            "example": [
-              0.45,
-              0.52,
-              0.48,
-              0.5
-            ],
-            "description": "4-variable normalized physical state scalar vector."
-          },
-          "context_id": {
-            "type": "string",
-            "example": "context-infra-zone-01",
-            "description": "Operational context or telemetry zone identifier."
-          },
-          "target_damping": {
-            "type": "number",
-            "minimum": 0.1,
-            "maximum": 2.0,
-            "example": 0.95,
-            "description": "Target dimensionless damping ratio zeta (0.1 to 2.0)."
-          }
-        }
-      },
-      "DisturbancePayload": {
-        "properties": {
-          "active_strain": {
-            "example": 1.55,
-            "format": "double",
-            "maximum": 10,
-            "minimum": 0,
-            "type": "number"
-          },
-          "flux_potential_v": {
-            "example": 0.082,
-            "format": "double",
-            "maximum": 1.2,
-            "minimum": -1.2,
-            "type": "number"
-          },
-          "gradient_acceleration": {
-            "example": 16000.0,
-            "format": "double",
-            "maximum": 50000,
-            "minimum": -50000,
-            "type": "number"
-          },
-          "gradient_velocity": {
-            "example": 520.0,
-            "format": "double",
-            "maximum": 5000,
-            "minimum": -5000,
-            "type": "number"
-          }
-        },
-        "required": [
-          "flux_potential_v",
-          "gradient_velocity",
-          "gradient_acceleration",
-          "active_strain"
-        ],
-        "type": "object"
-      },
-      "ReflexSolutionResponse": {
-        "properties": {
-          "cognitive_synthesis": {
-            "example": "[Physical AI Core] Domain: Universal-Equilibrium | Regime: Overdamped Stability | Equilibrium Converged",
-            "type": "string"
-          },
-          "control_intensity": {
-            "example": 0.705,
-            "format": "double",
-            "type": "number"
-          },
-          "domain": {
-            "example": "Universal-Equilibrium",
-            "type": "string"
-          },
-          "equilibrium_converged": {
-            "example": true,
-            "type": "boolean"
-          },
-          "hardware_reflex_ms": {
-            "example": 0.0066,
-            "format": "double",
-            "type": "number"
-          },
-          "hardware_seal_id": {
-            "example": "SEAL-0051003C3434510C32333934-3FF34CA2B8E68BEBB2265E24C03F79AF43612046715AAAA436B8919C94423124",
-            "type": "string"
-          },
-          "state_mode": {
-            "example": 3,
-            "format": "int32",
-            "minimum": 0,
-            "type": "integer"
-          },
-          "status": {
-            "example": "hardware_active",
-            "type": "string"
-          },
-          "telemetry": {
-            "$ref": "#/components/schemas/HardwareTelemetryResponse"
-          },
-          "trajectory_summary": {
-            "example": "Temporal Buffer Active: Secure frames retained.",
-            "type": "string"
-          },
-          "zeta": {
-            "example": 1.0293,
-            "format": "double",
-            "type": "number"
-          }
-        },
-        "required": [
-          "status",
-          "domain",
-          "zeta",
-          "control_intensity",
-          "state_mode",
-          "hardware_seal_id",
-          "equilibrium_converged",
-          "hardware_reflex_ms",
-          "cognitive_synthesis",
-          "trajectory_summary",
-          "telemetry"
-        ],
-        "type": "object"
-      },
-      "ErrorResponse": {
-        "properties": {
-          "code": {
-            "format": "int32",
-            "minimum": 0,
-            "type": "integer"
-          },
-          "error": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "error",
-          "code",
-          "message"
-        ],
-        "type": "object"
-      },
       "HardwareTelemetryResponse": {
+        "type": "object",
         "properties": {
-          "entropy_ent": {
-            "example": 0.001,
-            "format": "double",
-            "type": "number"
-          },
-          "gen_cycle": {
-            "example": 95920383,
-            "format": "int64",
-            "minimum": 0,
-            "type": "integer"
-          },
-          "hardware_connected": {
-            "example": true,
-            "type": "boolean"
-          },
           "hardware_uid": {
-            "example": "0051003C3434510C32333934",
-            "type": "string"
-          },
-          "shock_rate_pct": {
-            "example": 200.0,
-            "format": "double",
-            "type": "number"
+            "type": "string",
+            "example": "0051003C3434510C32333934"
           },
           "v_out_measured_v": {
-            "example": 0.085,
-            "format": "double",
-            "type": "number"
+            "type": "number",
+            "example": 0.5504
+          },
+          "entropy_ent": {
+            "type": "number",
+            "example": 0.0013
+          },
+          "shock_rate_pct": {
+            "type": "number",
+            "example": 200.0
+          },
+          "gen_cycle": {
+            "type": "integer",
+            "example": 82920115
+          },
+          "hardware_connected": {
+            "type": "boolean",
+            "example": true
           }
-        },
-        "required": [
-          "hardware_uid",
-          "v_out_measured_v",
-          "entropy_ent",
-          "shock_rate_pct",
-          "gen_cycle",
-          "hardware_connected"
-        ],
-        "type": "object"
+        }
       }
     }
   }

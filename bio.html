@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEOMA Bio-Homeostasis & Life Science: Physical AI (5 Domains)</title>
+    <title>NEOMA Bio-Homeostasis & Life Science: 23 Domains (v6.0.0 · 40 Total Endpoints)</title>
     <style>
         :root {
             --bg-color: #0b0f19;
@@ -19,696 +19,203 @@
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
             --font-mono: 'JetBrains Mono', 'Courier New', monospace;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
             font-family: var(--font-sans);
             line-height: 1.6;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 20% 40%, rgba(16, 185, 129, 0.06), transparent 30%),
                 radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.06), transparent 30%);
             min-height: 100vh;
         }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 2.5rem;
-        }
-
+        .container { max-width: 1240px; margin: 0 auto; padding: 2rem; }
+        header { text-align: center; margin-bottom: 2.25rem; }
         .nav-switch {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            padding: 0.5rem 1.25rem;
-            border-radius: 9999px;
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid var(--border-color);
-            font-size: 0.875rem;
+            display: inline-flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center;
+            margin-bottom: 1.25rem; padding: 0.5rem 1.25rem; border-radius: 9999px;
+            background: rgba(30, 41, 59, 0.65); border: 1px solid var(--border-color); font-size: 0.875rem;
         }
-
-        .nav-switch a {
-            color: var(--cyan);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .nav-switch a:hover {
-            text-decoration: underline;
-        }
-
+        .nav-switch a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+        .nav-switch a:hover { text-decoration: underline; }
         h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
+            font-size: 2.35rem; font-weight: 800; margin-bottom: 0.5rem;
             background: linear-gradient(to right, var(--emerald), var(--cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--text-main);
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
-
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-
+        .subtitle { font-size: 1.12rem; color: var(--text-main); font-weight: 600; margin-bottom: 1.25rem; }
+        .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin-bottom: 1.25rem; }
         .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.35rem 0.85rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-decoration: none;
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.1);
-            transition: transform 0.2s, opacity 0.2s;
+            display: inline-flex; align-items: center; padding: 0.35rem 0.85rem; border-radius: 9999px;
+            font-size: 0.83rem; font-weight: 600; text-decoration: none; color: #fff;
+            border: 1px solid rgba(255,255,255,0.1); transition: transform 0.2s, opacity 0.2s;
         }
-
-        .badge:hover {
-            transform: translateY(-2px);
-            opacity: 0.95;
-        }
-
+        .badge:hover { transform: translateY(-2px); opacity: 0.95; }
         .badge-emerald { background-color: #065f46; color: #34d399; border-color: #10b981; }
         .badge-cyan { background-color: rgba(6, 182, 212, 0.2); color: #22d3ee; border-color: rgba(6, 182, 212, 0.4); }
         .badge-purple { background-color: #581c87; color: #c084fc; border-color: #a855f7; }
         .badge-blue { background-color: #1e3a8a; color: #93c5fd; border-color: #3b82f6; }
         .badge-dark { background-color: #1e293b; color: #cbd5e1; }
-
         .regulatory-banner {
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.08));
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 0.75rem;
-            padding: 1rem 1.5rem;
-            margin-bottom: 2rem;
-            text-align: left;
-            font-size: 0.9rem;
-            color: #e2e8f0;
+            border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 0.75rem;
+            padding: 1rem 1.4rem; margin-bottom: 2rem; text-align: left; font-size: 0.9rem; color: #e2e8f0;
         }
-
-        .regulatory-banner strong {
-            color: #34d399;
-        }
-
+        .regulatory-banner strong { color: #34d399; }
         .panel {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border-color);
-            border-radius: 1rem;
-            padding: 1.5rem;
-            margin-bottom: 2.5rem;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            background: var(--card-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color); border-radius: 1rem; padding: 1.5rem;
+            margin-bottom: 2rem; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
         }
-
         .panel-header {
-            font-family: var(--font-mono);
-            font-size: 0.875rem;
-            color: var(--emerald);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 1rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
+            font-family: var(--font-mono); font-size: 0.85rem; color: var(--emerald);
+            border-bottom: 1px solid var(--border-color); padding-bottom: 0.85rem; margin-bottom: 1.25rem;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
         }
-
         .status-indicator {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background-color: var(--emerald);
-            border-radius: 50%;
-            margin-right: 8px;
-            box-shadow: 0 0 8px var(--emerald);
-            animation: pulse 1.5s infinite;
+            display: inline-block; width: 8px; height: 8px; background-color: var(--emerald);
+            border-radius: 50%; margin-right: 8px; box-shadow: 0 0 8px var(--emerald); animation: pulse 1.5s infinite;
         }
-
         @keyframes pulse {
             0% { opacity: 1; box-shadow: 0 0 8px var(--emerald); }
             50% { opacity: 0.5; box-shadow: 0 0 2px var(--emerald); }
             100% { opacity: 1; box-shadow: 0 0 8px var(--emerald); }
         }
-
         .oscilloscope {
-            width: 100%;
-            height: 200px;
-            background-color: #020617;
-            border: 1px solid var(--border-color);
-            border-radius: 0.5rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            overflow: hidden;
+            width: 100%; height: 170px; background-color: #020617;
+            border: 1px solid var(--border-color); border-radius: 0.5rem; margin-bottom: 1.25rem; overflow: hidden;
         }
-
-        canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .grid-5 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
+        canvas { display: block; width: 100%; height: 100%; }
+        .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
         .gauge-card {
-            background: rgba(2, 6, 23, 0.5);
-            border: 1px solid var(--border-color);
-            border-radius: 0.5rem;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+            background: rgba(2, 6, 23, 0.5); border: 1px solid var(--border-color);
+            border-radius: 0.5rem; padding: 1rem; display: flex; flex-direction: column; justify-content: center;
         }
-
-        .gauge-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        .gauge-value {
-            font-family: var(--font-mono);
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
+        .gauge-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem; font-weight: 600; }
+        .gauge-value { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
         .gauge-value.emerald { color: var(--emerald); }
         .gauge-value.cyan { color: var(--cyan); }
-        .gauge-value.violet { color: var(--violet); }
-        .gauge-value.small { font-size: 0.9rem; word-break: break-all; color: #94a3b8; }
+        .gauge-value.small { font-size: 0.86rem; word-break: break-all; color: #94a3b8; }
 
-        .tabs-header {
-            display: flex;
-            overflow-x: auto;
-            gap: 0.5rem;
-            padding-bottom: 0.75rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border-color);
+        .cat-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .cat-btn {
+            background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.25); color: #94a3b8;
+            padding: 0.55rem 0.95rem; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 700; transition: all 0.2s;
         }
+        .cat-btn:hover { color: #f8fafc; border-color: var(--cyan); }
+        .cat-btn.active { background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(6, 182, 212, 0.25)); border-color: var(--emerald); color: #34d399; }
 
+        .domain-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); }
         .tab-btn {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 0.75rem 1.25rem;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            font-family: var(--font-sans);
-            font-weight: 600;
-            font-size: 0.875rem;
-            white-space: nowrap;
-            transition: all 0.2s;
+            background: rgba(30, 41, 59, 0.55); border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 0.6rem 0.95rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.83rem; font-weight: 600; transition: all 0.2s;
         }
+        .tab-btn:hover { background: rgba(30, 41, 59, 0.9); color: var(--text-main); }
+        .tab-btn.active { background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: #34d399; }
 
-        .tab-btn:hover {
-            background: rgba(30, 41, 59, 0.8);
-            color: var(--text-main);
-        }
-
-        .tab-btn.active {
-            background: rgba(16, 185, 129, 0.15);
-            border-color: var(--emerald);
-            color: #34d399;
-        }
-
-        .tab-pane {
-            display: none;
-        }
-
-        .tab-pane.active {
-            display: block;
-            animation: fadeIn 0.25s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-
-        .form-group label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-        }
-
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; margin-bottom: 1.15rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+        .form-group label { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); }
         .form-group input {
-            background: #020617;
-            border: 1px solid var(--border-color);
-            color: var(--cyan);
-            font-family: var(--font-mono);
-            padding: 0.6rem 0.8rem;
-            border-radius: 0.35rem;
-            font-size: 0.9rem;
-            outline: none;
+            background: #020617; border: 1px solid var(--border-color); color: var(--cyan);
+            font-family: var(--font-mono); padding: 0.55rem 0.75rem; border-radius: 0.35rem; font-size: 0.88rem; outline: none;
         }
-
-        .form-group input:focus {
-            border-color: var(--emerald);
-        }
-
+        .form-group input:focus { border-color: var(--emerald); }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
         .btn-solve {
-            background: linear-gradient(135deg, var(--emerald), #059669);
-            color: #fff;
-            border: none;
-            padding: 0.75rem 1.75rem;
-            border-radius: 0.5rem;
-            font-weight: 700;
-            font-family: var(--font-mono);
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            background: linear-gradient(135deg, var(--emerald), #059669); color: #fff; border: none;
+            padding: 0.72rem 1.5rem; border-radius: 0.5rem; font-weight: 700; font-family: var(--font-mono);
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
         }
-
-        .btn-solve:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        .btn-solve:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+        .btn-empty {
+            background: rgba(30, 41, 59, 0.85); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 0.72rem 1.25rem; border-radius: 0.5rem; font-weight: 600; font-family: var(--font-mono); cursor: pointer;
         }
-
+        .btn-empty:hover { border-color: var(--cyan); color: #fff; }
         pre {
-            background: #030712;
-            border: 1px solid var(--border-color);
-            border-radius: 0.5rem;
-            padding: 1rem;
-            overflow-x: auto;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            color: #e2e8f0;
-            margin-top: 1rem;
+            background: #030712; border: 1px solid var(--border-color); border-radius: 0.5rem;
+            padding: 1rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.83rem;
+            color: #e2e8f0; margin-top: 1rem; max-height: 460px;
         }
-
         footer {
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.875rem;
+            margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border-color);
+            text-align: center; color: var(--text-muted); font-size: 0.86rem;
         }
-
-        footer a {
-            color: var(--cyan);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
+        footer a { color: var(--cyan); text-decoration: none; font-weight: 600; }
         footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
-
 <div class="container">
     <header>
         <div class="nav-switch">
-            <span>Track Mode:</span>
-            <strong style="color: #34d399;">Bio-Homeostasis (5 Domains)</strong>
+            <span>Track Mode (v6.0.0 · 40 Total Endpoints):</span>
+            <strong style="color: #34d399;">Bio-Life Science Track (23 Domains: B1–B23)</strong>
             <span>|</span>
-            <a href="index.html">Switch to Physical AI & Infrastructure (12 Domains) →</a>
+            <a href="index.html">Switch to Physical AI & Actuator SaaS Track (17 Domains) →</a>
         </div>
 
-        <h1>NEOMA Bio-Homeostasis & Life Science</h1>
-        <div class="subtitle">Sub-0.02ms Room-Temperature Physical Silicon Co-Processor for In Silico R&D (8 Domains)</div>
+        <h1>NEOMA Bio-Homeostasis & Life Science (v6.0.0)</h1>
+        <div class="subtitle">23-Domain Room-Temperature Analog Silicon Co-Processor — Drug Discovery, Genomics/CGT, Cosmetics, FoodTech & Sports/Equine</div>
 
         <div class="badges">
-            <a href="https://bio.neoma-pcam.com/bio/docs" class="badge badge-emerald" target="_blank">Bio Swagger Docs (/bio/docs)</a>
-            <a href="https://bio.neoma-pcam.com/bio/openapi.json" class="badge badge-blue" target="_blank">Bio OpenAPI JSON</a>
+            <a href="https://bio.neoma-pcam.com/bio/docs" class="badge badge-emerald" target="_blank">Bio Swagger Docs (23D)</a>
+            <a href="https://bio.neoma-pcam.com/openapi-bio.json" class="badge badge-blue" target="_blank">Bio OpenAPI JSON (23D)</a>
             <span class="badge badge-emerald">ZERO-PHI / ZERO-PII CERTIFIED</span>
-            <span class="badge badge-purple">Azure Marketplace & Biopharma R&D</span>
+            <span class="badge badge-purple">AWS & Azure Marketplace Life Science</span>
             <a href="https://github.com/neoma-pcam/pcam-live" class="badge badge-dark" target="_blank">GitHub Repository</a>
         </div>
 
         <div class="regulatory-banner">
-            <strong>🛡️ Regulatory Compliance & Privacy Architecture:</strong> Strictly certified for <em>Non-Clinical In Silico Research, Bioreactor Control, Cryo Preservation & Physiological Digital Twin Simulation</em>. The co-processor requires zero Patient Health Information (PHI) or Personally Identifiable Information (PII) — all input streams are processed exclusively as normalized dimensionless physical state scalars with verifiable hardware Root-of-Trust (SEAL-PoPW).
+            <strong>🛡️ Regulatory Compliance & Privacy Architecture (v6.0.0):</strong> Strictly certified for <em>Non-Clinical In Silico Research, Drug Discovery, Bioprocessing, Cosmeceuticals, Precision Fermentation, and Sports/Equine Biomechanics Digital Twin Simulation</em>. Every response carries <code>regulatory_scope: "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"</code>, <code>phi_retention: "ZERO_PII_SCALAR_ONLY"</code>, and hardware Root-of-Trust signatures (<code>SEAL-PoPW</code> + <code>puf_dynamic_seal</code>).
         </div>
     </header>
 
     <main>
-        <!-- Telemetry & Oscilloscope Panel -->
         <section class="panel">
             <div class="panel-header">
                 <div>
                     <span class="status-indicator"></span>
-                    [P-CAM 003 BIO-SUBSTRATE TELEMETRY] LATENCY: 0.0079 ms | LINK: ACTIVE | HARDWARE ENCLAVE
+                    [P-CAM 003 BIO-LIFE SCIENCE SUBSTRATE] 23 LIVE DOMAINS | LATENCY: &lt;0.02 ms | 100% ZERO-PRNG
                 </div>
                 <div>CORE UID: 0051003C3434510C32333934</div>
             </div>
-
-            <div class="oscilloscope">
-                <canvas id="bioCanvas"></canvas>
-            </div>
-
+            <div class="oscilloscope"><canvas id="bioCanvas"></canvas></div>
             <div class="grid-5">
-                <div class="gauge-card">
-                    <div class="gauge-label">Empirical Damping (ζ)</div>
-                    <div class="gauge-value emerald" id="val-zeta">1.0829</div>
-                </div>
-                <div class="gauge-card">
-                    <div class="gauge-label">Hardware Latency</div>
-                    <div class="gauge-value cyan" id="val-latency">0.0079 ms</div>
-                </div>
-                <div class="gauge-card">
-                    <div class="gauge-label">Regulatory Scope</div>
-                    <div class="gauge-value small" style="color: #34d399;">NON-CLINICAL R&D</div>
-                </div>
-                <div class="gauge-card">
-                    <div class="gauge-label">Privacy Retention</div>
-                    <div class="gauge-value small" style="color: #38bdf8;">ZERO_PII_SCALAR_ONLY</div>
-                </div>
-                <div class="gauge-card">
-                    <div class="gauge-label">Cryptographic Seal</div>
-                    <div class="gauge-value small" id="val-seal">SEAL-0051003C-D31940...</div>
-                </div>
+                <div class="gauge-card"><div class="gauge-label">Empirical Damping (ζ)</div><div class="gauge-value emerald" id="val-zeta">1.0829</div></div>
+                <div class="gauge-card"><div class="gauge-label">Hardware Reflex</div><div class="gauge-value cyan" id="val-latency">0.0072 ms</div></div>
+                <div class="gauge-card"><div class="gauge-label">Active Track</div><div class="gauge-value small" style="color:#34d399;">23 BIO / 40 TOTAL</div></div>
+                <div class="gauge-card"><div class="gauge-label">Privacy Retention</div><div class="gauge-value small" style="color:#38bdf8;">ZERO_PII_SCALAR_ONLY</div></div>
+                <div class="gauge-card"><div class="gauge-label">Cryptographic Seal</div><div class="gauge-value small" id="val-seal">SEAL-POPW-0051003C-...</div></div>
             </div>
         </section>
 
-        <!-- 8-Domain Interactive Showcase Panel -->
         <section class="panel">
-            <h2 style="font-size: 1.4rem; margin-bottom: 1rem; color: #f8fafc;">Bio-Medical, Cryo & Precision Chemistry Domains (8 Endpoints)</h2>
+            <h2 style="font-size: 1.35rem; margin-bottom: 0.9rem; color: #f8fafc;">Interactive 23-Domain Bio-Life Science Console (B1–B23)</h2>
+            <div class="cat-bar" id="catBar"></div>
+            <div class="domain-grid" id="domainTabs"></div>
 
-            <div class="tabs-header">
-                <button class="tab-btn active" onclick="switchBioTab('rehab')">B1 | Neuromuscular Rehabilitation</button>
-                <button class="tab-btn" onclick="switchBioTab('twin')">B2 | Physiological Digital Twin</button>
-                <button class="tab-btn" onclick="switchBioTab('prognostic')">B3 | Prognostic Bio-Trajectory</button>
-                <button class="tab-btn" onclick="switchBioTab('pharma')">B4 | Bioreactor Kinematics</button>
-                <button class="tab-btn" onclick="switchBioTab('chemistry')">B5 | Precision Synthesis</button>
-                <button class="tab-btn" onclick="switchBioTab('stemcell')">B6 | Stem Cell Isothermal</button>
-                <button class="tab-btn" onclick="switchBioTab('cryo')">B7 | Cryopreservation & Thawing</button>
-                <button class="tab-btn" onclick="switchBioTab('agtech')">B8 | AgTech & Seed Thermal</button>
-            </div>
-
-            <!-- Tab 1: Rehab Exoskeleton -->
-            <div id="tab-rehab" class="tab-pane active">
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>B1 | POST /v1/bio/rehab-homeostasis:</strong> Neuromuscular Rehabilitation tremor damping & involuntary mechanical compliance stabilizer for robotic prosthetics and rehabilitation exoskeletons.
-                </p>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>State Scalar [0]:</label>
-                        <input type="number" id="rehab-s0" value="0.64" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [1]:</label>
-                        <input type="number" id="rehab-s1" value="0.28" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [2]:</label>
-                        <input type="number" id="rehab-s2" value="-0.35" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [3]:</label>
-                        <input type="number" id="rehab-s3" value="0.72" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>Context ID:</label>
-                        <input type="text" id="rehab-ctx" value="exo-emg-tremor-sim-01">
-                    </div>
-                    <div class="form-group">
-                        <label>Target Damping (ζ):</label>
-                        <input type="number" id="rehab-target" value="1.05" step="0.01">
-                    </div>
+            <div id="activeDomainPanel">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+                    <h3 id="domTitle" style="color:#34d399;font-size:1.15rem;"></h3>
+                    <code id="domEndpoint" style="color:#38bdf8;font-size:0.86rem;"></code>
                 </div>
-                <button class="btn-solve" onclick="callBioEndpoint('rehab')">⚡ Execute Neuromuscular Damping</button>
-                <pre id="result-rehab">// Click above to execute against the live silicon enclave...</pre>
-            </div>
-
-            <!-- Tab 2: Physiological Twin -->
-            <div id="tab-twin" class="tab-pane">
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>B2 | POST /v1/bio/physiological-twin:</strong> Continuous organ-level cardiovascular & neural digital twin phase convergence under pharmacological perturbations.
-                </p>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>State Scalar [0]:</label>
-                        <input type="number" id="twin-s0" value="0.58" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [1]:</label>
-                        <input type="number" id="twin-s1" value="-0.22" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [2]:</label>
-                        <input type="number" id="twin-s2" value="0.41" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [3]:</label>
-                        <input type="number" id="twin-s3" value="0.67" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>Context ID:</label>
-                        <input type="text" id="twin-ctx" value="cardiac-neural-twin-01">
-                    </div>
-                    <div class="form-group">
-                        <label>Target Damping (ζ):</label>
-                        <input type="number" id="twin-target" value="1.08" step="0.01">
-                    </div>
+                <p id="domDesc" style="color: var(--text-muted); margin-bottom: 1.1rem; font-size: 0.92rem;"></p>
+                <div class="form-grid" id="domForm"></div>
+                <div class="btn-row">
+                    <button class="btn-solve" onclick="executeActiveDomain(false)">⚡ Execute Live Silicon Query</button>
+                    <button class="btn-empty" onclick="executeActiveDomain(true)">🧪 Test Empty {} Normalization</button>
                 </div>
-                <button class="btn-solve" onclick="callBioEndpoint('twin')">⚡ Converge Physiological Twin</button>
-                <pre id="result-twin">// Click above to execute against the live silicon enclave...</pre>
-            </div>
-
-            <!-- Tab 3: Prognostic Synthesis -->
-            <div id="tab-prognostic" class="tab-pane">
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>B3 | POST /v1/bio/prognostic-synthesis:</strong> Generates physics-bounded synthetic longitudinal biometric trajectories for in silico clinical trials without holding patient records (Zero-PHI).
-                </p>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>State Scalar [0]:</label>
-                        <input type="number" id="prog-s0" value="0.71" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [1]:</label>
-                        <input type="number" id="prog-s1" value="0.34" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [2]:</label>
-                        <input type="number" id="prog-s2" value="-0.19" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [3]:</label>
-                        <input type="number" id="prog-s3" value="0.83" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>Context ID:</label>
-                        <input type="text" id="prog-ctx" value="zero-phi-trajectory-sim-01">
-                    </div>
-                    <div class="form-group">
-                        <label>Target Damping (ζ):</label>
-                        <input type="number" id="prog-target" value="1.06" step="0.01">
-                    </div>
-                </div>
-                <button class="btn-solve" onclick="callBioEndpoint('prognostic')">⚡ Synthesize Physics-Bounded Trajectory</button>
-                <pre id="result-prognostic">// Click above to execute against the live silicon enclave...</pre>
-            </div>
-
-            <!-- Tab 4: Bioreactor Kinematics -->
-            <div id="tab-pharma" class="tab-pane">
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>B4 | POST /v1/pharma/predict:</strong> Bioreactor Kinematics cellular culture hydrodynamic shear equilibrium and dissolved oxygen phase stabilization co-processor.
-                </p>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>Flux Potential V (V):</label>
-                        <input type="number" id="pharma-flux" value="0.64" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>Gradient Velocity (deg/s):</label>
-                        <input type="number" id="pharma-vel" value="610.0" step="1.0">
-                    </div>
-                    <div class="form-group">
-                        <label>Gradient Acceleration (deg/s²):</label>
-                        <input type="number" id="pharma-acc" value="18500.0" step="10.0">
-                    </div>
-                    <div class="form-group">
-                        <label>Active Strain (dimensionless):</label>
-                        <input type="number" id="pharma-strain" value="1.45" step="0.01">
-                    </div>
-                </div>
-                <button class="btn-solve" onclick="callBioEndpoint('pharma')">⚡ Damp Bioreactor Shear Stress</button>
-                <pre id="result-pharma">// Click above to execute against the live silicon enclave...</pre>
-            </div>
-
-            <!-- Tab 5: Precision Chemistry -->
-            <div id="tab-chemistry" class="tab-pane">
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>B5 | POST /v1/chemistry/predict:</strong> Precision Synthesis continuous flow chemical reactor exothermic phase runaway damping and catalyst activation stabilization.
-                </p>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>Flux Potential V (V):</label>
-                        <input type="number" id="chem-flux" value="0.78" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>Gradient Velocity (deg/s):</label>
-                        <input type="number" id="chem-vel" value="820.0" step="1.0">
-                    </div>
-                    <div class="form-group">
-                        <label>Gradient Acceleration (deg/s²):</label>
-                        <input type="number" id="chem-acc" value="24000.0" step="10.0">
-                    </div>
-                    <div class="form-group">
-                        <label>Active Strain (dimensionless):</label>
-                        <input type="number" id="chem-strain" value="1.72" step="0.01">
-                    </div>
-                </div>
-                <button class="btn-solve" onclick="callBioEndpoint('chemistry')">⚡ Quench Chemical Runaway</button>
-                <pre id="result-chemistry">// Click above to execute against the live silicon enclave...</pre>
-            </div>
-
-            <!-- Tab 6: Stem Cell Isothermal -->
-            <div id="tab-stemcell" class="tab-pane">
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>B6 | POST /v1/bio/stemcell-thermal:</strong> Stem Cell Isothermal Homeostasis damping controller preventing micro-thermal acceleration during stem cell culture, media exchange, and gas purge (maintaining 37.0°C ±0.02°C).
-                </p>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>State Scalar [0]:</label>
-                        <input type="number" id="stem-s0" value="0.62" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [1]:</label>
-                        <input type="number" id="stem-s1" value="0.18" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [2]:</label>
-                        <input type="number" id="stem-s2" value="-0.14" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [3]:</label>
-                        <input type="number" id="stem-s3" value="0.75" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>Context ID:</label>
-                        <input type="text" id="stem-ctx" value="ipsc-incubator-isothermal-01">
-                    </div>
-                    <div class="form-group">
-                        <label>Target Damping (ζ):</label>
-                        <input type="number" id="stem-target" value="1.04" step="0.01">
-                    </div>
-                </div>
-                <button class="btn-solve" onclick="callBioEndpoint('stemcell')">⚡ Execute Isothermal Damping</button>
-                <pre id="result-stemcell">// Click above to execute against the live silicon enclave...</pre>
-            </div>
-
-            <!-- Tab 7: Cryopreservation & Thawing -->
-            <div id="tab-cryo" class="tab-pane">
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>B7 | POST /v1/bio/cryo-homeostasis:</strong> Cryopreservation & Thawing latent heat spike quench controller preventing intracellular ice crystal formation in cell therapies and organoids.
-                </p>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>State Scalar [0]:</label>
-                        <input type="number" id="cryo-s0" value="0.79" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [1]:</label>
-                        <input type="number" id="cryo-s1" value="-0.41" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [2]:</label>
-                        <input type="number" id="cryo-s2" value="0.36" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [3]:</label>
-                        <input type="number" id="cryo-s3" value="0.88" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>Context ID:</label>
-                        <input type="text" id="cryo-ctx" value="crf-latent-heat-quench-01">
-                    </div>
-                    <div class="form-group">
-                        <label>Target Damping (ζ):</label>
-                        <input type="number" id="cryo-target" value="1.09" step="0.01">
-                    </div>
-                </div>
-                <button class="btn-solve" onclick="callBioEndpoint('cryo')">⚡ Quench Latent Heat Spike</button>
-                <pre id="result-cryo">// Click above to execute against the live silicon enclave...</pre>
-            </div>
-
-            <!-- Tab 8: AgTech & Seed Thermal -->
-            <div id="tab-agtech" class="tab-pane">
-                <p style="color: var(--text-muted); margin-bottom: 1rem;">
-                    <strong>B8 | POST /v1/bio/agtech-seed-thermal:</strong> Thermal flux overshoot arrest controller for high-value F1 seed priming and plant tissue culture chambers, maximizing germination rates.
-                </p>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>State Scalar [0]:</label>
-                        <input type="number" id="agtech-s0" value="0.55" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [1]:</label>
-                        <input type="number" id="agtech-s1" value="0.21" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [2]:</label>
-                        <input type="number" id="agtech-s2" value="-0.17" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>State Scalar [3]:</label>
-                        <input type="number" id="agtech-s3" value="0.69" step="0.01">
-                    </div>
-                    <div class="form-group">
-                        <label>Context ID:</label>
-                        <input type="text" id="agtech-ctx" value="f1-seed-priming-chamber-01">
-                    </div>
-                    <div class="form-group">
-                        <label>Target Damping (ζ):</label>
-                        <input type="number" id="agtech-target" value="1.03" step="0.01">
-                    </div>
-                </div>
-                <button class="btn-solve" onclick="callBioEndpoint('agtech')">⚡ Arrest Thermal Overshoot</button>
-                <pre id="result-agtech">// Click above to execute against the live silicon enclave...</pre>
+                <pre id="domResult">// Select any of the 23 domains above and click Execute to query the live P-CAM silicon enclave...</pre>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>NEOMA Bio-Homeostasis Enclave · Certified for Azure Marketplace & Biopharma R&D</p>
-        <p>Switch back to <a href="index.html">NEOMA Physical AI & Infrastructure Track (14 Domains)</a> | <a href="https://bio.neoma-pcam.com/bio/docs" target="_blank">Bio Swagger Docs (/bio/docs)</a> | <a href="./openapi-bio.json" target="_blank">Bio OpenAPI JSON Spec</a> | <a href="https://github.com/neoma-pcam/pcam-live" target="_blank">GitHub Repository</a></p>
+        <p>NEOMA Bio-Homeostasis & Life Science Enclave (v6.0.0) · 23 Bio Domains + 17 Physical Domains = 40 Live Endpoints</p>
+        <p>Switch to <a href="index.html">NEOMA Physical AI & Actuator SaaS Track (17 Domains)</a> | <a href="https://bio.neoma-pcam.com/bio/docs" target="_blank">Bio Swagger Docs (23D)</a> | <a href="./openapi-bio.json" target="_blank">Bio OpenAPI JSON</a> | <a href="https://github.com/neoma-pcam/pcam-live" target="_blank">GitHub Repository</a></p>
         <p style="margin-top: 0.75rem; font-size: 0.85rem; color: #94a3b8;">
             <strong>Operating Entity:</strong> DolOveneed · <strong>Executive Contact:</strong> <a href="mailto:ceo@neoma-pcam.com" style="color: #38bdf8;">ceo@neoma-pcam.com</a> · <strong>Bio R&D:</strong> <a href="mailto:engineering@neoma-pcam.com" style="color: #38bdf8;">engineering@neoma-pcam.com</a>
         </p>
@@ -716,13 +223,238 @@
 </div>
 
 <script>
-// Tab Switching
-function switchBioTab(tabId) {
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
-    
-    event.target.classList.add('active');
-    document.getElementById('tab-' + tabId).classList.add('active');
+const CATEGORIES = [
+    { id: 'all', label: 'All 23 Domains (B1–B23)' },
+    { id: 'core', label: 'Clinical / Rehab / Cryo (8)' },
+    { id: 'drug', label: 'Drug Discovery (4)' },
+    { id: 'medtech', label: 'MedTech / Genomics / CGT / Bioprinting (4)' },
+    { id: 'cosmetics', label: 'Cosmetics & Transdermal (2)' },
+    { id: 'food', label: 'FoodTech / Fermentation / Enzymes (3)' },
+    { id: 'sports', label: 'Elite Sports & Equine (2)' }
+];
+
+const BIO_DOMAINS = [
+    // Category 1: Core / Rehab / Cryo / Bioprocess (B1-B8)
+    { id: 'B1', cat: 'core', name: 'B1 | Neuromuscular Rehab', path: '/v1/bio/rehab-homeostasis', desc: 'Exoskeleton EMG shock damping and involuntary tremor phase stabilization.', fields: [
+        { k: 's0', label: 'state_scalars[0]', val: 0.64, scalarIdx: 0 }, { k: 's1', label: 'state_scalars[1]', val: 0.28, scalarIdx: 1 },
+        { k: 's2', label: 'state_scalars[2]', val: -0.35, scalarIdx: 2 }, { k: 's3', label: 'state_scalars[3]', val: 0.72, scalarIdx: 3 },
+        { k: 'context_id', label: 'context_id', val: 'exo-emg-tremor-sim-01', type: 'text' }, { k: 'target_damping', label: 'target_damping', val: 1.05 }
+    ]},
+    { id: 'B2', cat: 'core', name: 'B2 | Physiological Twin', path: '/v1/bio/physiological-twin', desc: 'Cardiovascular & neural physiological digital twin phase convergence under perturbations.', fields: [
+        { k: 's0', label: 'state_scalars[0]', val: 0.58, scalarIdx: 0 }, { k: 's1', label: 'state_scalars[1]', val: -0.22, scalarIdx: 1 },
+        { k: 's2', label: 'state_scalars[2]', val: 0.41, scalarIdx: 2 }, { k: 's3', label: 'state_scalars[3]', val: 0.67, scalarIdx: 3 },
+        { k: 'context_id', label: 'context_id', val: 'cardiac-neural-twin-01', type: 'text' }, { k: 'target_damping', label: 'target_damping', val: 1.08 }
+    ]},
+    { id: 'B3', cat: 'core', name: 'B3 | Prognostic Synthesis', path: '/v1/bio/prognostic-synthesis', desc: 'Physics-bounded synthetic longitudinal biometric trajectory generator (Zero-PHI).', fields: [
+        { k: 's0', label: 'state_scalars[0]', val: 0.71, scalarIdx: 0 }, { k: 's1', label: 'state_scalars[1]', val: 0.34, scalarIdx: 1 },
+        { k: 's2', label: 'state_scalars[2]', val: -0.19, scalarIdx: 2 }, { k: 's3', label: 'state_scalars[3]', val: 0.83, scalarIdx: 3 },
+        { k: 'context_id', label: 'context_id', val: 'zero-phi-trajectory-sim-01', type: 'text' }, { k: 'target_damping', label: 'target_damping', val: 1.06 }
+    ]},
+    { id: 'B4', cat: 'core', name: 'B4 | Bioreactor Kinematics', path: '/v1/pharma/predict', desc: 'Bioreactor impeller shear stress damping and dissolved oxygen cellular protection.', fields: [
+        { k: 'impeller_shear_stress_pa', label: 'impeller_shear_stress_pa', val: 18.4 }, { k: 'dissolved_oxygen_pct', label: 'dissolved_oxygen_pct', val: 42.0 },
+        { k: 'broth_viscosity_cp', label: 'broth_viscosity_cp', val: 210.0 }
+    ]},
+    { id: 'B5', cat: 'core', name: 'B5 | Precision Chemistry', path: '/v1/chemistry/predict', desc: 'Continuous-flow reactor exothermic runaway quenching and thermal margin control.', fields: [
+        { k: 'reactor_temp_k', label: 'reactor_temp_k', val: 395.0 }, { k: 'exothermic_heat_flux_w_m2', label: 'exothermic_heat_flux_w_m2', val: 5800.0 },
+        { k: 'catalyst_activity_index', label: 'catalyst_activity_index', val: 0.88 }
+    ]},
+    { id: 'B6', cat: 'core', name: 'B6 | Stem Cell Isothermal', path: '/v1/bio/stemcell-thermal', desc: 'Ultra-precise 37.0°C ±0.02°C iPSC culture isothermal homeostasis damping.', fields: [
+        { k: 's0', label: 'state_scalars[0]', val: 0.62, scalarIdx: 0 }, { k: 's1', label: 'state_scalars[1]', val: 0.18, scalarIdx: 1 },
+        { k: 's2', label: 'state_scalars[2]', val: -0.14, scalarIdx: 2 }, { k: 's3', label: 'state_scalars[3]', val: 0.75, scalarIdx: 3 },
+        { k: 'context_id', label: 'context_id', val: 'ipsc-incubator-isothermal-01', type: 'text' }, { k: 'target_damping', label: 'target_damping', val: 1.04 }
+    ]},
+    { id: 'B7', cat: 'core', name: 'B7 | Cryo Homeostasis', path: '/v1/bio/cryo-homeostasis', desc: 'Cryopreservation & thawing latent heat spike quench arresting ice crystal damage.', fields: [
+        { k: 's0', label: 'state_scalars[0]', val: 0.79, scalarIdx: 0 }, { k: 's1', label: 'state_scalars[1]', val: -0.41, scalarIdx: 1 },
+        { k: 's2', label: 'state_scalars[2]', val: 0.36, scalarIdx: 2 }, { k: 's3', label: 'state_scalars[3]', val: 0.88, scalarIdx: 3 },
+        { k: 'context_id', label: 'context_id', val: 'crf-latent-heat-quench-01', type: 'text' }, { k: 'target_damping', label: 'target_damping', val: 1.09 }
+    ]},
+    { id: 'B8', cat: 'core', name: 'B8 | AgTech Seed Thermal', path: '/v1/bio/agtech-seed-thermal', desc: 'High-value F1 seed priming and tissue culture thermal overshoot arrest.', fields: [
+        { k: 's0', label: 'state_scalars[0]', val: 0.55, scalarIdx: 0 }, { k: 's1', label: 'state_scalars[1]', val: 0.21, scalarIdx: 1 },
+        { k: 's2', label: 'state_scalars[2]', val: -0.17, scalarIdx: 2 }, { k: 's3', label: 'state_scalars[3]', val: 0.69, scalarIdx: 3 },
+        { k: 'context_id', label: 'context_id', val: 'f1-seed-priming-chamber-01', type: 'text' }, { k: 'target_damping', label: 'target_damping', val: 1.03 }
+    ]},
+
+    // Category 2: Drug Discovery (B9-B12)
+    { id: 'B9', cat: 'drug', name: 'B9 | Molecular Docking Ising', path: '/v1/bio/molecular-docking', desc: 'Analog Ising ground-state ligand conformational binding free energy solver.', fields: [
+        { k: 'ligand_mw_da', label: 'ligand_mw_da (Da)', val: 420.0 }, { k: 'binding_pocket_hydrophobicity', label: 'binding_pocket_hydrophobicity', val: 0.68 },
+        { k: 'torsion_angles_count', label: 'torsion_angles_count', val: 6 }, { k: 'target_temp_k', label: 'target_temp_k (K)', val: 310.15 }
+    ]},
+    { id: 'B10', cat: 'drug', name: 'B10 | LNP Formulation', path: '/v1/bio/lnp-formulation', desc: 'Microfluidic lipid nanoparticle (mRNA/siRNA) encapsulation & shear damping homeostasis.', fields: [
+        { k: 'flow_rate_ratio', label: 'flow_rate_ratio', val: 3.0 }, { k: 'total_flow_ml_min', label: 'total_flow_ml_min', val: 12.0 },
+        { k: 'lipid_np_ratio', label: 'lipid_np_ratio', val: 6.0 }, { k: 'mixing_temp_c', label: 'mixing_temp_c (°C)', val: 25.0 }
+    ]},
+    { id: 'B11', cat: 'drug', name: 'B11 | Microfluidic PK/PD Twin', path: '/v1/bio/microfluidic-pkpd', desc: 'Organ-on-chip organoid uptake equilibrium, clearance damping & hepatotoxicity margin.', fields: [
+        { k: 'perfusate_shear_dyne', label: 'perfusate_shear_dyne', val: 1.5 }, { k: 'membrane_permeability_cm_s', label: 'membrane_permeability_cm_s', val: 0.00045 },
+        { k: 'drug_conc_um', label: 'drug_conc_um (µM)', val: 12.5 }, { k: 'tissue_porosity', label: 'tissue_porosity', val: 0.42 }
+    ]},
+    { id: 'B12', cat: 'drug', name: 'B12 | Lyophilization Stability', path: '/v1/bio/lyophilization-stability', desc: 'Biologics freeze-drying sublimation heat damping, aggregation arrest & Tg margin.', fields: [
+        { k: 'shelf_temp_c', label: 'shelf_temp_c (°C)', val: -32.0 }, { k: 'chamber_pressure_mtorr', label: 'chamber_pressure_mtorr', val: 85.0 },
+        { k: 'protein_conc_mg_ml', label: 'protein_conc_mg_ml', val: 50.0 }, { k: 'cake_moisture_pct', label: 'cake_moisture_pct (%)', val: 1.8 }
+    ]},
+
+    // Category 3: MedTech / Genomics / CGT / Bioprinting (B13-B16)
+    { id: 'B13', cat: 'medtech', name: 'B13 | Neuro-Modulation Sync', path: '/v1/bio/neuro-modulation', desc: 'Closed-loop anti-phase neural oscillation cancellation & electrode thermal safety guard.', fields: [
+        { k: 'neural_oscillation_hz', label: 'neural_oscillation_hz (Hz)', val: 22.0 }, { k: 'stimulation_current_ma', label: 'stimulation_current_ma (mA)', val: 2.4 },
+        { k: 'electrode_impedance_kohm', label: 'electrode_impedance_kohm', val: 1.8 }, { k: 'tissue_temp_rise_c', label: 'tissue_temp_rise_c (°C)', val: 0.35 }
+    ]},
+    { id: 'B14', cat: 'medtech', name: 'B14 | Genomic CRISPR Ising', path: '/v1/bio/genomic-ising', desc: 'Deterministic Ising gRNA spacer energy minimization & off-target suppression ratio.', fields: [
+        { k: 'gc_content_pct', label: 'gc_content_pct (%)', val: 52.0 }, { k: 'off_target_candidates', label: 'off_target_candidates', val: 3 },
+        { k: 'spacer_length_nt', label: 'spacer_length_nt (nt)', val: 20 }, { k: 'secondary_structure_dg', label: 'secondary_structure_dg', val: -2.8 }
+    ]},
+    { id: 'B15', cat: 'medtech', name: 'B15 | Downstream TFF Filtration', path: '/v1/bio/downstream-filtration', desc: 'AAV/LVV viral vector tangential flow filtration fouling damping & capsid integrity protection.', fields: [
+        { k: 'transmembrane_pressure_bar', label: 'transmembrane_pressure_bar', val: 1.2 }, { k: 'crossflow_shear_rate', label: 'crossflow_shear_rate (1/s)', val: 4200.0 },
+        { k: 'feed_viscosity_cp', label: 'feed_viscosity_cp (cP)', val: 4.5 }, { k: 'capsid_conc_vg_ml', label: 'capsid_conc_vg_ml', val: 1e13 }
+    ]},
+    { id: 'B16', cat: 'medtech', name: 'B16 | Bioprinting Rheology', path: '/v1/bio/bioprinting-rheology', desc: '3D cellular scaffold extrusion shear-thinning damping & cell viability retention.', fields: [
+        { k: 'nozzle_pressure_kpa', label: 'nozzle_pressure_kpa (kPa)', val: 45.0 }, { k: 'bioink_viscosity_pa_s', label: 'bioink_viscosity_pa_s', val: 18.5 },
+        { k: 'printhead_temp_c', label: 'printhead_temp_c (°C)', val: 36.5 }, { k: 'scaffold_porosity_pct', label: 'scaffold_porosity_pct (%)', val: 78.0 }
+    ]},
+
+    // Category 4: Cosmetics & Transdermal (B17-B18)
+    { id: 'B17', cat: 'cosmetics', name: 'B17 | Cosmetic Emulsion', path: '/v1/bio/cosmetic-emulsion', desc: 'Cosmeceutical droplet coalescence resistance & 3-year phase-separation risk forecast.', fields: [
+        { k: 'homogenizer_rpm', label: 'homogenizer_rpm', val: 6500.0 }, { k: 'interfacial_tension_mn_m', label: 'interfacial_tension_mn_m', val: 8.5 },
+        { k: 'oil_phase_ratio', label: 'oil_phase_ratio', val: 0.28 }, { k: 'storage_temp_c', label: 'storage_temp_c (°C)', val: 40.0 }
+    ]},
+    { id: 'B18', cat: 'cosmetics', name: 'B18 | Transdermal Delivery Twin', path: '/v1/bio/transdermal-delivery', desc: 'Liposomal stratum corneum diffusion equilibrium, penetration index & irritation margin.', fields: [
+        { k: 'liposome_size_nm', label: 'liposome_size_nm (nm)', val: 110.0 }, { k: 'active_conc_pct', label: 'active_conc_pct (%)', val: 2.5 },
+        { k: 'stratum_corneum_hydration', label: 'stratum_corneum_hydration', val: 0.65 }, { k: 'skin_surface_temp_c', label: 'skin_surface_temp_c (°C)', val: 33.5 }
+    ]},
+
+    // Category 5: FoodTech / Precision Fermentation / Enzymes (B19-B21)
+    { id: 'B19', cat: 'food', name: 'B19 | Precision Fermentation', path: '/v1/bio/fermentation-homeostasis', desc: 'Yeast/microbial metabolic flux damping, Crabtree overflow arrest & target protein yield gain.', fields: [
+        { k: 'glucose_feed_g_l_h', label: 'glucose_feed_g_l_h', val: 14.5 }, { k: 'dissolved_oxygen_pct', label: 'dissolved_oxygen_pct (%)', val: 38.0 },
+        { k: 'agitation_rpm', label: 'agitation_rpm', val: 420.0 }, { k: 'broth_ph', label: 'broth_ph', val: 5.8 }
+    ]},
+    { id: 'B20', cat: 'food', name: 'B20 | Enzyme Kinetics Ising', path: '/v1/bio/enzyme-kinetics', desc: 'Catalytic stability damping, thermal denaturation margin & multi-strain probiotic symbiosis Ising energy.', fields: [
+        { k: 'reaction_temp_c', label: 'reaction_temp_c (°C)', val: 42.0 }, { k: 'substrate_conc_mm', label: 'substrate_conc_mm (mM)', val: 25.0 },
+        { k: 'medium_ph', label: 'medium_ph', val: 6.8 }, { k: 'strain_count', label: 'strain_count', val: 8 }
+    ]},
+    { id: 'B21', cat: 'food', name: 'B21 | Food Rheology & Encap', path: '/v1/bio/food-rheology-encapsulation', desc: 'Alt-protein high-moisture extrusion viscoelastic damping & probiotic encapsulation viability.', fields: [
+        { k: 'extruder_shear_rate', label: 'extruder_shear_rate (1/s)', val: 180.0 }, { k: 'moisture_content_pct', label: 'moisture_content_pct (%)', val: 58.0 },
+        { k: 'die_cooling_temp_c', label: 'die_cooling_temp_c (°C)', val: 62.0 }, { k: 'coating_viscosity_cp', label: 'coating_viscosity_cp (cP)', val: 320.0 }
+    ]},
+
+    // Category 6: Elite Sports & Equine Biomechanics (B22-B23)
+    { id: 'B22', cat: 'sports', name: 'B22 | Elite Sports Biomechanics', path: '/v1/bio/sports-biomechanics', desc: 'Musculoskeletal GRF asymmetry damping, soft-tissue fatigue margin & readiness verdict (OPTIMAL / LOAD_TAPER / INJURY_RISK).', fields: [
+        { k: 'grf_asymmetry_pct', label: 'grf_asymmetry_pct (%)', val: 3.2 }, { k: 'joint_impact_g', label: 'joint_impact_g (g)', val: 6.4 },
+        { k: 'acwr_workload_ratio', label: 'acwr_workload_ratio', val: 1.12 }, { k: 'hrv_recovery_ms', label: 'hrv_recovery_ms (ms)', val: 74.0 }
+    ]},
+    { id: 'B23', cat: 'sports', name: 'B23 | Equine Diagnostics', path: '/v1/bio/equine-diagnostics', desc: 'Thoroughbred subclinical lameness index, SDFT tendon fracture damping & race readiness verdict (RACE_READY / LIGHT_WORK / VET_CHECK).', fields: [
+        { k: 'hoof_impact_asymmetry_pct', label: 'hoof_impact_asymmetry_pct (%)', val: 2.4 }, { k: 'sdft_tendon_temp_delta_c', label: 'sdft_tendon_temp_delta_c (°C)', val: 0.85 },
+        { k: 'stride_length_decay_pct', label: 'stride_length_decay_pct (%)', val: 1.9 }, { k: 'post_gallop_hr_recovery_sec', label: 'post_gallop_hr_recovery_sec (s)', val: 115.0 }
+    ]}
+];
+
+let activeCat = 'all';
+let activeDomId = 'B9';
+
+function renderCategories() {
+    const bar = document.getElementById('catBar');
+    bar.innerHTML = '';
+    CATEGORIES.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'cat-btn' + (c.id === activeCat ? ' active' : '');
+        btn.textContent = c.label;
+        btn.onclick = () => {
+            activeCat = c.id;
+            const filtered = getFilteredDomains();
+            if (!filtered.some(d => d.id === activeDomId) && filtered.length) activeDomId = filtered[0].id;
+            renderCategories();
+            renderDomainTabs();
+            renderActiveDomain();
+        };
+        bar.appendChild(btn);
+    });
+}
+
+function getFilteredDomains() {
+    return activeCat === 'all' ? BIO_DOMAINS : BIO_DOMAINS.filter(d => d.cat === activeCat);
+}
+
+function renderDomainTabs() {
+    const grid = document.getElementById('domainTabs');
+    grid.innerHTML = '';
+    getFilteredDomains().forEach(d => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (d.id === activeDomId ? ' active' : '');
+        btn.textContent = d.name;
+        btn.onclick = () => {
+            activeDomId = d.id;
+            renderDomainTabs();
+            renderActiveDomain();
+        };
+        grid.appendChild(btn);
+    });
+}
+
+function renderActiveDomain() {
+    const d = BIO_DOMAINS.find(x => x.id === activeDomId) || BIO_DOMAINS[0];
+    document.getElementById('domTitle').textContent = d.name;
+    document.getElementById('domEndpoint').textContent = 'POST https://bio.neoma-pcam.com' + d.path;
+    document.getElementById('domDesc').textContent = d.desc;
+    const form = document.getElementById('domForm');
+    form.innerHTML = '';
+    d.fields.forEach(f => {
+        const grp = document.createElement('div');
+        grp.className = 'form-group';
+        const lbl = document.createElement('label');
+        lbl.textContent = f.label;
+        const inp = document.createElement('input');
+        inp.type = f.type === 'text' ? 'text' : 'number';
+        if (inp.type === 'number') inp.step = 'any';
+        inp.id = 'fld-' + f.k;
+        inp.value = f.val;
+        grp.appendChild(lbl);
+        grp.appendChild(inp);
+        form.appendChild(grp);
+    });
+    document.getElementById('domResult').textContent = '// Ready: POST ' + d.path + ' (click Execute Live Silicon Query)';
+}
+
+function buildPayload(d) {
+    const hasScalars = d.fields.some(f => f.scalarIdx !== undefined);
+    const body = {};
+    if (hasScalars) body.state_scalars = [0.5, 0.5, 0.5, 0.5];
+    d.fields.forEach(f => {
+        const el = document.getElementById('fld-' + f.k);
+        const raw = el ? el.value : f.val;
+        if (f.scalarIdx !== undefined) {
+            body.state_scalars[f.scalarIdx] = parseFloat(raw);
+        } else if (f.type === 'text') {
+            body[f.k] = raw;
+        } else {
+            body[f.k] = parseFloat(raw);
+        }
+    });
+    return body;
+}
+
+async function executeActiveDomain(sendEmpty) {
+    const d = BIO_DOMAINS.find(x => x.id === activeDomId) || BIO_DOMAINS[0];
+    const pre = document.getElementById('domResult');
+    const payload = sendEmpty ? {} : buildPayload(d);
+    pre.textContent = `Submitting ${sendEmpty ? '{}' : 'payload'} to ${d.path}...`;
+    const primaryBase = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+        ? window.location.origin
+        : 'https://bio.neoma-pcam.com';
+    const urls = [primaryBase + d.path, 'http://127.0.0.1:8000' + d.path];
+    for (const u of urls) {
+        try {
+            const resp = await fetch(u, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await resp.json();
+            pre.textContent = JSON.stringify(data, null, 2);
+            if (data.zeta !== undefined) document.getElementById('val-zeta').textContent = Number(data.zeta).toFixed(4);
+            else if (data.effective_damping_zeta !== undefined) document.getElementById('val-zeta').textContent = Number(data.effective_damping_zeta).toFixed(4);
+            if (data.hardware_reflex_ms !== undefined) document.getElementById('val-latency').textContent = Number(data.hardware_reflex_ms).toFixed(4) + ' ms';
+            if (data.seal_popw) document.getElementById('val-seal').textContent = data.seal_popw;
+            return;
+        } catch (_) {}
+    }
+    pre.textContent = 'Note: Direct browser calls to bio.neoma-pcam.com require an API key header (x-neoma-bio-api-key). Use Swagger (/bio/docs) or local gateway http://127.0.0.1:8000 for keyless testing.\n\nPrepared Request Payload:\n' + JSON.stringify(payload, null, 2);
 }
 
 // Live Bio-Damping Oscilloscope Canvas
@@ -730,185 +462,36 @@ function switchBioTab(tabId) {
     const canvas = document.getElementById('bioCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    
-    function resize() {
-        canvas.width = canvas.parentElement.clientWidth;
-        canvas.height = canvas.parentElement.clientHeight || 200;
-    }
+    function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight || 170; }
     resize();
     window.addEventListener('resize', resize);
-    
     let t = 0;
     function draw() {
-        const w = canvas.width;
-        const h = canvas.height;
-        ctx.fillStyle = '#020617';
-        ctx.fillRect(0, 0, w, h);
-        
-        // Grid lines
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 1;
-        for (let x = 0; x < w; x += 40) {
-            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-        }
-        for (let y = 0; y < h; y += 40) {
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-        }
-        
-        // Baseline
+        const w = canvas.width, h = canvas.height;
+        ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
         const midY = h / 2;
-        ctx.strokeStyle = '#1e293b';
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
-        ctx.setLineDash([]);
-        
-        // Simulated Overdamped Homeostasis Signal (EMG Tremor Damping)
-        ctx.strokeStyle = '#10b981';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
+        ctx.strokeStyle = '#1e293b'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; ctx.beginPath();
         for (let x = 0; x < w; x++) {
             const decay = Math.exp(-((x + t * 4) % w) * 0.008);
-            const freq = Math.sin((x * 0.05) + t * 0.05);
-            const tremor = (Math.sin(x * 0.4) * 0.15) * decay;
-            const y = midY - (freq * 45 * decay) - (tremor * 30);
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+            const y = midY - (Math.sin((x * 0.05) + t * 0.05) * 42 * decay) - (Math.sin(x * 0.4) * 0.15 * 26 * decay);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
-        
-        // Substrate Attestation Label
-        ctx.fillStyle = '#34d399';
-        ctx.font = 'bold 11px monospace';
-        ctx.fillText('⚡ SUB-0.02ms OVERDAMPED PHYSICAL HOMEOSTASIS (ζ = 1.0829)', 16, 24);
-        
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px monospace';
+        ctx.fillText('⚡ v6.0.0 · 23-DOMAIN BIO-LIFE SCIENCE SUB-0.02ms ZERO-PRNG HOMEOSTASIS', 16, 22);
         t += 0.8;
         requestAnimationFrame(draw);
     }
     draw();
 })();
 
-// Endpoint Execution Function
-async function callBioEndpoint(type) {
-    const preEl = document.getElementById('result-' + type);
-    preEl.textContent = 'Submitting state vector to NEOMA Silicon Enclave...';
-    
-    let url = 'https://bio.neoma-pcam.com';
-    let path = '';
-    let body = {};
-    
-    if (type === 'rehab') {
-        path = '/v1/bio/rehab-homeostasis';
-        body = {
-            state_scalars: [
-                parseFloat(document.getElementById('rehab-s0').value),
-                parseFloat(document.getElementById('rehab-s1').value),
-                parseFloat(document.getElementById('rehab-s2').value),
-                parseFloat(document.getElementById('rehab-s3').value)
-            ],
-            context_id: document.getElementById('rehab-ctx').value || 'exo-emg-tremor-sim-01',
-            target_damping: parseFloat(document.getElementById('rehab-target').value) || 1.05
-        };
-    } else if (type === 'twin') {
-        path = '/v1/bio/physiological-twin';
-        body = {
-            state_scalars: [
-                parseFloat(document.getElementById('twin-s0').value),
-                parseFloat(document.getElementById('twin-s1').value),
-                parseFloat(document.getElementById('twin-s2').value),
-                parseFloat(document.getElementById('twin-s3').value)
-            ],
-            context_id: document.getElementById('twin-ctx').value || 'cardiac-neural-twin-01',
-            target_damping: parseFloat(document.getElementById('twin-target').value) || 1.08
-        };
-    } else if (type === 'prognostic') {
-        path = '/v1/bio/prognostic-synthesis';
-        body = {
-            state_scalars: [
-                parseFloat(document.getElementById('prog-s0').value),
-                parseFloat(document.getElementById('prog-s1').value),
-                parseFloat(document.getElementById('prog-s2').value),
-                parseFloat(document.getElementById('prog-s3').value)
-            ],
-            context_id: document.getElementById('prog-ctx').value || 'zero-phi-trajectory-sim-01',
-            target_damping: parseFloat(document.getElementById('prog-target').value) || 1.06
-        };
-    } else if (type === 'pharma') {
-        path = '/v1/pharma/predict';
-        body = {
-            flux_potential_v: parseFloat(document.getElementById('pharma-flux').value),
-            gradient_velocity: parseFloat(document.getElementById('pharma-vel').value),
-            gradient_acceleration: parseFloat(document.getElementById('pharma-acc').value),
-            active_strain: parseFloat(document.getElementById('pharma-strain').value)
-        };
-    } else if (type === 'chemistry') {
-        path = '/v1/chemistry/predict';
-        body = {
-            flux_potential_v: parseFloat(document.getElementById('chem-flux').value),
-            gradient_velocity: parseFloat(document.getElementById('chem-vel').value),
-            gradient_acceleration: parseFloat(document.getElementById('chem-acc').value),
-            active_strain: parseFloat(document.getElementById('chem-strain').value)
-        };
-    } else if (type === 'stemcell') {
-        path = '/v1/bio/stemcell-thermal';
-        body = {
-            state_scalars: [
-                parseFloat(document.getElementById('stem-s0').value),
-                parseFloat(document.getElementById('stem-s1').value),
-                parseFloat(document.getElementById('stem-s2').value),
-                parseFloat(document.getElementById('stem-s3').value)
-            ],
-            context_id: document.getElementById('stem-ctx').value || 'ipsc-incubator-isothermal-01',
-            target_damping: parseFloat(document.getElementById('stem-target').value) || 1.04
-        };
-    } else if (type === 'cryo') {
-        path = '/v1/bio/cryo-homeostasis';
-        body = {
-            state_scalars: [
-                parseFloat(document.getElementById('cryo-s0').value),
-                parseFloat(document.getElementById('cryo-s1').value),
-                parseFloat(document.getElementById('cryo-s2').value),
-                parseFloat(document.getElementById('cryo-s3').value)
-            ],
-            context_id: document.getElementById('cryo-ctx').value || 'crf-latent-heat-quench-01',
-            target_damping: parseFloat(document.getElementById('cryo-target').value) || 1.09
-        };
-    } else if (type === 'agtech') {
-        path = '/v1/bio/agtech-seed-thermal';
-        body = {
-            state_scalars: [
-                parseFloat(document.getElementById('agtech-s0').value),
-                parseFloat(document.getElementById('agtech-s1').value),
-                parseFloat(document.getElementById('agtech-s2').value),
-                parseFloat(document.getElementById('agtech-s3').value)
-            ],
-            context_id: document.getElementById('agtech-ctx').value || 'f1-seed-priming-chamber-01',
-            target_damping: parseFloat(document.getElementById('agtech-target').value) || 1.03
-        };
-    }
-    
-    try {
-        const resp = await fetch(url + path, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-        });
-        const data = await resp.json();
-        preEl.textContent = JSON.stringify(data, null, 2);
-    } catch (err) {
-        // Fallback to local gateway if direct CORS fails
-        try {
-            const resp2 = await fetch('http://127.0.0.1:8000' + path, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(body)
-            });
-            const data2 = await resp2.json();
-            preEl.textContent = JSON.stringify(data2, null, 2);
-        } catch (e2) {
-            preEl.textContent = 'Error connecting to enclave: ' + err.message;
-        }
-    }
-}
+renderCategories();
+renderDomainTabs();
+renderActiveDomain();
 </script>
 </body>
 </html>

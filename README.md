@@ -32,23 +32,23 @@ Connect **Claude Desktop, Cursor, Windsurf, n8n, or any MCP-compatible AI agent*
 ---
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/neoma-pcam/pcam-live)
 
-> **New in v5.9.0:** Expanded to **17 Track A Physical AI & Actuator Prognostics SaaS Domains** (+ 8 Track B Bio-Homeostasis Domains = **25 Live Endpoints**), introducing 3 enterprise robotics/actuator predictive maintenance endpoints (`/v1/diagnostics/actuator-health`, `/v1/prognostics/3yr-lifecycle`, `/v1/simulation/actuator-stress-matrix`) with hardware `SEAL-PoPW` attestation. Install the official Python SDK via `pip install pcam-sampler` ([PyPI](https://pypi.org/project/neoma-pcam/)).
+> **New in v6.0.0:** Expanded to **40 Live Deterministic Endpoints** (**Track A: 17 Industrial, Robotics & Actuator SaaS Domains** + **Track B: 23 Bio-Homeostasis, Drug Discovery, MedTech/Genomics/CGT, Cosmetics, FoodTech & Elite Sports/Equine Domains**), all 100% Zero-PRNG with real P-CAM 003 silicon telemetry and hardware `SEAL-PoPW` attestation. Install the official Python SDK via `pip install pcam-sampler` ([PyPI](https://pypi.org/project/neoma-pcam/)).
 
-# NEOMA P-CAM: 17-Domain Deterministic Physical AI & Actuator Prognostics Gateway (v5.9.0)
+# NEOMA P-CAM: 40-Domain Deterministic Physical AI & Life Science Gateway (v6.0.0)
 
 [![NEOMA P-CAM Physical AI & Ising MCP on mcprush](https://mcprush.com/badge/neoma-p-cam-physical-ai-ising-mcp/score.svg)](https://mcprush.com/to/neoma-p-cam-physical-ai-ising-mcp?ref=badge)
 [![Live Console (Physical 17D)](https://img.shields.io/badge/Live_Console_(Physical_17D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
-[![Bio-Homeostasis (Life Science 8D)](https://img.shields.io/badge/Bio--Homeostasis_(Life_Science_8D)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
+[![Bio-Life Science (23D)](https://img.shields.io/badge/Bio--Life_Science_(23D_·_40_Total)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
 [![Physical Swagger Docs](https://img.shields.io/badge/Physical_Swagger_(17D)-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
-[![Bio Swagger Docs](https://img.shields.io/badge/Bio_Swagger_(8D)-8b5cf6?style=for-the-badge)](https://bio.neoma-pcam.com/bio/docs)
-[![RapidAPI Hub](https://img.shields.io/badge/RapidAPI_Hub-17D_Hyper_API-0055DA?style=for-the-badge)](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control)
+[![Bio Swagger Docs](https://img.shields.io/badge/Bio_Swagger_(23D)-8b5cf6?style=for-the-badge)](https://bio.neoma-pcam.com/bio/docs)
+[![RapidAPI Hub](https://img.shields.io/badge/RapidAPI_Hub-40_Live_Endpoints-0055DA?style=for-the-badge)](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control)
 [![AWS Marketplace](https://img.shields.io/badge/AWS_Marketplace-Actuator_SaaS_Ready-FF9900?style=for-the-badge)](https://api.neoma-pcam.com/aws-marketplace/register)
-[![Azure Marketplace](https://img.shields.io/badge/Azure_Marketplace-Prognostics_%26_Bio_Ready-0078D4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
+[![Azure Marketplace](https://img.shields.io/badge/Azure_Marketplace-23D_Bio_R%26D_Ready-0078D4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
 [![dimod BQM Compatible](https://img.shields.io/badge/Interface-dimod%20BQM%20Compatible-00d2ff)](https://github.com/neoma-pcam/pcam-live/tree/main/pcam-sampler)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-475569?style=for-the-badge)](https://doi.org/10.5281/zenodo.23644655)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE) [![Enclave Health](https://github.com/neoma-pcam/pcam-live/actions/workflows/pcam_uptime_status.yml/badge.svg)](https://github.com/neoma-pcam/pcam-live/actions/workflows/pcam_uptime_status.yml) [![NASA B0005 Verified](https://img.shields.io/badge/NASA_PCoE_B0005-168_Cycles_Verified-00C853?style=for-the-badge)](benchmarks/nasa_b0005_live_silicon_report.csv)
 
-> **⚡ 100% Zero-PRNG Hardware Reflex Solver (v5.9.0):** We have permanently eradicated pseudo-random number generators (PRNG, `random`, `np.random`) from our entire system. P-CAM relies exclusively on **Deterministic Modular Algebra** and pure silicon telemetry from the P-CAM 003 hardware accelerator, signing every transaction with an immutable `SEAL-PoPW` hardware receipt.
+> **⚡ 100% Zero-PRNG Hardware Reflex Solver (v6.0.0):** We have permanently eradicated pseudo-random number generators (PRNG, `random`, `np.random`) from our entire system. P-CAM relies exclusively on **Deterministic Modular Algebra** and pure silicon telemetry from the P-CAM 003 hardware accelerator, signing every transaction across all **40 live endpoints** with an immutable `SEAL-PoPW` hardware receipt.
 
 ```text
 ================================================================================
@@ -57,13 +57,13 @@ Connect **Claude Desktop, Cursor, Windsurf, n8n, or any MCP-compatible AI agent*
  V_OUT   : 0.5504 V                  CYCLE (GEN) : 82920115
  ENTROPY : 0.0013 ENT                LATENCY     : 0.0066 ms (6.6 µs)
  SHOCK   : 200.1 %                   SEAL-PoPW   : SEAL-POPW-0051003C-8F4C...
- UID     : 0051003C3434510C32333934  CORE MODE   : 17D PHYSICAL/ACTUATOR + 8D BIO
+ UID     : 0051003C3434510C32333934  CORE MODE   : v6.0.0 (17D PHYSICAL + 23D BIO)
 ================================================================================
 ```
 
 ---
 
-## 🌐 1. Architecture Overview: Dual-Track Separation (25 Live Endpoints)
+## 🌐 1. Architecture Overview: Dual-Track Separation (40 Live Endpoints)
 
 NEOMA P-CAM is structurally partitioned into two isolated, specialized API tracks operating on top of a shared room-temperature physical analog equilibrium engine:
 
@@ -200,26 +200,41 @@ for row in matrix["scenario_matrix"]:
 
 ---
 
-### 🧬 Part 2: Bio-Medical Homeostasis & Life Science API (Track B — 8 Domains)
-Strictly engineered for **non-clinical in silico research, physiological digital twins, and bioprocess control**.
+### 🧬 Part 2: Bio-Homeostasis & Life Science API (Track B — 23 Domains: B1–B23)
+Strictly engineered for **non-clinical in silico research, drug discovery, genomics/CGT, cosmeceuticals, precision fermentation, physiological digital twins, and elite sports/equine biomechanics**.
 * **Interactive Bio Swagger UI:** 👉 [https://bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs)
-* **Static Bio OpenAPI Schema:** 👉 [`openapi-bio.json`](openapi-bio.json)
-* **Dedicated Bio Landing Page:** 👉 [`bio.html`](bio.html)
-* **Regulatory Compliance:** Every response carries mandatory compliance headers:
+* **Static Bio OpenAPI Schema:** 👉 [`openapi-bio.json`](openapi-bio.json) (`/bio/openapi.json` & `/openapi-bio.json`)
+* **Dedicated Bio Interactive Console:** 👉 [`bio.html`](bio.html) (6-category interactive 23-domain test bench)
+* **Regulatory Compliance:** Every response carries mandatory compliance headers + hardware signatures (`seal_popw`, `hardware_seal_id`, `puf_dynamic_seal`, `firewall_guard: "ACTIVE_RUST_CH17_PUF"`):
   - `regulatory_scope`: `"NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"`
   - `phi_retention`: `"ZERO_PII_SCALAR_ONLY"`
 * **Authentication:** Isolated `RAPIDAPI_BIO_SECRET` / `x-neoma-bio-api-key` / `x-neoma-api-key`.
 
-| Bio Domain | Domain Name | Route Path | Master Example Request JSON |
-| :---: | :--- | :--- | :--- |
-| **B1** | **Neuromuscular Rehabilitation** | `POST /v1/bio/rehab-homeostasis` | `{"state_scalars": [0.64, 0.28, -0.35, 0.72], "context_id": "exo-emg-tremor-sim-01", "target_damping": 1.05}` |
-| **B2** | **Physiological Digital Twin** | `POST /v1/bio/physiological-twin` | `{"state_scalars": [0.58, -0.22, 0.41, 0.67], "context_id": "cardiac-neural-twin-01", "target_damping": 1.08}` |
-| **B3** | **Prognostic Bio-Trajectory** | `POST /v1/bio/prognostic-synthesis` | `{"state_scalars": [0.71, 0.34, -0.19, 0.83], "context_id": "zero-phi-trajectory-sim-01", "target_damping": 1.06}` |
-| **B4** | **Bioreactor Kinematics** | `POST /v1/pharma/predict` | `{"flux_potential_v": 0.64, "gradient_velocity": 610.0, "gradient_acceleration": 18500.0, "active_strain": 1.45}` |
-| **B5** | **Precision Synthesis** | `POST /v1/chemistry/predict` | `{"flux_potential_v": 0.78, "gradient_velocity": 820.0, "gradient_acceleration": 24000.0, "active_strain": 1.72}` |
-| **B6** | **Stem Cell Isothermal Homeostasis** | `POST /v1/bio/stemcell-thermal` | `{"state_scalars": [0.62, 0.18, -0.14, 0.75], "context_id": "ipsc-incubator-isothermal-01", "target_damping": 1.04}` |
-| **B7** | **Cryopreservation & Thawing Homeostasis** | `POST /v1/bio/cryo-homeostasis` | `{"state_scalars": [0.79, -0.41, 0.36, 0.88], "context_id": "crf-latent-heat-quench-01", "target_damping": 1.09}` |
-| **B8** | **AgTech & Seed Thermal Homeostasis** | `POST /v1/bio/agtech-seed-thermal` | `{"state_scalars": [0.55, 0.21, -0.17, 0.69], "context_id": "f1-seed-priming-chamber-01", "target_damping": 1.03}` |
+| Bio ID | Category | Domain Name | Route Path | Core Deterministic Outputs |
+| :---: | :--- | :--- | :--- | :--- |
+| **B1** | Clinical/Rehab/Cryo | **Neuromuscular Rehabilitation** | `POST /v1/bio/rehab-homeostasis` | `emg_shock_damping_ratio`, `tremor_phase_stabilization_coeff` |
+| **B2** | Clinical/Rehab/Cryo | **Physiological Digital Twin** | `POST /v1/bio/physiological-twin` | `cardiac_neural_phase_convergence`, `twin_homeostasis_index` |
+| **B3** | Clinical/Rehab/Cryo | **Prognostic Bio-Trajectory** | `POST /v1/bio/prognostic-synthesis` | `synthetic_biotarget_trajectory`, `physical_boundary_conformance` |
+| **B4** | Clinical/Rehab/Cryo | **Bioreactor Kinematics** | `POST /v1/pharma/predict` | `cellular_viability_protection_pct`, `agitation_shear_reduction_pa` |
+| **B5** | Clinical/Rehab/Cryo | **Precision Synthesis** | `POST /v1/chemistry/predict` | `exothermic_quenching_efficiency_pct`, `thermal_runaway_margin_k` |
+| **B6** | Clinical/Rehab/Cryo | **Stem Cell Isothermal** | `POST /v1/bio/stemcell-thermal` | `stemcell_viability_protection_pct`, `isothermal_drift_milli_kelvin` |
+| **B7** | Clinical/Rehab/Cryo | **Cryopreservation & Thawing** | `POST /v1/bio/cryo-homeostasis` | `latent_heat_spike_quench_pct`, `ice_crystal_damage_arrest_score` |
+| **B8** | Clinical/Rehab/Cryo | **AgTech & Seed Thermal** | `POST /v1/bio/agtech-seed-thermal` | `germination_preservation_rate_pct`, `thermal_overshoot_arrest_milli_c` |
+| **B9** | Drug Discovery | **Molecular Docking Ising** | `POST /v1/bio/molecular-docking` | `binding_free_energy_kcal`, `conformational_zeta`, `ising_ground_state_energy`, `docking_stability_grade` |
+| **B10** | Drug Discovery | **LNP Formulation Homeostasis** | `POST /v1/bio/lnp-formulation` | `encapsulation_efficiency_pct`, `shear_damping_zeta`, `particle_polydispersity_pdi`, `polymorphism_risk` |
+| **B11** | Drug Discovery | **Microfluidic PK/PD Twin** | `POST /v1/bio/microfluidic-pkpd` | `organoid_uptake_equilibrium`, `cellular_clearance_zeta`, `hepatotoxicity_margin`, `pkpd_convergence_ms` |
+| **B12** | Drug Discovery | **Lyophilization Stability** | `POST /v1/bio/lyophilization-stability` | `sublimation_heat_damping_zeta`, `aggregation_suppression_pct`, `glass_transition_margin_c`, `batch_integrity_grade` |
+| **B13** | MedTech/Genomics/CGT | **Neuro-Modulation Sync** | `POST /v1/bio/neuro-modulation` | `phase_cancellation_zeta`, `anti_phase_gain`, `thermal_drift_suppression_pct`, `stimulation_safety_status` |
+| **B14** | MedTech/Genomics/CGT | **Genomic CRISPR Ising** | `POST /v1/bio/genomic-ising` | `optimal_grna_ising_energy`, `off_target_suppression_ratio`, `cleavage_specificity_zeta`, `circuit_stability_grade` |
+| **B15** | MedTech/Genomics/CGT | **Downstream TFF Filtration** | `POST /v1/bio/downstream-filtration` | `fouling_damping_zeta`, `capsid_integrity_retention_pct`, `optimal_flux_lmh`, `shear_denaturation_risk` |
+| **B16** | MedTech/Genomics/CGT | **Bioprinting Scaffold Rheology** | `POST /v1/bio/bioprinting-rheology` | `shear_thinning_zeta`, `cell_viability_retention_pct`, `thermal_nutrient_uniformity`, `extrusion_fidelity_grade` |
+| **B17** | Cosmetics/Transdermal | **Cosmetic Emulsion Stability** | `POST /v1/bio/cosmetic-emulsion` | `emulsion_damping_zeta`, `droplet_coalescence_resistance`, `phase_separation_3yr_risk_pct`, `shelf_stability_grade` |
+| **B18** | Cosmetics/Transdermal | **Transdermal Delivery Twin** | `POST /v1/bio/transdermal-delivery` | `dermal_diffusion_equilibrium`, `encapsulation_shear_zeta`, `dermal_penetration_index`, `irritation_margin_grade` |
+| **B19** | FoodTech/Fermentation | **Fermentation Yeast Homeostasis** | `POST /v1/bio/fermentation-homeostasis` | `metabolic_flux_zeta`, `crabtree_overflow_suppression_pct`, `target_protein_yield_gain_pct`, `fermenter_regime` |
+| **B20** | FoodTech/Fermentation | **Enzyme Kinetics Ising** | `POST /v1/bio/enzyme-kinetics` | `catalytic_stability_zeta`, `thermal_denaturation_margin_c`, `probiotic_symbiosis_ising_energy`, `activity_retention_pct` |
+| **B21** | FoodTech/Fermentation | **Food Rheology & Encapsulation** | `POST /v1/bio/food-rheology-encapsulation` | `viscoelastic_fibrous_zeta`, `probiotic_viability_pct`, `texture_uniformity_index`, `process_stability_grade` |
+| **B22** | Sports & Equine | **Sports Biomechanics Prognostics** | `POST /v1/bio/sports-biomechanics` | `musculoskeletal_damping_zeta`, `soft_tissue_fatigue_margin_pct`, `readiness_status`, `recovery_tapering_gain` |
+| **B23** | Sports & Equine | **Equine Lameness Diagnostics** | `POST /v1/bio/equine-diagnostics` | `subclinical_lameness_index`, `tendon_fracture_damping_zeta`, `race_readiness_verdict`, `sprint_shock_safety_margin` |
 
 
 
@@ -674,9 +689,9 @@ Across a **64-spin fully connected graph (2,016 coupled interaction edges)**, P-
 
 ---
 
-## 📦 9. Unified API Response & `SEAL-PoPW` Hardware Signature Specification (v5.9.0)
+## 📦 9. Unified API Response & `SEAL-PoPW` Hardware Signature Specification (v6.0.0)
 
-Every Track A (17 domains) and Track B (8 bio domains) response carries immutable hardware provenance fields generated directly from the live P-CAM 003 silicon substrate (`UID: 0051003C3434510C32333934`):
+Every Track A (17 domains) and Track B (23 bio & life science domains) response across all **40 live endpoints** carries immutable hardware provenance fields generated directly from the live P-CAM 003 silicon substrate (`UID: 0051003C3434510C32333934`):
 
 | Cryptographic Attestation Field | Format / Prefix | Verification Scope |
 | :--- | :--- | :--- |
