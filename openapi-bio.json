@@ -68,7 +68,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "": "#/components/schemas/SubstrateScalarsRequest"
+                "$ref": "#/components/schemas/SubstrateScalarsRequest"
               },
               "example": {
                 "state_scalars": [
@@ -132,7 +132,7 @@
                       "example": "SEAL-POPW-0051003C-4073FD8FD8338C33F7F4A864B255DB092E4CCA3585FAA02D6E8F08AB996A410A"
                     },
                     "telemetry": {
-                      "": "#/components/schemas/HardwareTelemetryResponse"
+                      "$ref": "#/components/schemas/HardwareTelemetryResponse"
                     }
                   }
                 }
@@ -161,7 +161,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "": "#/components/schemas/SubstrateScalarsRequest"
+                "$ref": "#/components/schemas/SubstrateScalarsRequest"
               },
               "example": {
                 "state_scalars": [
@@ -225,7 +225,7 @@
                       "example": "SEAL-POPW-0051003C-4073FD8FD8338C33F7F4A864B255DB092E4CCA3585FAA02D6E8F08AB996A410A"
                     },
                     "telemetry": {
-                      "": "#/components/schemas/HardwareTelemetryResponse"
+                      "$ref": "#/components/schemas/HardwareTelemetryResponse"
                     }
                   }
                 }
@@ -254,7 +254,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "": "#/components/schemas/SubstrateScalarsRequest"
+                "$ref": "#/components/schemas/SubstrateScalarsRequest"
               },
               "example": {
                 "state_scalars": [
@@ -326,7 +326,7 @@
                       "example": "SEAL-POPW-0051003C-4073FD8FD8338C33F7F4A864B255DB092E4CCA3585FAA02D6E8F08AB996A410A"
                     },
                     "telemetry": {
-                      "": "#/components/schemas/HardwareTelemetryResponse"
+                      "$ref": "#/components/schemas/HardwareTelemetryResponse"
                     }
                   }
                 }
@@ -355,7 +355,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "": "#/components/schemas/DisturbancePayload"
+                "$ref": "#/components/schemas/DisturbancePayload"
               },
               "example": {
                 "flux_potential_v": 0.64,
@@ -372,7 +372,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "": "#/components/schemas/ReflexSolutionResponse"
+                  "$ref": "#/components/schemas/ReflexSolutionResponse"
                 }
               }
             }
@@ -399,7 +399,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "": "#/components/schemas/DisturbancePayload"
+                "$ref": "#/components/schemas/DisturbancePayload"
               },
               "example": {
                 "flux_potential_v": 0.78,
@@ -416,7 +416,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "": "#/components/schemas/ReflexSolutionResponse"
+                  "$ref": "#/components/schemas/ReflexSolutionResponse"
                 }
               }
             }
@@ -466,25 +466,65 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "status": { "type": "string", "example": "CONVERGED" },
-                    "track": { "type": "string", "example": "BIO_MEDICAL" },
-                    "domain": { "type": "string", "example": "StemCell-Isothermal" },
-                    "context_id": { "type": "string", "example": "ipsc-incubator-isothermal-01" },
-                    "stemcell_viability_protection_pct": { "type": "number", "example": 99.45 },
-                    "isothermal_drift_milli_kelvin": { "type": "number", "example": 14.8 },
-                    "temperature_stability_tolerance_c": { "type": "string", "example": "37.0°C ±0.02°C" },
-                    "effective_damping_zeta": { "type": "number", "example": 1.0442 },
-                    "silicon_reflex_ms": { "type": "number", "example": 0.0079 },
-                    "seal_popw": { "type": "string", "example": "SEAL-POPW-0051003C-9A8B7C6D" },
-                    "regulatory_scope": { "type": "string", "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY" },
-                    "phi_retention": { "type": "string", "example": "ZERO_PII_SCALAR_ONLY" }
+                    "status": {
+                      "type": "string",
+                      "example": "CONVERGED"
+                    },
+                    "track": {
+                      "type": "string",
+                      "example": "BIO_MEDICAL"
+                    },
+                    "domain": {
+                      "type": "string",
+                      "example": "StemCell-Isothermal"
+                    },
+                    "context_id": {
+                      "type": "string",
+                      "example": "ipsc-incubator-isothermal-01"
+                    },
+                    "stemcell_viability_protection_pct": {
+                      "type": "number",
+                      "example": 99.45
+                    },
+                    "isothermal_drift_milli_kelvin": {
+                      "type": "number",
+                      "example": 14.8
+                    },
+                    "temperature_stability_tolerance_c": {
+                      "type": "string",
+                      "example": "37.0°C ±0.02°C"
+                    },
+                    "effective_damping_zeta": {
+                      "type": "number",
+                      "example": 1.0442
+                    },
+                    "silicon_reflex_ms": {
+                      "type": "number",
+                      "example": 0.0079
+                    },
+                    "seal_popw": {
+                      "type": "string",
+                      "example": "SEAL-POPW-0051003C-9A8B7C6D"
+                    },
+                    "regulatory_scope": {
+                      "type": "string",
+                      "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"
+                    },
+                    "phi_retention": {
+                      "type": "string",
+                      "example": "ZERO_PII_SCALAR_ONLY"
+                    }
                   }
                 }
               }
             }
           },
-          "400": { "description": "Invalid scalar parameters or missing context_id" },
-          "401": { "description": "Unauthorized direct access" }
+          "400": {
+            "description": "Invalid scalar parameters or missing context_id"
+          },
+          "401": {
+            "description": "Unauthorized direct access"
+          }
         }
       }
     },
@@ -524,25 +564,65 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "status": { "type": "string", "example": "CONVERGED" },
-                    "track": { "type": "string", "example": "BIO_MEDICAL" },
-                    "domain": { "type": "string", "example": "Cryo-Homeostasis" },
-                    "context_id": { "type": "string", "example": "crf-latent-heat-quench-01" },
-                    "latent_heat_spike_quench_pct": { "type": "number", "example": 98.62 },
-                    "ice_crystal_damage_arrest_score": { "type": "number", "example": 0.9892 },
-                    "thawing_phase_stability_index": { "type": "number", "example": 0.9885 },
-                    "effective_damping_zeta": { "type": "number", "example": 1.0945 },
-                    "silicon_reflex_ms": { "type": "number", "example": 0.0079 },
-                    "seal_popw": { "type": "string", "example": "SEAL-POPW-0051003C-9A8B7C6E" },
-                    "regulatory_scope": { "type": "string", "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY" },
-                    "phi_retention": { "type": "string", "example": "ZERO_PII_SCALAR_ONLY" }
+                    "status": {
+                      "type": "string",
+                      "example": "CONVERGED"
+                    },
+                    "track": {
+                      "type": "string",
+                      "example": "BIO_MEDICAL"
+                    },
+                    "domain": {
+                      "type": "string",
+                      "example": "Cryo-Homeostasis"
+                    },
+                    "context_id": {
+                      "type": "string",
+                      "example": "crf-latent-heat-quench-01"
+                    },
+                    "latent_heat_spike_quench_pct": {
+                      "type": "number",
+                      "example": 98.62
+                    },
+                    "ice_crystal_damage_arrest_score": {
+                      "type": "number",
+                      "example": 0.9892
+                    },
+                    "thawing_phase_stability_index": {
+                      "type": "number",
+                      "example": 0.9885
+                    },
+                    "effective_damping_zeta": {
+                      "type": "number",
+                      "example": 1.0945
+                    },
+                    "silicon_reflex_ms": {
+                      "type": "number",
+                      "example": 0.0079
+                    },
+                    "seal_popw": {
+                      "type": "string",
+                      "example": "SEAL-POPW-0051003C-9A8B7C6E"
+                    },
+                    "regulatory_scope": {
+                      "type": "string",
+                      "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"
+                    },
+                    "phi_retention": {
+                      "type": "string",
+                      "example": "ZERO_PII_SCALAR_ONLY"
+                    }
                   }
                 }
               }
             }
           },
-          "400": { "description": "Invalid scalar parameters or missing context_id" },
-          "401": { "description": "Unauthorized direct access" }
+          "400": {
+            "description": "Invalid scalar parameters or missing context_id"
+          },
+          "401": {
+            "description": "Unauthorized direct access"
+          }
         }
       }
     },
@@ -582,25 +662,65 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "status": { "type": "string", "example": "CONVERGED" },
-                    "track": { "type": "string", "example": "BIO_MEDICAL" },
-                    "domain": { "type": "string", "example": "AgTech-Seed-Thermal" },
-                    "context_id": { "type": "string", "example": "f1-seed-priming-chamber-01" },
-                    "germination_preservation_rate_pct": { "type": "number", "example": 99.02 },
-                    "thermal_overshoot_arrest_milli_c": { "type": "number", "example": 22.45 },
-                    "vitrification_suppression_index": { "type": "number", "example": 0.9878 },
-                    "effective_damping_zeta": { "type": "number", "example": 1.0345 },
-                    "silicon_reflex_ms": { "type": "number", "example": 0.0079 },
-                    "seal_popw": { "type": "string", "example": "SEAL-POPW-0051003C-9A8B7C6F" },
-                    "regulatory_scope": { "type": "string", "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY" },
-                    "phi_retention": { "type": "string", "example": "ZERO_PII_SCALAR_ONLY" }
+                    "status": {
+                      "type": "string",
+                      "example": "CONVERGED"
+                    },
+                    "track": {
+                      "type": "string",
+                      "example": "BIO_MEDICAL"
+                    },
+                    "domain": {
+                      "type": "string",
+                      "example": "AgTech-Seed-Thermal"
+                    },
+                    "context_id": {
+                      "type": "string",
+                      "example": "f1-seed-priming-chamber-01"
+                    },
+                    "germination_preservation_rate_pct": {
+                      "type": "number",
+                      "example": 99.02
+                    },
+                    "thermal_overshoot_arrest_milli_c": {
+                      "type": "number",
+                      "example": 22.45
+                    },
+                    "vitrification_suppression_index": {
+                      "type": "number",
+                      "example": 0.9878
+                    },
+                    "effective_damping_zeta": {
+                      "type": "number",
+                      "example": 1.0345
+                    },
+                    "silicon_reflex_ms": {
+                      "type": "number",
+                      "example": 0.0079
+                    },
+                    "seal_popw": {
+                      "type": "string",
+                      "example": "SEAL-POPW-0051003C-9A8B7C6F"
+                    },
+                    "regulatory_scope": {
+                      "type": "string",
+                      "example": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"
+                    },
+                    "phi_retention": {
+                      "type": "string",
+                      "example": "ZERO_PII_SCALAR_ONLY"
+                    }
                   }
                 }
               }
             }
           },
-          "400": { "description": "Invalid scalar parameters or missing context_id" },
-          "401": { "description": "Unauthorized direct access" }
+          "400": {
+            "description": "Invalid scalar parameters or missing context_id"
+          },
+          "401": {
+            "description": "Unauthorized direct access"
+          }
         }
       }
     }

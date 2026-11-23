@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "NEOMA P-CAM: 14-Domain Physical AI Co-Processor, Ising Solver & Governance Engine",
-    "version": "5.8.0",
-    "description": "Sub-0.02ms Room-Temperature Analog Silicon 14-Domain Physical Equilibrium, 64-Spin Ising, Datacenter Thermal, Grid Stability, Cold-Chain, Semicon Digital Twin, Physical-Trust Security & AI Governance Co-Processor."
+    "title": "NEOMA P-CAM 17-Domain Deterministic Physical AI & Actuator Prognostics Gateway",
+    "version": "5.9.0",
+    "description": "Sub-0.02ms Room-Temperature Analog Silicon 17-Domain Physical Equilibrium, 64-Spin Ising, Datacenter Thermal, Grid Stability, Cold-Chain, Semicon Digital Twin, Physical-Trust Security, AI Governance & Robotics Actuator Real-Time Diagnostics / 3-Year Lifecycle Prognostics / Multi-State Stress Matrix Simulation SaaS Co-Processor."
   },
   "paths": {
     "/v1/battery/predict": {
@@ -42,6 +42,12 @@
                   "c_rate"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "flux_potential_v": 0.65,
+                "gradient_velocity": 120.0,
+                "gradient_acceleration": 1500.0,
+                "active_strain": 0.8
               }
             }
           },
@@ -81,6 +87,45 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Battery-Energetics | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.142,
+                  "domain": "Battery-Energetics",
+                  "domain_metrics": {
+                    "safe_charge_current_derating": 0.768,
+                    "thermal_runaway_suppression_pct": 85.15,
+                    "units": {
+                      "safe_charge_current_derating": "dimensionless ratio (0.0-1.0, higher = more allowable current)",
+                      "thermal_runaway_suppression_pct": "percent (%)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0351,
+                  "hardware_seal_id": "SEAL-0051003C-134B5E7E4B701446D00A9CBE0B1AF7DF46A5A0B7B9451E66EAC3DF6DE35CBE7D",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-70376DCA41845641B8350B0025C63495",
+                  "state_mode": 1,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30120703,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.555
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.626
                 }
               }
             },
@@ -90,7 +135,10 @@
             "description": "Physical Boundary or Schema Violation"
           }
         },
-        "summary": "Battery Energetics & Thermal Runaway Suppression"
+        "summary": "Battery Energetics & Thermal Runaway Suppression",
+        "tags": [
+          "Battery Energetics"
+        ]
       }
     },
     "/v1/chemistry/predict": {
@@ -129,6 +177,12 @@
                   "catalyst_activity_index"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "flux_potential_v": 0.78,
+                "gradient_velocity": 820.0,
+                "gradient_acceleration": 24000.0,
+                "active_strain": 1.72
               }
             }
           },
@@ -168,6 +222,45 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Precision-Chemistry | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.289,
+                  "domain": "Precision-Chemistry",
+                  "domain_metrics": {
+                    "exothermic_quenching_efficiency_pct": 100.0,
+                    "thermal_runaway_margin_k": 75.92,
+                    "units": {
+                      "exothermic_quenching_efficiency_pct": "percent (%)",
+                      "thermal_runaway_margin_k": "Kelvin (K)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.006,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-772A98E13B92C353330556920F124C1C0CB9BDCD858AF931A01C8DBD32B5CFBE",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2029A3F7C21A7CA057AAF183A1D62B07",
+                  "state_mode": 3,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30120705,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5549
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.633
                 }
               }
             },
@@ -177,7 +270,10 @@
             "description": "Physical Boundary or Schema Violation"
           }
         },
-        "summary": "Precision Continuous Chemistry & Exothermic Quenching"
+        "summary": "Precision Continuous Chemistry & Exothermic Quenching",
+        "tags": [
+          "Precision Synthesis"
+        ]
       }
     },
     "/v1/governance/audit-gate": {
@@ -239,6 +335,15 @@
                   "hallucination_index"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "agent_id": "agent-autonomous-01",
+                "model_id": "frontier-reasoning-node",
+                "risk_classification": "high_risk_eu_ai_act",
+                "autonomy_pressure": 0.35,
+                "drift_score": 0.12,
+                "hallucination_index": 0.08,
+                "human_oversight_active": false
               }
             }
           },
@@ -290,6 +395,39 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "agent_id": "agent-autonomous-01",
+                  "cognitive_governance_regime": "[AI Governance Core] Domain: AI-Governance-Compliance | Verdict: REQUIRE_HUMAN_OVERSIGHT | Risk Index: 0.2448 | Damping Zeta: 1.4587 | Regulatory Alignment: EU AI Act Art. 9/12/14, NIST AI RMF",
+                  "compliance_certificate_seal": "SEAL-GOV-CH17-0051003C-C79BFC3FE3FD59D29FAE6B68F0340455",
+                  "damping_zeta": 1.4587,
+                  "domain": "AI-Governance-Compliance",
+                  "execution_permitted": false,
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "governance_risk_index": 0.24479,
+                  "governance_verdict": "REQUIRE_HUMAN_OVERSIGHT",
+                  "hardware_reflex_ms": 0.0062,
+                  "hardware_seal_id": "SEAL-0051003C-C79BFC3FE3FD59D29FAE6B68F0340455B92352F0058C90B00171C3FD322486A4",
+                  "human_approval_required": true,
+                  "model_id": "frontier-reasoning-node",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-B7BA5626593A963E05C8911C78570512",
+                  "regulatory_alignment": [
+                    "EU_AI_ACT_ART_9_12_14",
+                    "NIST_AI_RMF_GOVERN",
+                    "ISO_IEC_42001"
+                  ],
+                  "risk_classification": "high_risk_eu_ai_act",
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0013,
+                    "gen_cycle": 30120706,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5558
+                  },
+                  "zero_data_retention": true,
+                  "zero_prng_deterministic": true
                 }
               }
             },
@@ -299,7 +437,10 @@
             "description": "Empty body, missing required fields, or parameter out of bounds"
           }
         },
-        "summary": "Hardware-Anchored AI Governance & EU AI Act Compliance Audit Gate"
+        "summary": "Hardware-Anchored AI Governance & EU AI Act Compliance Audit Gate",
+        "tags": [
+          "AI Governance Compliance"
+        ]
       }
     },
     "/v1/ising/solve": {
@@ -366,6 +507,32 @@
                   "couplings"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "num_spins": 4,
+                "fields": [
+                  0.5,
+                  -0.3,
+                  0.2,
+                  -0.4
+                ],
+                "couplings": [
+                  [
+                    0,
+                    1,
+                    1.0
+                  ],
+                  [
+                    1,
+                    2,
+                    -0.8
+                  ],
+                  [
+                    2,
+                    3,
+                    0.6
+                  ]
+                ]
               }
             }
           },
@@ -442,6 +609,42 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "couplings_count": 3,
+                  "domain": "Ising-64Spin-Hamiltonian",
+                  "equilibrium_converged": true,
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "ground_state_energy": -2.8,
+                  "hardware_reflex_ms": 0.0082,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-E7E298A2E2DAC19029E66AFF5E95410C0E138B8EA4B2CB08F5D0EC9960F9B56E",
+                  "magnetization": 0.0,
+                  "num_spins": 4,
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-AAF1BFC254B9D4D503CC2C16F9F8AA68",
+                  "relaxation_sweeps": 64,
+                  "spins": [
+                    1,
+                    1,
+                    -1,
+                    -1
+                  ],
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30120709,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5542
+                  },
+                  "units": {
+                    "ground_state_energy": "dimensionless Hamiltonian H",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "magnetization": "dimensionless (-1.0 to +1.0)",
+                    "spins": "dimensionless (+1 or -1)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "zeta": 1.1062
                 }
               }
             },
@@ -451,7 +654,10 @@
             "description": "Physical Boundary or Schema Violation"
           }
         },
-        "summary": "64-Spin Physical Ising Hamiltonian Ground-State Solver"
+        "summary": "64-Spin Physical Ising Hamiltonian Ground-State Solver",
+        "tags": [
+          "Ising 64-Spin Solver"
+        ]
       }
     },
     "/v1/mobility/predict": {
@@ -490,6 +696,12 @@
                   "yaw_rate_deg_s"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "flux_potential_v": 0.92,
+                "gradient_velocity": 1250.0,
+                "gradient_acceleration": 32000.0,
+                "active_strain": 2.45
               }
             }
           },
@@ -529,6 +741,45 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Mobility-Dynamics | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.308,
+                  "domain": "Mobility-Dynamics",
+                  "domain_metrics": {
+                    "hydroplaning_recovery_time_ms": 26.03,
+                    "lateral_stability_margin_pct": 100.0,
+                    "units": {
+                      "hydroplaning_recovery_time_ms": "milliseconds (ms)",
+                      "lateral_stability_margin_pct": "percent (%)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0154,
+                  "hardware_seal_id": "SEAL-0051003C-043D85F88387BDAE520081B4EEDE12563BF9E15539DE2E9264B24D3D20273A4E",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-E8EF5501A00A505E8DE5D50507273D8F",
+                  "state_mode": 3,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0015,
+                    "gen_cycle": 30120710,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5568
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.673
                 }
               }
             },
@@ -538,7 +789,10 @@
             "description": "Physical Boundary or Schema Violation"
           }
         },
-        "summary": "Vehicle Dynamics & Active Chassis Stabilization"
+        "summary": "Vehicle Dynamics & Active Chassis Stabilization",
+        "tags": [
+          "Mobility Dynamics"
+        ]
       }
     },
     "/v1/pharma/predict": {
@@ -577,6 +831,12 @@
                   "broth_viscosity_cp"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "flux_potential_v": 0.64,
+                "gradient_velocity": 610.0,
+                "gradient_acceleration": 18500.0,
+                "active_strain": 1.45
               }
             }
           },
@@ -616,6 +876,45 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Pharma-Bioreactor | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.245,
+                  "domain": "Pharma-Bioreactor",
+                  "domain_metrics": {
+                    "agitation_shear_reduction_pa": 0.265,
+                    "cellular_viability_protection_pct": 100.0,
+                    "units": {
+                      "agitation_shear_reduction_pa": "Pascals (Pa)",
+                      "cellular_viability_protection_pct": "percent (%)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0089,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-99B1E27138558535B84F16B77770BEDCB34DCDA16278FED75046A9F0C93512DE",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-285B97F265EA5AE1DC516A3F34987A47",
+                  "state_mode": 3,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0016,
+                    "gen_cycle": 30120712,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5569
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.596
                 }
               }
             },
@@ -625,7 +924,10 @@
             "description": "Physical Boundary or Schema Violation"
           }
         },
-        "summary": "Bioreactor Hydrodynamic Kinematics & Shear Stress Damping"
+        "summary": "Bioreactor Hydrodynamic Kinematics & Shear Stress Damping",
+        "tags": [
+          "Bioreactor Kinematics"
+        ]
       }
     },
     "/v1/quant/predict": {
@@ -664,6 +966,12 @@
                   "slice_participation_rate"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "flux_potential_v": 2.297,
+                "gradient_velocity": 0.64,
+                "gradient_acceleration": 9.8,
+                "active_strain": 0.7
               }
             }
           },
@@ -703,6 +1011,45 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Quant-Microstructure | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.241,
+                  "domain": "Quant-Microstructure",
+                  "domain_metrics": {
+                    "predicted_slippage_reduction_bps": 0.19,
+                    "recommended_slice_throttle": 0.864,
+                    "units": {
+                      "predicted_slippage_reduction_bps": "basis points (bps)",
+                      "recommended_slice_throttle": "dimensionless (0-1)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0205,
+                  "hardware_seal_id": "SEAL-0051003C-A91C48005C1AD95F546DAF5961DEF6FABB181DED0F72C6CBF79B7BC85988E236",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-49C14380D6A8ED9E3EBD9BE550A03B51",
+                  "state_mode": 1,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0014,
+                    "gen_cycle": 30120713,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5561
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.813
                 }
               }
             },
@@ -712,7 +1059,10 @@
             "description": "Physical Boundary or Schema Violation"
           }
         },
-        "summary": "Quantitative Microstructure & Order Book Slippage Damping"
+        "summary": "Quantitative Microstructure & Order Book Slippage Damping",
+        "tags": [
+          "Quant HFT"
+        ]
       }
     },
     "/v1/robotics/predict": {
@@ -751,6 +1101,12 @@
                   "singularity_proximity"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "flux_potential_v": 1.15,
+                "gradient_velocity": 2400.0,
+                "gradient_acceleration": 45000.0,
+                "active_strain": 3.12
               }
             }
           },
@@ -790,6 +1146,45 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Robotic-Compliance | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.339,
+                  "domain": "Robotic-Compliance",
+                  "domain_metrics": {
+                    "compliant_impedance_gain_nm_rad": 36.95,
+                    "peak_impact_attenuation_pct": 100.0,
+                    "units": {
+                      "compliant_impedance_gain_nm_rad": "N*m/rad",
+                      "peak_impact_attenuation_pct": "percent (%)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0066,
+                  "hardware_seal_id": "SEAL-0051003C-D75F02893C57DC716A1BC4B70042C9DEC1E7EFA8C12E153B6DD4B42F1E47D19F",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-59885BE4CD9DCD3677796C042439A6AF",
+                  "state_mode": 3,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0014,
+                    "gen_cycle": 30120715,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5559
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.693
                 }
               }
             },
@@ -799,7 +1194,10 @@
             "description": "Physical Boundary or Schema Violation"
           }
         },
-        "summary": "Robotic Dynamic Compliance & Singularity Damping"
+        "summary": "Robotic Dynamic Compliance & Singularity Damping",
+        "tags": [
+          "Robotic Compliance"
+        ]
       }
     },
     "/v1/security/trust-gate": {
@@ -853,6 +1251,18 @@
                   "liveness_score"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "session_id": "sess-enclave-001",
+                "action_type": "crypto_key_use",
+                "wave_telemetry": [
+                  0.42,
+                  0.44,
+                  0.41,
+                  0.43
+                ],
+                "spatial_context": "default-enclave-zone",
+                "liveness_score": 0.99
               }
             }
           },
@@ -909,6 +1319,36 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "action_permitted": true,
+                  "action_type": "crypto_key_use",
+                  "cognitive_security_regime": "[Physical Trust Core] Domain: Physical-Trust-Security | Regime: Hardware-Anchored Trust Execution | Gate: ALLOW | Drift: 0.0211 | Liveness: 0.99",
+                  "domain": "Physical-Trust-Security",
+                  "dynamic_zero_point": 0.241572,
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "fused_dynamic_signature": "SEAL-TRUST-CH17-0051003C-0C220A06163FBE8A4A6C787394934C59",
+                  "fused_feature_value": 0.220521,
+                  "gate_decision": "ALLOW",
+                  "hardware_reflex_ms": 0.0062,
+                  "hardware_seal_id": "SEAL-0051003C-0C220A06163FBE8A4A6C787394934C59FD5A91677B3E1237C5D9DEEED9E74CCD",
+                  "homeostatic_gain": 1.052628,
+                  "liveness_score": 0.99,
+                  "patent_notice": "Protected by Wave-Response Medium Physical Fingerprint Trusted Execution Architecture (Patent Pending)",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8A26BE5AF0794F47DE7E1A2FB6C33D7D",
+                  "session_id": "sess-enclave-001",
+                  "session_revoked": false,
+                  "spatial_context": "default-enclave-zone",
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0019,
+                    "gen_cycle": 30120717,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5536
+                  },
+                  "zero_point_drift": 0.021051
                 }
               }
             },
@@ -918,7 +1358,10 @@
             "description": "Empty body, missing required fields, or parameter out of bounds"
           }
         },
-        "summary": "Wave-Response Medium Physical Fingerprint Trust Gate"
+        "summary": "Wave-Response Medium Physical Fingerprint Trust Gate",
+        "tags": [
+          "Physical Trust Security"
+        ]
       }
     },
     "/v1/solve-universal-equilibrium": {
@@ -965,6 +1408,12 @@
                   "active_strain"
                 ],
                 "type": "object"
+              },
+              "example": {
+                "flux_potential_v": 0.85,
+                "gradient_velocity": 0.05,
+                "gradient_acceleration": 9.81,
+                "active_strain": 0.002
               }
             }
           },
@@ -1007,6 +1456,45 @@
                     }
                   },
                   "type": "object"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Universal-Equilibrium | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.119,
+                  "domain": "Universal-Equilibrium",
+                  "domain_metrics": {
+                    "energy_dissipation_rate_mw": 0.25,
+                    "equilibrium_residual_v": 0.001,
+                    "units": {
+                      "energy_dissipation_rate_mw": "milliwatts (mW)",
+                      "equilibrium_residual_v": "Volts (V)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0074,
+                  "hardware_seal_id": "SEAL-0051003C-876CAAC0DB10B2225F321635F839A2C0DD54C01D0009C8DE23C6EA141BBC7805",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-370207A657064102DF8B9D6A645DCC26",
+                  "state_mode": 1,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0017,
+                    "gen_cycle": 30120718,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5526
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.616
                 }
               }
             },
@@ -1016,7 +1504,10 @@
             "description": "Physical Boundary or Schema Violation"
           }
         },
-        "summary": "Universal Thermodynamic Equilibrium Solver"
+        "summary": "Universal Thermodynamic Equilibrium Solver",
+        "tags": [
+          "Universal Equilibrium"
+        ]
       }
     },
     "/v1/physical/datacenter-thermal": {
@@ -1032,7 +1523,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "": "#/components/schemas/SubstrateScalarsRequest"
+                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+              },
+              "example": {
+                "state_scalars": [
+                  0.45,
+                  0.52,
+                  0.48,
+                  0.5
+                ],
+                "context_id": "dc-cluster-rack-01",
+                "target_damping": 0.98
               }
             }
           }
@@ -1078,9 +1579,44 @@
                       "example": "SEAL-POPW-0051003C-4073FD8FD8338C33F7F4A864B255DB092E4CCA3585FAA02D6E8F08AB996A410A"
                     },
                     "telemetry": {
-                      "": "#/components/schemas/HardwareTelemetryResponse"
+                      "$ref": "#/components/schemas/HardwareTelemetryResponse"
                     }
                   }
+                },
+                "example": {
+                  "context_id": "dc-cluster-rack-01",
+                  "cooling_regime": "SUB_MS_THERMAL_DISSIPATION",
+                  "domain": "Datacenter-Thermal",
+                  "effective_damping_zeta": 1.0078,
+                  "equilibrium_vector": [
+                    0.3166,
+                    0.3659,
+                    0.338,
+                    0.3522
+                  ],
+                  "estimated_gpu_power_saved_pct": 83.17,
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-43BEC4B938A0B1CBB08B2BD7BFAE0F36",
+                  "seal_popw": "SEAL-POPW-0051003C-CBFCEA98F900C3AEDD529E5B7F757063",
+                  "silicon_reflex_ms": 0.0079,
+                  "state_scalars": [
+                    0.45,
+                    0.52,
+                    0.48,
+                    0.5
+                  ],
+                  "status": "CONVERGED",
+                  "target_damping": 0.98,
+                  "telemetry": {
+                    "entropy_ent": 0.0013,
+                    "gen_cycle": 30120720,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5557
+                  },
+                  "thermal_stability_index": 0.9875,
+                  "track": "PHYSICAL_INFRA"
                 }
               }
             }
@@ -1090,7 +1626,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -1114,7 +1650,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "": "#/components/schemas/SubstrateScalarsRequest"
+                "$ref": "#/components/schemas/SubstrateScalarsRequest"
+              },
+              "example": {
+                "state_scalars": [
+                  0.49,
+                  0.51,
+                  0.5,
+                  0.5
+                ],
+                "context_id": "grid-substation-phase-01",
+                "target_damping": 0.98
               }
             }
           }
@@ -1160,9 +1706,44 @@
                       "example": "SEAL-POPW-0051003C-4073FD8FD8338C33F7F4A864B255DB092E4CCA3585FAA02D6E8F08AB996A410A"
                     },
                     "telemetry": {
-                      "": "#/components/schemas/HardwareTelemetryResponse"
+                      "$ref": "#/components/schemas/HardwareTelemetryResponse"
                     }
                   }
+                },
+                "example": {
+                  "context_id": "grid-substation-phase-01",
+                  "domain": "Grid-Stability",
+                  "effective_damping_zeta": 1.008,
+                  "equilibrium_vector": [
+                    0.3447,
+                    0.3589,
+                    0.352,
+                    0.3522
+                  ],
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "frequency_damping_ms": 0.0079,
+                  "grid_inertia_regime": "ANALOG_SYNCHRONOUS_EQUILIBRIUM",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-85178CF67C587E731832769769A176EE",
+                  "seal_popw": "SEAL-POPW-0051003C-0321FDDCA03B63FAF629883CB601C912",
+                  "silicon_reflex_ms": 0.0079,
+                  "spin_load_balance_score": 0.9852,
+                  "state_scalars": [
+                    0.49,
+                    0.51,
+                    0.5,
+                    0.5
+                  ],
+                  "status": "CONVERGED",
+                  "target_damping": 0.98,
+                  "telemetry": {
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30120721,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5599
+                  },
+                  "track": "PHYSICAL_INFRA"
                 }
               }
             }
@@ -1172,7 +1753,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -1214,6 +1795,47 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReflexSolutionResponse"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: ColdChain-Phase | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.206,
+                  "domain": "ColdChain-Phase",
+                  "domain_metrics": {
+                    "door_open_thermal_recovery_ms": 25.77,
+                    "latent_heat_intrusion_damping_pct": 99.9,
+                    "recrystallization_prevention_margin_k": 4.59,
+                    "units": {
+                      "door_open_thermal_recovery_ms": "milliseconds (ms)",
+                      "latent_heat_intrusion_damping_pct": "percent (%)",
+                      "recrystallization_prevention_margin_k": "Kelvin (K)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0255,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-DA70C627DEB9786BA5B3C8F9ECC9D10532D1B70A3C06AED8E5B31C4B6B026150",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D4C60012FF4B860F6F138DE7033B54A3",
+                  "state_mode": 2,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0018,
+                    "gen_cycle": 30120723,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5583
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.614
                 }
               }
             }
@@ -1265,6 +1887,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReflexSolutionResponse"
+                },
+                "example": {
+                  "cognitive_synthesis": "[Physical AI Core] Domain: Semicon-Thermal-Twin | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
+                  "control_intensity": 0.297,
+                  "digital_twin_scope": "CLOUD_R2R_DIGITAL_TWIN_ONLY",
+                  "domain": "Semicon-Thermal-Twin",
+                  "domain_metrics": {
+                    "esc_isothermal_stability_index": 0.996,
+                    "plasma_ignition_thermal_flux_arrest_pct": 99.9,
+                    "r2r_temperature_recipe_correction_milli_c": 1.5,
+                    "units": {
+                      "esc_isothermal_stability_index": "dimensionless stability score (0.0-1.0)",
+                      "plasma_ignition_thermal_flux_arrest_pct": "percent (%)",
+                      "r2r_temperature_recipe_correction_milli_c": "milli-Celsius (m°C)"
+                    }
+                  },
+                  "equilibrium_converged": true,
+                  "field_units": {
+                    "control_intensity": "dimensionless gain (0-1)",
+                    "entropy_ent": "physical entropy (ENT)",
+                    "gen_cycle": "clock cycles (count)",
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "shock_rate_pct": "percent (%)",
+                    "v_out_measured_v": "Volts (V)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0056,
+                  "hardware_seal_id": "SEAL-0051003C-0736985A91278ED224E82EFD7F6C7F7E1A1BD6EC3E867CD3F08A1197DFB980C5",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8C82CE236839A931C33C654DAE4357EC",
+                  "state_mode": 3,
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30120724,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5539
+                  },
+                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
+                  "zeta": 0.671
                 }
               }
             }
@@ -1281,6 +1945,638 @@
           },
           "401": {
             "description": "Unauthorized direct access"
+          }
+        }
+      }
+    },
+    "/v1/diagnostics/actuator-health": {
+      "post": {
+        "tags": [
+          "Actuator Health Diagnostics"
+        ],
+        "summary": "Real-Time Robotic Actuator Physical Health Diagnostics",
+        "description": "Zero-PRNG deterministic real-time physical audit for robotic joints and industrial actuators (Domain 15). Evaluates damping ratio (zeta), mechanical stiffness retention (%), hysteresis energy loss (J), composite health score (0-100), operational health grade (OPTIMAL / WATCH / MAINTENANCE_REQUIRED), and immediate corrective active damping gain, cryptographically sealed with hardware SEAL-PoPW. Empty JSON ({}), partial fields, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
+        "operationId": "solve_actuator_health",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actuator_id": {
+                    "type": "string",
+                    "example": "robot-arm-j2-harmonic",
+                    "description": "Optional actuator or joint identifier."
+                  },
+                  "flux_potential_v": {
+                    "type": "number",
+                    "example": 0.62,
+                    "description": "Driving field potential in Volts."
+                  },
+                  "gradient_velocity": {
+                    "type": "number",
+                    "example": 510.0,
+                    "description": "First-order dynamic velocity scalar."
+                  },
+                  "gradient_acceleration": {
+                    "type": "number",
+                    "example": 15200.0,
+                    "description": "Second-order inertial acceleration scalar."
+                  },
+                  "active_strain": {
+                    "type": "number",
+                    "example": 1.42,
+                    "description": "Normalized structural mechanical strain."
+                  },
+                  "operating_temp_c": {
+                    "type": "number",
+                    "minimum": -40.0,
+                    "maximum": 150.0,
+                    "example": 44.5,
+                    "description": "Actuator housing / stator operating temperature in Celsius."
+                  },
+                  "load_ratio": {
+                    "type": "number",
+                    "minimum": 0.0,
+                    "maximum": 2.0,
+                    "example": 0.72,
+                    "description": "Instantaneous load-to-rated torque ratio (0.0 to 2.0)."
+                  }
+                }
+              },
+              "example": {
+                "actuator_id": "robot-arm-j2-harmonic",
+                "flux_potential_v": 0.62,
+                "gradient_velocity": 510.0,
+                "gradient_acceleration": 15200.0,
+                "active_strain": 1.42,
+                "operating_temp_c": 44.5,
+                "load_ratio": 0.72
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Real-time actuator physical health diagnostic complete",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "hardware_active"
+                    },
+                    "domain": {
+                      "type": "string",
+                      "example": "Actuator-Health-Diagnostics"
+                    },
+                    "actuator_id": {
+                      "type": "string",
+                      "example": "robot-arm-j2-harmonic"
+                    },
+                    "zeta": {
+                      "type": "number",
+                      "example": 0.9964
+                    },
+                    "stiffness_retention_pct": {
+                      "type": "number",
+                      "example": 91.52
+                    },
+                    "hysteresis_energy_loss_j": {
+                      "type": "number",
+                      "example": 2.412
+                    },
+                    "hysteresis_energy_loss_pct": {
+                      "type": "number",
+                      "example": 4.46
+                    },
+                    "health_score": {
+                      "type": "number",
+                      "example": 88.95
+                    },
+                    "health_grade": {
+                      "type": "string",
+                      "enum": [
+                        "OPTIMAL",
+                        "WATCH",
+                        "MAINTENANCE_REQUIRED"
+                      ],
+                      "example": "OPTIMAL"
+                    },
+                    "recommended_damping_gain": {
+                      "type": "number",
+                      "example": 0.486
+                    },
+                    "hardware_reflex_ms": {
+                      "type": "number",
+                      "example": 0.0066
+                    },
+                    "seal_popw": {
+                      "type": "string",
+                      "example": "SEAL-POPW-0051003C-..."
+                    },
+                    "hardware_seal_id": {
+                      "type": "string",
+                      "example": "SEAL-0051003C3434510C32333934-..."
+                    }
+                  }
+                },
+                "example": {
+                  "actuator_id": "robot-arm-j2-harmonic",
+                  "control_intensity": 0.48,
+                  "diagnostic_summary": "[Actuator Diagnostics] robot-arm-j2-harmonic | Grade: OPTIMAL | Health: 88.8/100 | Stiffness: 91.84% | Zeta: 0.9829 | Gain: 0.480",
+                  "domain": "Actuator-Health-Diagnostics",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0126,
+                  "hardware_seal_id": "SEAL-0051003C-5549C62A4CB43B7865B31265454A2A1B80528330373DCCB5FF82BFC51F52D643",
+                  "health_grade": "OPTIMAL",
+                  "health_score": 88.82,
+                  "hysteresis_energy_loss_j": 2.354,
+                  "hysteresis_energy_loss_pct": 4.35,
+                  "load_ratio": 0.72,
+                  "operating_temp_c": 44.5,
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-56A285060377480482A88A89FE603D63",
+                  "recommended_damping_gain": 0.48,
+                  "seal_popw": "SEAL-POPW-0051003C-28FD05527BFC85DA8D0FE706771CF246",
+                  "status": "hardware_active",
+                  "stiffness_retention_pct": 91.84,
+                  "telemetry": {
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30120726,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5541
+                  },
+                  "units": {
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "health_score": "0-100 composite physical integrity score",
+                    "hysteresis_energy_loss_j": "Joules per cycle (J)",
+                    "hysteresis_energy_loss_pct": "percent (%)",
+                    "recommended_damping_gain": "dimensionless active damping gain (0-1)",
+                    "stiffness_retention_pct": "percent (%)",
+                    "zeta": "dimensionless damping ratio"
+                  },
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.9829
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/prognostics/3yr-lifecycle": {
+      "post": {
+        "tags": [
+          "3-Year Lifecycle Prognostics"
+        ],
+        "summary": "3-Year Deterministic Actuator Degradation & RUL Forecast",
+        "description": "Zero-PRNG deterministic 3-year (0M, 6M, 12M, 24M, 36M) degradation trajectory and Remaining Useful Life (RUL) prognostics engine (Domain 16). Combines Arrhenius thermal acceleration and Miner cyclic fatigue equations with live P-CAM silicon telemetry to output damping ratio (zeta) and stiffness retention curves, exact physical threshold RUL in months, optimal preventive replacement window, and hardware SEAL-PoPW attestation. Empty JSON ({}) is deterministically supported.",
+        "operationId": "solve_actuator_3yr_lifecycle",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actuator_id": {
+                    "type": "string",
+                    "example": "robot-arm-j2-harmonic"
+                  },
+                  "flux_potential_v": {
+                    "type": "number",
+                    "example": 0.62
+                  },
+                  "gradient_velocity": {
+                    "type": "number",
+                    "example": 510.0
+                  },
+                  "gradient_acceleration": {
+                    "type": "number",
+                    "example": 15200.0
+                  },
+                  "active_strain": {
+                    "type": "number",
+                    "example": 1.42
+                  },
+                  "daily_operating_hours": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 24.0,
+                    "example": 16.0,
+                    "description": "Daily duty operation hours (default 16.0)."
+                  },
+                  "duty_load_factor": {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 2.0,
+                    "example": 0.75,
+                    "description": "Average mechanical duty load factor (default 0.75)."
+                  },
+                  "ambient_temp_c": {
+                    "type": "number",
+                    "minimum": -30.0,
+                    "maximum": 120.0,
+                    "example": 35.0,
+                    "description": "Operating ambient temperature in Celsius (default 35.0)."
+                  }
+                }
+              },
+              "example": {
+                "actuator_id": "robot-arm-j2-harmonic",
+                "flux_potential_v": 0.62,
+                "gradient_velocity": 510.0,
+                "gradient_acceleration": 15200.0,
+                "active_strain": 1.42,
+                "daily_operating_hours": 16.0,
+                "duty_load_factor": 0.75,
+                "ambient_temp_c": 35.0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "3-year actuator lifecycle degradation trajectory forecast complete",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "hardware_active"
+                    },
+                    "domain": {
+                      "type": "string",
+                      "example": "Actuator-3Yr-Lifecycle"
+                    },
+                    "actuator_id": {
+                      "type": "string",
+                      "example": "robot-arm-j2-harmonic"
+                    },
+                    "degradation_trajectory": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "month": {
+                            "type": "integer"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "cumulative_operating_hours": {
+                            "type": "number"
+                          },
+                          "predicted_zeta": {
+                            "type": "number"
+                          },
+                          "stiffness_retention_pct": {
+                            "type": "number"
+                          },
+                          "predicted_health_score": {
+                            "type": "number"
+                          },
+                          "projected_grade": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "rul_months": {
+                      "type": "number",
+                      "example": 28.45
+                    },
+                    "optimal_replacement_month": {
+                      "type": "number",
+                      "example": 24.18
+                    },
+                    "recommended_replacement_point": {
+                      "type": "string"
+                    },
+                    "hardware_reflex_ms": {
+                      "type": "number",
+                      "example": 0.0068
+                    },
+                    "seal_popw": {
+                      "type": "string",
+                      "example": "SEAL-POPW-0051003C-..."
+                    }
+                  }
+                },
+                "example": {
+                  "actuator_id": "robot-arm-j2-harmonic",
+                  "control_intensity": 0.48,
+                  "degradation_trajectory": [
+                    {
+                      "cumulative_operating_hours": 0.0,
+                      "label": "Current (0M)",
+                      "month": 0,
+                      "predicted_health_score": 88.88,
+                      "predicted_zeta": 0.983,
+                      "projected_grade": "OPTIMAL",
+                      "stiffness_retention_pct": 91.91
+                    },
+                    {
+                      "cumulative_operating_hours": 2922.0,
+                      "label": "6 Months",
+                      "month": 6,
+                      "predicted_health_score": 84.75,
+                      "predicted_zeta": 0.9172,
+                      "projected_grade": "OPTIMAL",
+                      "stiffness_retention_pct": 87.42
+                    },
+                    {
+                      "cumulative_operating_hours": 5844.0,
+                      "label": "1 Year (12M)",
+                      "month": 12,
+                      "predicted_health_score": 80.33,
+                      "predicted_zeta": 0.8468,
+                      "projected_grade": "OPTIMAL",
+                      "stiffness_retention_pct": 82.62
+                    },
+                    {
+                      "cumulative_operating_hours": 11688.0,
+                      "label": "2 Years (24M)",
+                      "month": 24,
+                      "predicted_health_score": 70.63,
+                      "predicted_zeta": 0.6922,
+                      "projected_grade": "WATCH",
+                      "stiffness_retention_pct": 72.07
+                    },
+                    {
+                      "cumulative_operating_hours": 17532.0,
+                      "label": "3 Years (36M)",
+                      "month": 36,
+                      "predicted_health_score": 59.78,
+                      "predicted_zeta": 0.5194,
+                      "projected_grade": "WATCH",
+                      "stiffness_retention_pct": 60.27
+                    }
+                  ],
+                  "domain": "Actuator-3Yr-Lifecycle",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.0068,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-E983D661213AAC6A6A75FD2EF0392A8A107F16C390E6D0C8DDC8A5BF4E6E1A67",
+                  "operating_profile": {
+                    "ambient_temp_c": 35.0,
+                    "daily_operating_hours": 16.0,
+                    "duty_load_factor": 0.75,
+                    "thermal_acceleration_factor": 1.246
+                  },
+                  "optimal_replacement_month": 25.77,
+                  "physical_failure_thresholds": {
+                    "damping_zeta_min": 0.6,
+                    "stiffness_retention_min_pct": 70.0
+                  },
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8A9C0153ED2B829906CEC1C90F0B4D3A",
+                  "recommended_replacement_point": "Month 25.8 (12551 operating hours) — Schedule preventive gearbox/bearing overhaul before stiffness reaches 70% physical limit",
+                  "rul_months": 30.32,
+                  "seal_popw": "SEAL-POPW-0051003C-2F7AFF13D19112C985513EBE9EBBD2DB",
+                  "status": "hardware_active",
+                  "telemetry": {
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30120728,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C3434510C32333934",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5553
+                  },
+                  "units": {
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "optimal_replacement_month": "months (recommended preventive maintenance window)",
+                    "predicted_zeta": "dimensionless damping ratio",
+                    "rul_months": "months until physical limit threshold",
+                    "stiffness_retention_pct": "percent (%)"
+                  },
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.983
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/simulation/actuator-stress-matrix": {
+      "post": {
+        "tags": [
+          "Actuator Stress Matrix Simulation"
+        ],
+        "summary": "Multi-State Impulse Shock Comparison Matrix (Current vs. 1Yr vs. 3Yr)",
+        "description": "Zero-PRNG deterministic multi-state impulse stress simulator (Domain 17). Applies identical overload impulse (%), emergency-stop deceleration (g), and thermal spike (°C) simultaneously across 3 actuator aging states [Current 0M vs. 1-Year 12M vs. 3-Year 36M], comparing peak overshoot (%), settling time (ms), structural risk level, and P-CAM active silicon damping improvement vs. conventional software PID loops, sealed with hardware SEAL-PoPW. Empty JSON ({}) is deterministically supported.",
+        "operationId": "solve_actuator_stress_matrix",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actuator_id": {
+                    "type": "string",
+                    "example": "robot-arm-j2-harmonic"
+                  },
+                  "flux_potential_v": {
+                    "type": "number",
+                    "example": 0.62
+                  },
+                  "gradient_velocity": {
+                    "type": "number",
+                    "example": 510.0
+                  },
+                  "gradient_acceleration": {
+                    "type": "number",
+                    "example": 15200.0
+                  },
+                  "active_strain": {
+                    "type": "number",
+                    "example": 1.42
+                  },
+                  "impulse_overload_pct": {
+                    "type": "number",
+                    "minimum": 100.0,
+                    "maximum": 500.0,
+                    "example": 180.0,
+                    "description": "Torque/force impulse overload percentage (default 180.0%)."
+                  },
+                  "emergency_stop_g": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 25.0,
+                    "example": 4.5,
+                    "description": "Emergency-stop deceleration shock in g (default 4.5g)."
+                  },
+                  "thermal_spike_c": {
+                    "type": "number",
+                    "minimum": 20.0,
+                    "maximum": 180.0,
+                    "example": 65.0,
+                    "description": "Transient thermal spike in Celsius (default 65.0°C)."
+                  }
+                }
+              },
+              "example": {
+                "actuator_id": "robot-arm-j2-harmonic",
+                "flux_potential_v": 0.62,
+                "gradient_velocity": 510.0,
+                "gradient_acceleration": 15200.0,
+                "active_strain": 1.42,
+                "impulse_overload_pct": 180.0,
+                "emergency_stop_g": 4.5,
+                "thermal_spike_c": 65.0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Multi-state impulse shock comparison matrix complete",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "hardware_active"
+                    },
+                    "domain": {
+                      "type": "string",
+                      "example": "Actuator-Stress-Matrix"
+                    },
+                    "actuator_id": {
+                      "type": "string",
+                      "example": "robot-arm-j2-harmonic"
+                    },
+                    "scenario_matrix": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "summary_comparison": {
+                      "type": "object"
+                    },
+                    "hardware_reflex_ms": {
+                      "type": "number",
+                      "example": 0.0071
+                    },
+                    "seal_popw": {
+                      "type": "string",
+                      "example": "SEAL-POPW-0051003C-..."
+                    }
+                  }
+                },
+                "example": {
+                  "actuator_id": "robot-arm-j2-harmonic",
+                  "control_intensity": 0.49,
+                  "domain": "Actuator-Stress-Matrix",
+                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "hardware_reflex_ms": 0.017,
+                  "hardware_seal_id": "SEAL-0051003C-1177CAF78B4F1E9B9B65851DB0FE189B2E66500FC2C7C36C52565AC0DF0FCE98",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-AAE57374F4073AF66E963436D3251C4D",
+                  "scenario_matrix": [
+                    {
+                      "age_months": 0,
+                      "conventional_pid_baseline": {
+                        "peak_overshoot_pct": 66.86,
+                        "risk_level": "HIGH",
+                        "settling_time_ms": 896.66
+                      },
+                      "passive_zeta": 0.9787,
+                      "pcam_effective_zeta": 1.1942,
+                      "pcam_vs_pid_improvement": {
+                        "overshoot_reduction_pct": 99.0,
+                        "settling_speedup_x": 60.0
+                      },
+                      "peak_overshoot_pct": 0.67,
+                      "risk_level": "LOW",
+                      "settling_time_ms": 12.46,
+                      "state_key": "current_0m",
+                      "state_label": "Current State (0 Months)",
+                      "stiffness_retention_pct": 91.53
+                    },
+                    {
+                      "age_months": 12,
+                      "conventional_pid_baseline": {
+                        "peak_overshoot_pct": 77.89,
+                        "risk_level": "HIGH",
+                        "settling_time_ms": 1305.96
+                      },
+                      "passive_zeta": 0.8387,
+                      "pcam_effective_zeta": 1.1334,
+                      "pcam_vs_pid_improvement": {
+                        "overshoot_reduction_pct": 98.37,
+                        "settling_speedup_x": 60.0
+                      },
+                      "peak_overshoot_pct": 1.27,
+                      "risk_level": "LOW",
+                      "settling_time_ms": 16.54,
+                      "state_key": "projected_1yr_12m",
+                      "state_label": "1-Year Projected State (12 Months)",
+                      "stiffness_retention_pct": 83.13
+                    },
+                    {
+                      "age_months": 36,
+                      "conventional_pid_baseline": {
+                        "peak_overshoot_pct": 97.99,
+                        "risk_level": "CRITICAL",
+                        "settling_time_ms": 1400.0
+                      },
+                      "passive_zeta": 0.6187,
+                      "pcam_effective_zeta": 1.025,
+                      "pcam_vs_pid_improvement": {
+                        "overshoot_reduction_pct": 97.48,
+                        "settling_speedup_x": 55.8
+                      },
+                      "peak_overshoot_pct": 2.47,
+                      "risk_level": "HIGH",
+                      "settling_time_ms": 25.09,
+                      "state_key": "projected_3yr_36m",
+                      "state_label": "3-Year Projected State (36 Months)",
+                      "stiffness_retention_pct": 67.93
+                    }
+                  ],
+                  "seal_popw": "SEAL-POPW-0051003C-6824DF75B70FA6433D53C2C64280F8FF",
+                  "shock_condition": {
+                    "composite_shock_severity": 1.225,
+                    "emergency_stop_g": 4.5,
+                    "impulse_overload_pct": 180.0,
+                    "thermal_spike_c": 65.0
+                  },
+                  "status": "hardware_active",
+                  "summary_comparison": {
+                    "average_overshoot_reduction_vs_pid_pct": 98.28,
+                    "average_settling_speedup_vs_pid_x": 58.6,
+                    "worst_case_state": "projected_3yr_36m"
+                  },
+                  "telemetry": {
+                    "entropy_ent": 0.0017,
+                    "gen_cycle": 30120729,
+                    "hardware_connected": true,
+                    "hardware_uid": "0051003C",
+                    "shock_rate_pct": 200.0,
+                    "v_out_measured_v": 0.5574
+                  },
+                  "units": {
+                    "hardware_reflex_ms": "milliseconds (ms)",
+                    "overshoot_reduction_pct": "percent improvement over software PID (%)",
+                    "peak_overshoot_pct": "percent (%)",
+                    "settling_speedup_x": "speedup multiplier (x faster convergence)",
+                    "settling_time_ms": "milliseconds (ms)"
+                  },
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.9787
+                }
+              }
+            }
           }
         }
       }
@@ -1721,6 +3017,18 @@
     {
       "name": "Semiconductor Digital Twin",
       "description": "Semiconductor ESC & Chamber Thermal Flux Cloud Digital Twin (Run-to-Run Recipe Correction)"
+    },
+    {
+      "name": "Actuator Health Diagnostics",
+      "description": "Real-Time Zero-PRNG Physical Health Diagnostics, Stiffness Retention & Hysteresis Audit for Robotic Actuators"
+    },
+    {
+      "name": "3-Year Lifecycle Prognostics",
+      "description": "Deterministic 3-Year (0M-36M) Actuator Degradation Trajectory, RUL & Preventive Replacement Forecast"
+    },
+    {
+      "name": "Actuator Stress Matrix Simulation",
+      "description": "Multi-State Impulse Shock Comparison Matrix (Current vs. 1-Year vs. 3-Year) — P-CAM Active Damping vs. PID"
     }
   ]
 }
