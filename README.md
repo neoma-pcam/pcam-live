@@ -140,7 +140,7 @@ res = requests.post(url, json=payload, headers=headers).json()
 print(res["zeta"], res["control_intensity"], res["hardware_seal_id"])
 ```
 
-* 🌐 **All-Industry 10-Domain Starter & Mapping Guide:** [`examples/all_industry_starter.py`](./examples/all_industry_starter.py) | [`examples/README.md`](./examples/README.md)
+* 🌐 **All-Industry Production Starter & Mapping Guide:** [`examples/all_industry_starter.py`](./examples/all_industry_starter.py) | [`examples/README.md`](./examples/README.md)
 * 📉 **Slippage Mitigation & TWAP/VWAP Slicer:** [`examples/slippage_execution_optimizer.py`](./examples/slippage_execution_optimizer.py)
 * 🤖 **Hummingbot Spread & Inventory Guard:** [`examples/hummingbot_lob_guard.py`](./examples/hummingbot_lob_guard.py)
 
@@ -288,7 +288,7 @@ Unlike conventional AI architectures that decouple slow cloud-based language mod
 
 ## 🔮 2.2. 3-Year Prognostic Trajectory, Remediation Control & Fault-Simulation Data Engine
 
-Beyond instantaneous reflex damping, P-CAM serves as a **physical ground-truth data synthesis engine** for AI models, digital twins, and engineering teams facing severe shortages of real-world physical and failure-mode datasets. Using the **exact same 10-domain API schema** (with zero Swagger or infrastructure changes), P-CAM generates four unified layers of actionable physical data:
+Beyond instantaneous reflex damping, P-CAM serves as a **physical ground-truth data synthesis engine** for AI models, digital twins, and engineering teams facing severe shortages of real-world physical and failure-mode datasets. Using the **exact same unified multi-domain API schema** (with zero Swagger or infrastructure changes), P-CAM generates four unified layers of actionable physical data:
 
 1. **Real-Time Physical State Diagnosis (Current Baseline):** Captures live analog substrate conditions (`v_out_measured_v`, `entropy_ent`, `zeta`, `state_mode`) to diagnose current material stress, thermal drift, or structural instability rather than relying on ungrounded software assumptions.
 2. **3-Year Long-Horizon Physical Trajectory Prediction:** Extrapolates current physical state derivatives across a **3-year operational horizon** (1,095-day degradation, fatigue, and non-linear aging curves) to quantify future failure probabilities before critical thresholds are breached.
@@ -430,7 +430,7 @@ Rather than cycling through trillions of software iterations, P-CAM leverages su
 
 ---
 
-## 🏭 5. 10-Domain Production Endpoints
+## 🏭 5. 14-Domain Production Endpoints (Track A)
 
 | Domain | Production Endpoint | Target Physics & Industrial Use Case | Measured Latency | Dedicated Access |
 | :--- | :--- | :--- | :--- | :--- |
@@ -444,6 +444,10 @@ Rather than cycling through trillions of software iterations, P-CAM leverages su
 | **Chemistry** | `/v1/chemistry/predict` | Exothermic Runaway Quenching & Kinetic Stabilization | `0.0079 ms` | [Enterprise Hub](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control) |
 | **Physical Trust Security** | `/v1/security/trust-gate` | Wave-Response Medium Physical Fingerprint Trusted Execution Gate (Patent Pending) | `0.0062 ms` | [Enterprise Hub](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control) |
 | **AI Governance Compliance** | `/v1/governance/audit-gate` | Hardware-Anchored Zero-PRNG AI Governance & EU AI Act Art. 9/12/14 Compliance Gate | `0.0062 ms` | [Enterprise Hub](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control) |
+| **Datacenter Thermal** | `/v1/physical/datacenter-thermal` | Datacenter GPU Cluster Heat Dissipation & Energy Reduction | `0.0079 ms` | [Enterprise Hub](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control) |
+| **Grid Stability** | `/v1/physical/grid-stability` | Smart Power Grid Frequency & Synchronous Phase Inertia | `0.0079 ms` | [Enterprise Hub](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control) |
+| **Cold-Chain Phase (L1)** | `/v1/logistics/coldchain-homeostasis` | Cold-Chain Latent Heat Intrusion Damping & Phase Homeostasis | `0.0075 ms` | [Enterprise Hub](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control) |
+| **Semicon Thermal Twin (S1)** | `/v1/semicon/thermal-twin` | Semicon ESC & Chamber Thermal Flux Cloud Digital Twin | `0.0078 ms` | [Enterprise Hub](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control) |
 
 ### 🛡️ Domain 9: Physical-Trust-Security (`/v1/security/trust-gate`)
 Hardware wave-response medium physical fingerprint trusted execution gate (Patent Pending). Evaluates zero-point drift, biometric liveness, and spatial telemetry on analog silicon to grant, safe-mode, or revoke execution sessions.
@@ -525,7 +529,7 @@ For developers who prefer running a local `stdio` process instead of the zero-in
 > Exposes the same 5 silicon tools documented in the [AI Agent Tool-Calling Recipes](#ai-agent-tool-calling-recipes-natural-language--silicon-execution) above.
 
 
-- **Tools Exposed:** 5 tools: `solve_nonlinear_equilibrium` (10-domain solver), `solve_ising_optimization` (64-spin Hamiltonian), `verify_silicon_seal` (Hardware UID `0051003C3434510C32333934` PUF verification), `pcam_physical_trust_gate` (Wave fingerprint trust gate), and `pcam_ai_governance_audit` (EU AI Act & NIST RMF compliance gate).
+- **Tools Exposed:** 5 tools: `solve_nonlinear_equilibrium` (Physical AI multi-domain equilibrium solver), `solve_ising_optimization` (64-spin Hamiltonian), `verify_silicon_seal` (Hardware UID `0051003C3434510C32333934` PUF verification), `pcam_physical_trust_gate` (Wave fingerprint trust gate), and `pcam_ai_governance_audit` (EU AI Act & NIST RMF compliance gate).
 
 ## 🔄 6.2. No-Code Enterprise & Operations Workflow (n8n Community Node)
 
@@ -553,7 +557,7 @@ Across a **64-spin fully connected graph (2,016 coupled interaction edges)**, P-
 ## 🚦 8. Smart Access Quota Policy
 
 1. **Official Web Portal (Unlimited):** Access via [neoma-pcam.github.io/pcam-live](https://neoma-pcam.github.io/pcam-live/). Unlimited 365-day real-time monitoring and interactive UI evaluation with zero deductions.
-2. **RapidAPI Metered & Institutional Gateways (2,000 Free/mo + SLA):** All production workloads, SDK solvers (`PCAMSampler`), and 10-domain API integrations authenticate via RapidAPI (`2,000 free requests/month` on the Universal Solver plan, scaling to dedicated sub-millisecond Enterprise SLA gateways).
+2. **RapidAPI Metered & Institutional Gateways (2,000 Free/mo + SLA):** All production workloads, SDK solvers (`PCAMSampler`), and multi-domain API integrations authenticate via RapidAPI (`2,000 free requests/month` on the Universal Solver plan, scaling to dedicated sub-millisecond Enterprise SLA gateways).
 3. **Unauthenticated Attestation Gate (2,000-Tick Circuit Breaker):** Direct keyless enclave access is reserved strictly for lightweight client-side hardware verification (`pcam_objective_audit.py`) and is enforced by a **2,000-Tick Circuit Breaker**. Exceeding 2,000 calls triggers a `402 Payment Required` cutoff to prevent commercial free-riding.
 
 ---
