@@ -36,22 +36,26 @@
                     "type": "number"
                   }
                 },
-                "required": [
-                  "state_of_charge_pct",
-                  "cell_temperature_c",
-                  "c_rate"
-                ],
                 "type": "object"
               },
               "example": {
-                "flux_potential_v": 0.65,
-                "gradient_velocity": 120.0,
-                "gradient_acceleration": 1500.0,
-                "active_strain": 0.8
+                "state_of_charge_pct": 82.0,
+                "cell_temperature_c": 46.5,
+                "c_rate": 2.8
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Battery Energetics & Thermal Runaway Suppression payload",
+                  "value": {
+                    "state_of_charge_pct": 82.0,
+                    "cell_temperature_c": 46.5,
+                    "c_rate": 2.8
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -90,11 +94,11 @@
                 },
                 "example": {
                   "cognitive_synthesis": "[Physical AI Core] Domain: Battery-Energetics | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
-                  "control_intensity": 0.142,
+                  "control_intensity": 0.877,
                   "domain": "Battery-Energetics",
                   "domain_metrics": {
-                    "safe_charge_current_derating": 0.768,
-                    "thermal_runaway_suppression_pct": 85.15,
+                    "safe_charge_current_derating": 0.684,
+                    "thermal_runaway_suppression_pct": 86.38,
                     "units": {
                       "safe_charge_current_derating": "dimensionless ratio (0.0-1.0, higher = more allowable current)",
                       "thermal_runaway_suppression_pct": "percent (%)"
@@ -111,21 +115,21 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0351,
-                  "hardware_seal_id": "SEAL-0051003C-134B5E7E4B701446D00A9CBE0B1AF7DF46A5A0B7B9451E66EAC3DF6DE35CBE7D",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-70376DCA41845641B8350B0025C63495",
-                  "state_mode": 1,
+                  "hardware_reflex_ms": 0.0066,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-1EEB4DA41722E6B7F589DAA88C8AF50C7121C7CD9CE6F9A88A03C0E9DFC4F0E5",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-6F5B71EEC9C6625FE62AD5F6FD93ACAA",
+                  "state_mode": 3,
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0012,
-                    "gen_cycle": 30120703,
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30184212,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
+                    "hardware_uid": "0051003C3434510C32333934",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.555
+                    "v_out_measured_v": 0.559
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.626
+                  "zeta": 1.246
                 }
               }
             },
@@ -171,22 +175,26 @@
                     "type": "number"
                   }
                 },
-                "required": [
-                  "reactor_temp_k",
-                  "exothermic_heat_flux_w_m2",
-                  "catalyst_activity_index"
-                ],
                 "type": "object"
               },
               "example": {
-                "flux_potential_v": 0.78,
-                "gradient_velocity": 820.0,
-                "gradient_acceleration": 24000.0,
-                "active_strain": 1.72
+                "reactor_temp_k": 395.0,
+                "exothermic_heat_flux_w_m2": 5800.0,
+                "catalyst_activity_index": 0.88
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Continuous Chemical Reactor Exothermic Quenching payload",
+                  "value": {
+                    "reactor_temp_k": 395.0,
+                    "exothermic_heat_flux_w_m2": 5800.0,
+                    "catalyst_activity_index": 0.88
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -225,11 +233,11 @@
                 },
                 "example": {
                   "cognitive_synthesis": "[Physical AI Core] Domain: Precision-Chemistry | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
-                  "control_intensity": 0.289,
+                  "control_intensity": 0.523,
                   "domain": "Precision-Chemistry",
                   "domain_metrics": {
                     "exothermic_quenching_efficiency_pct": 100.0,
-                    "thermal_runaway_margin_k": 75.92,
+                    "thermal_runaway_margin_k": 67.12,
                     "units": {
                       "exothermic_quenching_efficiency_pct": "percent (%)",
                       "thermal_runaway_margin_k": "Kelvin (K)"
@@ -246,21 +254,21 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.006,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-772A98E13B92C353330556920F124C1C0CB9BDCD858AF931A01C8DBD32B5CFBE",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2029A3F7C21A7CA057AAF183A1D62B07",
+                  "hardware_reflex_ms": 0.0074,
+                  "hardware_seal_id": "SEAL-0051003C-E9454D9987683D03FD1645168567EAB07D30606AFAD036FA2C2C5FC97BC7FC69",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-AC92601173C5FA66C38B17C458FB1B9F",
                   "state_mode": 3,
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0012,
-                    "gen_cycle": 30120705,
+                    "entropy_ent": 0.0011,
+                    "gen_cycle": 30184213,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
+                    "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5549
+                    "v_out_measured_v": 0.5598
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.633
+                  "zeta": 0.844
                 }
               }
             },
@@ -278,7 +286,7 @@
     },
     "/v1/governance/audit-gate": {
       "post": {
-        "description": "Hardware-anchored zero-PRNG AI governance and EU AI Act (Articles 9, 12, 14) / NIST AI RMF regulatory audit gate (Domain 10). Ingests autonomy pressure, policy drift, and hallucination metrics to compute a deterministic physical risk index and zero-PRNG damping stability (zeta) on analog silicon. Emits compliance verdicts: 'COMPLIANT_EXECUTE' (risk < 0.35, autonomous execution granted), 'REQUIRE_HUMAN_OVERSIGHT' (0.35 <= risk < 0.65, human supervisor oversight required), or 'HARD_HALT_QUARANTINE' (risk >= 0.65, instant circuit break), accompanied by a tamper-proof EU AI Act compliance certificate (SEAL-GOV-CH17-*). Sending an empty body ({}) or missing required fields immediately yields HTTP 400 Bad Request.",
+        "description": "Hardware-anchored zero-PRNG AI governance and EU AI Act (Articles 9, 12, 14) / NIST AI RMF regulatory audit gate (Domain 10). Ingests autonomy pressure, policy drift, and hallucination metrics to compute a deterministic physical risk index and zero-PRNG damping stability (zeta) on analog silicon. Emits compliance verdicts: 'COMPLIANT_EXECUTE' (risk < 0.35, autonomous execution granted), 'REQUIRE_HUMAN_OVERSIGHT' (0.35 <= risk < 0.65, human supervisor oversight required), or 'HARD_HALT_QUARANTINE' (risk >= 0.65, instant circuit break), accompanied by a tamper-proof EU AI Act compliance certificate (SEAL-GOV-CH17-*). All request fields are optional; empty JSON ({}), omitted fields, legacy scalar payloads, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -326,14 +334,6 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "agent_id",
-                  "model_id",
-                  "risk_classification",
-                  "autonomy_pressure",
-                  "drift_score",
-                  "hallucination_index"
-                ],
                 "type": "object"
               },
               "example": {
@@ -344,10 +344,24 @@
                 "drift_score": 0.12,
                 "hallucination_index": 0.08,
                 "human_oversight_active": false
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical AI Governance & EU AI Act Compliance Audit Gate payload",
+                  "value": {
+                    "agent_id": "agent-autonomous-01",
+                    "model_id": "frontier-reasoning-node",
+                    "risk_classification": "high_risk_eu_ai_act",
+                    "autonomy_pressure": 0.35,
+                    "drift_score": 0.12,
+                    "hallucination_index": 0.08,
+                    "human_oversight_active": false
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -398,19 +412,19 @@
                 },
                 "example": {
                   "agent_id": "agent-autonomous-01",
-                  "cognitive_governance_regime": "[AI Governance Core] Domain: AI-Governance-Compliance | Verdict: REQUIRE_HUMAN_OVERSIGHT | Risk Index: 0.2448 | Damping Zeta: 1.4587 | Regulatory Alignment: EU AI Act Art. 9/12/14, NIST AI RMF",
-                  "compliance_certificate_seal": "SEAL-GOV-CH17-0051003C-C79BFC3FE3FD59D29FAE6B68F0340455",
-                  "damping_zeta": 1.4587,
+                  "cognitive_governance_regime": "[AI Governance Core] Domain: AI-Governance-Compliance | Verdict: REQUIRE_HUMAN_OVERSIGHT | Risk Index: 0.2450 | Damping Zeta: 1.4590 | Regulatory Alignment: EU AI Act Art. 9/12/14, NIST AI RMF",
+                  "compliance_certificate_seal": "SEAL-GOV-CH17-0051003C-728F07DF5E5AE12FE97A26C9D109CB24",
+                  "damping_zeta": 1.459,
                   "domain": "AI-Governance-Compliance",
                   "execution_permitted": false,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "governance_risk_index": 0.24479,
+                  "governance_risk_index": 0.24501,
                   "governance_verdict": "REQUIRE_HUMAN_OVERSIGHT",
                   "hardware_reflex_ms": 0.0062,
-                  "hardware_seal_id": "SEAL-0051003C-C79BFC3FE3FD59D29FAE6B68F0340455B92352F0058C90B00171C3FD322486A4",
+                  "hardware_seal_id": "SEAL-0051003C-728F07DF5E5AE12FE97A26C9D109CB2422D0FA7C869C4BC2C85E56FDFADE40D8",
                   "human_approval_required": true,
                   "model_id": "frontier-reasoning-node",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-B7BA5626593A963E05C8911C78570512",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-66C0FFC89E0DAC1A78585940C4835BCB",
                   "regulatory_alignment": [
                     "EU_AI_ACT_ART_9_12_14",
                     "NIST_AI_RMF_GOVERN",
@@ -419,12 +433,12 @@
                   "risk_classification": "high_risk_eu_ai_act",
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0013,
-                    "gen_cycle": 30120706,
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30184215,
                     "hardware_connected": true,
                     "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5558
+                    "v_out_measured_v": 0.5602
                   },
                   "zero_data_retention": true,
                   "zero_prng_deterministic": true
@@ -501,11 +515,6 @@
                     "type": "integer"
                   }
                 },
-                "required": [
-                  "num_spins",
-                  "fields",
-                  "couplings"
-                ],
                 "type": "object"
               },
               "example": {
@@ -533,10 +542,41 @@
                     0.6
                   ]
                 ]
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical 64-Spin Ising Hamiltonian Ground-State Solver payload",
+                  "value": {
+                    "num_spins": 4,
+                    "fields": [
+                      0.5,
+                      -0.3,
+                      0.2,
+                      -0.4
+                    ],
+                    "couplings": [
+                      [
+                        0,
+                        1,
+                        1.0
+                      ],
+                      [
+                        1,
+                        2,
+                        -0.8
+                      ],
+                      [
+                        2,
+                        3,
+                        0.6
+                      ]
+                    ]
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -616,11 +656,11 @@
                   "equilibrium_converged": true,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "ground_state_energy": -2.8,
-                  "hardware_reflex_ms": 0.0082,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-E7E298A2E2DAC19029E66AFF5E95410C0E138B8EA4B2CB08F5D0EC9960F9B56E",
+                  "hardware_reflex_ms": 0.0238,
+                  "hardware_seal_id": "SEAL-0051003C-FBBD7AB7EC252E627DF9A7D49F60E6D954ECE83D8BCF1EE8AF489A3D97CA75F3",
                   "magnetization": 0.0,
                   "num_spins": 4,
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-AAF1BFC254B9D4D503CC2C16F9F8AA68",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-7D20BBBCF48A40B10109DB927A86B5B7",
                   "relaxation_sweeps": 64,
                   "spins": [
                     1,
@@ -630,12 +670,12 @@
                   ],
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.001,
-                    "gen_cycle": 30120709,
+                    "entropy_ent": 0.0014,
+                    "gen_cycle": 30184217,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
+                    "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5542
+                    "v_out_measured_v": 0.5561
                   },
                   "units": {
                     "ground_state_energy": "dimensionless Hamiltonian H",
@@ -644,7 +684,7 @@
                     "spins": "dimensionless (+1 or -1)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "zeta": 1.1062
+                  "zeta": 1.1065
                 }
               }
             },
@@ -690,22 +730,26 @@
                     "type": "number"
                   }
                 },
-                "required": [
-                  "surface_friction_mu",
-                  "tire_slip_ratio",
-                  "yaw_rate_deg_s"
-                ],
                 "type": "object"
               },
               "example": {
-                "flux_potential_v": 0.92,
-                "gradient_velocity": 1250.0,
-                "gradient_acceleration": 32000.0,
-                "active_strain": 2.45
+                "surface_friction_mu": 0.32,
+                "tire_slip_ratio": 0.24,
+                "yaw_rate_deg_s": 38.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Vehicle Dynamics & Active Chassis Stabilization payload",
+                  "value": {
+                    "surface_friction_mu": 0.32,
+                    "tire_slip_ratio": 0.24,
+                    "yaw_rate_deg_s": 38.0
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -744,11 +788,11 @@
                 },
                 "example": {
                   "cognitive_synthesis": "[Physical AI Core] Domain: Mobility-Dynamics | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
-                  "control_intensity": 0.308,
+                  "control_intensity": 0.505,
                   "domain": "Mobility-Dynamics",
                   "domain_metrics": {
-                    "hydroplaning_recovery_time_ms": 26.03,
-                    "lateral_stability_margin_pct": 100.0,
+                    "hydroplaning_recovery_time_ms": 36.98,
+                    "lateral_stability_margin_pct": 95.08,
                     "units": {
                       "hydroplaning_recovery_time_ms": "milliseconds (ms)",
                       "lateral_stability_margin_pct": "percent (%)"
@@ -765,21 +809,21 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0154,
-                  "hardware_seal_id": "SEAL-0051003C-043D85F88387BDAE520081B4EEDE12563BF9E15539DE2E9264B24D3D20273A4E",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-E8EF5501A00A505E8DE5D50507273D8F",
-                  "state_mode": 3,
+                  "hardware_reflex_ms": 0.0129,
+                  "hardware_seal_id": "SEAL-0051003C-C1006034CBF171DA748243502F7DFB295FA883847AE4BC1249223EF2165089CE",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2CFC1F851F7E885836244E960165D44E",
+                  "state_mode": 2,
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0015,
-                    "gen_cycle": 30120710,
+                    "entropy_ent": 0.0017,
+                    "gen_cycle": 30184219,
                     "hardware_connected": true,
                     "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5568
+                    "v_out_measured_v": 0.5575
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.673
+                  "zeta": 1.045
                 }
               }
             },
@@ -825,22 +869,26 @@
                     "type": "number"
                   }
                 },
-                "required": [
-                  "impeller_shear_stress_pa",
-                  "dissolved_oxygen_pct",
-                  "broth_viscosity_cp"
-                ],
                 "type": "object"
               },
               "example": {
-                "flux_potential_v": 0.64,
-                "gradient_velocity": 610.0,
-                "gradient_acceleration": 18500.0,
-                "active_strain": 1.45
+                "impeller_shear_stress_pa": 18.4,
+                "dissolved_oxygen_pct": 42.0,
+                "broth_viscosity_cp": 210.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Bioreactor Hydrodynamic Kinematics & Shear Stress payload",
+                  "value": {
+                    "impeller_shear_stress_pa": 18.4,
+                    "dissolved_oxygen_pct": 42.0,
+                    "broth_viscosity_cp": 210.0
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -879,11 +927,11 @@
                 },
                 "example": {
                   "cognitive_synthesis": "[Physical AI Core] Domain: Pharma-Bioreactor | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
-                  "control_intensity": 0.245,
+                  "control_intensity": 0.383,
                   "domain": "Pharma-Bioreactor",
                   "domain_metrics": {
-                    "agitation_shear_reduction_pa": 0.265,
-                    "cellular_viability_protection_pct": 100.0,
+                    "agitation_shear_reduction_pa": 4.231,
+                    "cellular_viability_protection_pct": 95.02,
                     "units": {
                       "agitation_shear_reduction_pa": "Pascals (Pa)",
                       "cellular_viability_protection_pct": "percent (%)"
@@ -900,21 +948,21 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0089,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-99B1E27138558535B84F16B77770BEDCB34DCDA16278FED75046A9F0C93512DE",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-285B97F265EA5AE1DC516A3F34987A47",
-                  "state_mode": 3,
+                  "hardware_reflex_ms": 0.0102,
+                  "hardware_seal_id": "SEAL-0051003C-48EF725DDC728597B2678A8297263DCAEF99C4C4509312C2C14B9BA18F358BC2",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-37BFA3D542D55667CD0707E9F26312DE",
+                  "state_mode": 1,
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0016,
-                    "gen_cycle": 30120712,
+                    "entropy_ent": 0.0014,
+                    "gen_cycle": 30184221,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
+                    "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5569
+                    "v_out_measured_v": 0.5562
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.596
+                  "zeta": 0.866
                 }
               }
             },
@@ -960,22 +1008,26 @@
                     "type": "number"
                   }
                 },
-                "required": [
-                  "order_book_imbalance",
-                  "spread_bps",
-                  "slice_participation_rate"
-                ],
                 "type": "object"
               },
               "example": {
-                "flux_potential_v": 2.297,
-                "gradient_velocity": 0.64,
-                "gradient_acceleration": 9.8,
-                "active_strain": 0.7
+                "order_book_imbalance": 0.72,
+                "spread_bps": 14.5,
+                "slice_participation_rate": 0.18
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Quantitative Microstructure & Order Book Slippage payload",
+                  "value": {
+                    "order_book_imbalance": 0.72,
+                    "spread_bps": 14.5,
+                    "slice_participation_rate": 0.18
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -1014,11 +1066,11 @@
                 },
                 "example": {
                   "cognitive_synthesis": "[Physical AI Core] Domain: Quant-Microstructure | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
-                  "control_intensity": 0.241,
+                  "control_intensity": 0.363,
                   "domain": "Quant-Microstructure",
                   "domain_metrics": {
-                    "predicted_slippage_reduction_bps": 0.19,
-                    "recommended_slice_throttle": 0.864,
+                    "predicted_slippage_reduction_bps": 1.5,
+                    "recommended_slice_throttle": 0.791,
                     "units": {
                       "predicted_slippage_reduction_bps": "basis points (bps)",
                       "recommended_slice_throttle": "dimensionless (0-1)"
@@ -1035,21 +1087,21 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0205,
-                  "hardware_seal_id": "SEAL-0051003C-A91C48005C1AD95F546DAF5961DEF6FABB181DED0F72C6CBF79B7BC85988E236",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-49C14380D6A8ED9E3EBD9BE550A03B51",
+                  "hardware_reflex_ms": 0.0098,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-AA862542548D11D33C8A667BB18B08158AAD930D2B20639F1B3AB1ED8849FE77",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8655AF1A6526B5509139764A1593CEAD",
                   "state_mode": 1,
                   "status": "hardware_active",
                   "telemetry": {
                     "entropy_ent": 0.0014,
-                    "gen_cycle": 30120713,
+                    "gen_cycle": 30184223,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
+                    "hardware_uid": "0051003C3434510C32333934",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5561
+                    "v_out_measured_v": 0.5562
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.813
+                  "zeta": 0.956
                 }
               }
             },
@@ -1095,22 +1147,26 @@
                     "type": "number"
                   }
                 },
-                "required": [
-                  "joint_torque_nm",
-                  "contact_stiffness_n_m",
-                  "singularity_proximity"
-                ],
                 "type": "object"
               },
               "example": {
-                "flux_potential_v": 1.15,
-                "gradient_velocity": 2400.0,
-                "gradient_acceleration": 45000.0,
-                "active_strain": 3.12
+                "joint_torque_nm": 145.0,
+                "contact_stiffness_n_m": 18500.0,
+                "singularity_proximity": 0.64
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Robotic Dynamic Compliance & Singularity Damping payload",
+                  "value": {
+                    "joint_torque_nm": 145.0,
+                    "contact_stiffness_n_m": 18500.0,
+                    "singularity_proximity": 0.64
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -1149,11 +1205,11 @@
                 },
                 "example": {
                   "cognitive_synthesis": "[Physical AI Core] Domain: Robotic-Compliance | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
-                  "control_intensity": 0.339,
+                  "control_intensity": 0.52,
                   "domain": "Robotic-Compliance",
                   "domain_metrics": {
-                    "compliant_impedance_gain_nm_rad": 36.95,
-                    "peak_impact_attenuation_pct": 100.0,
+                    "compliant_impedance_gain_nm_rad": 517.52,
+                    "peak_impact_attenuation_pct": 97.27,
                     "units": {
                       "compliant_impedance_gain_nm_rad": "N*m/rad",
                       "peak_impact_attenuation_pct": "percent (%)"
@@ -1170,21 +1226,21 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0066,
-                  "hardware_seal_id": "SEAL-0051003C-D75F02893C57DC716A1BC4B70042C9DEC1E7EFA8C12E153B6DD4B42F1E47D19F",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-59885BE4CD9DCD3677796C042439A6AF",
-                  "state_mode": 3,
+                  "hardware_reflex_ms": 0.0133,
+                  "hardware_seal_id": "SEAL-0051003C-FC4E16678790E41CDA3F1C3FE9A6D2EB37DBA2F48E0BAF9DB8C30AE2D51695B2",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-84D8E277F57161B3A68369277C6C0C66",
+                  "state_mode": 2,
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0014,
-                    "gen_cycle": 30120715,
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30184225,
                     "hardware_connected": true,
                     "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5559
+                    "v_out_measured_v": 0.5593
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.693
+                  "zeta": 0.935
                 }
               }
             },
@@ -1202,7 +1258,7 @@
     },
     "/v1/security/trust-gate": {
       "post": {
-        "description": "Patent Pending: Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Domain 9). Evaluates high-frequency physical wave propagation, zero-point voltage drift, and biometric/spatial context on analog P-CAM silicon. The physical equilibrium engine couples the wave vector with live silicon PUF entropy to evaluate structural stability (zeta). Based on physical divergence and liveness, it deterministically issues 'ALLOW' (trusted execution), 'SAFE_MODE' (restricted sandbox), or 'REVOKE_AND_BLOCK' (immediate quarantine), generating a verifiable dynamic PUF receipt (SEAL-PCAM003-COM3-*). Sending an empty body ({}) or missing required fields immediately yields HTTP 400 Bad Request.",
+        "description": "Patent Pending: Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Domain 9). Evaluates high-frequency physical wave propagation, zero-point voltage drift, and biometric/spatial context on analog P-CAM silicon. The physical equilibrium engine couples the wave vector with live silicon PUF entropy to evaluate structural stability (zeta). Based on physical divergence and liveness, it deterministically issues 'ALLOW' (trusted execution), 'SAFE_MODE' (restricted sandbox), or 'REVOKE_AND_BLOCK' (immediate quarantine), generating a verifiable dynamic PUF receipt (SEAL-PCAM003-COM3-*). All request fields are optional; empty JSON ({}), omitted fields, legacy scalar payloads, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1244,12 +1300,6 @@
                     "type": "array"
                   }
                 },
-                "required": [
-                  "session_id",
-                  "action_type",
-                  "wave_telemetry",
-                  "liveness_score"
-                ],
                 "type": "object"
               },
               "example": {
@@ -1263,10 +1313,27 @@
                 ],
                 "spatial_context": "default-enclave-zone",
                 "liveness_score": 0.99
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Wave-Response Medium Physical Fingerprint Trust Gate payload",
+                  "value": {
+                    "session_id": "sess-enclave-001",
+                    "action_type": "crypto_key_use",
+                    "wave_telemetry": [
+                      0.42,
+                      0.44,
+                      0.41,
+                      0.43
+                    ],
+                    "spatial_context": "default-enclave-zone",
+                    "liveness_score": 0.99
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -1323,32 +1390,32 @@
                 "example": {
                   "action_permitted": true,
                   "action_type": "crypto_key_use",
-                  "cognitive_security_regime": "[Physical Trust Core] Domain: Physical-Trust-Security | Regime: Hardware-Anchored Trust Execution | Gate: ALLOW | Drift: 0.0211 | Liveness: 0.99",
+                  "cognitive_security_regime": "[Physical Trust Core] Domain: Physical-Trust-Security | Regime: Hardware-Anchored Trust Execution | Gate: ALLOW | Drift: 0.0212 | Liveness: 0.99",
                   "domain": "Physical-Trust-Security",
-                  "dynamic_zero_point": 0.241572,
+                  "dynamic_zero_point": 0.241714,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "fused_dynamic_signature": "SEAL-TRUST-CH17-0051003C-0C220A06163FBE8A4A6C787394934C59",
+                  "fused_dynamic_signature": "SEAL-TRUST-CH17-0051003C-D118438D5580CB9489F1532856DA1D98",
                   "fused_feature_value": 0.220521,
                   "gate_decision": "ALLOW",
                   "hardware_reflex_ms": 0.0062,
-                  "hardware_seal_id": "SEAL-0051003C-0C220A06163FBE8A4A6C787394934C59FD5A91677B3E1237C5D9DEEED9E74CCD",
-                  "homeostatic_gain": 1.052628,
+                  "hardware_seal_id": "SEAL-0051003C-D118438D5580CB9489F1532856DA1D985195A8EE7A897D9DE57A8289DF7DF1C3",
+                  "homeostatic_gain": 1.052983,
                   "liveness_score": 0.99,
                   "patent_notice": "Protected by Wave-Response Medium Physical Fingerprint Trusted Execution Architecture (Patent Pending)",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8A26BE5AF0794F47DE7E1A2FB6C33D7D",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-7754077589C135AFEA956AB3B5E9BE88",
                   "session_id": "sess-enclave-001",
                   "session_revoked": false,
                   "spatial_context": "default-enclave-zone",
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0019,
-                    "gen_cycle": 30120717,
+                    "entropy_ent": 0.0013,
+                    "gen_cycle": 30184227,
                     "hardware_connected": true,
                     "hardware_uid": "0051003C3434510C32333934",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5536
+                    "v_out_measured_v": 0.5607
                   },
-                  "zero_point_drift": 0.021051
+                  "zero_point_drift": 0.021193
                 }
               }
             },
@@ -1401,23 +1468,28 @@
                     "type": "number"
                   }
                 },
-                "required": [
-                  "flux_potential_v",
-                  "gradient_velocity",
-                  "gradient_acceleration",
-                  "active_strain"
-                ],
                 "type": "object"
               },
               "example": {
-                "flux_potential_v": 0.85,
-                "gradient_velocity": 0.05,
-                "gradient_acceleration": 9.81,
-                "active_strain": 0.002
+                "flux_potential_v": 0.082,
+                "gradient_velocity": 520.0,
+                "gradient_acceleration": 16000.0,
+                "active_strain": 1.55
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Universal Thermodynamic Equilibrium Solver payload",
+                  "value": {
+                    "flux_potential_v": 0.082,
+                    "gradient_velocity": 520.0,
+                    "gradient_acceleration": 16000.0,
+                    "active_strain": 1.55
+                  }
+                }
               }
             }
           },
-          "required": true
+          "required": false
         },
         "responses": {
           "200": {
@@ -1459,11 +1531,11 @@
                 },
                 "example": {
                   "cognitive_synthesis": "[Physical AI Core] Domain: Universal-Equilibrium | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
-                  "control_intensity": 0.119,
+                  "control_intensity": 0.172,
                   "domain": "Universal-Equilibrium",
                   "domain_metrics": {
-                    "energy_dissipation_rate_mw": 0.25,
-                    "equilibrium_residual_v": 0.001,
+                    "energy_dissipation_rate_mw": 0.04,
+                    "equilibrium_residual_v": 0.0,
                     "units": {
                       "energy_dissipation_rate_mw": "milliwatts (mW)",
                       "equilibrium_residual_v": "Volts (V)"
@@ -1480,21 +1552,21 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0074,
-                  "hardware_seal_id": "SEAL-0051003C-876CAAC0DB10B2225F321635F839A2C0DD54C01D0009C8DE23C6EA141BBC7805",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-370207A657064102DF8B9D6A645DCC26",
-                  "state_mode": 1,
+                  "hardware_reflex_ms": 0.0079,
+                  "hardware_seal_id": "SEAL-0051003C-BBF6D107BC0E99DF0C97985DEC59239F5F385579E897D924D41E380CA3606D6B",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-F1FC3785F71A2D74793CD6174E0651E6",
+                  "state_mode": 3,
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0017,
-                    "gen_cycle": 30120718,
+                    "entropy_ent": 0.0011,
+                    "gen_cycle": 30184228,
                     "hardware_connected": true,
                     "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5526
+                    "v_out_measured_v": 0.5597
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.616
+                  "zeta": 0.561
                 }
               }
             },
@@ -1519,7 +1591,7 @@
         "description": "High-density AI datacenter & GPU cluster thermal dissipation co-processor (Domain 11). Evaluates thermal dissipation vectors to maximize energy savings and suppress thermal runaway.",
         "operationId": "solve_datacenter_thermal",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -1534,6 +1606,21 @@
                 ],
                 "context_id": "dc-cluster-rack-01",
                 "target_damping": 0.98
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Datacenter GPU Thermal Dissipation payload",
+                  "value": {
+                    "state_scalars": [
+                      0.45,
+                      0.52,
+                      0.48,
+                      0.5
+                    ],
+                    "context_id": "dc-cluster-rack-01",
+                    "target_damping": 0.98
+                  }
+                }
               }
             }
           }
@@ -1587,7 +1674,7 @@
                   "context_id": "dc-cluster-rack-01",
                   "cooling_regime": "SUB_MS_THERMAL_DISSIPATION",
                   "domain": "Datacenter-Thermal",
-                  "effective_damping_zeta": 1.0078,
+                  "effective_damping_zeta": 1.0079,
                   "equilibrium_vector": [
                     0.3166,
                     0.3659,
@@ -1596,8 +1683,8 @@
                   ],
                   "estimated_gpu_power_saved_pct": 83.17,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-43BEC4B938A0B1CBB08B2BD7BFAE0F36",
-                  "seal_popw": "SEAL-POPW-0051003C-CBFCEA98F900C3AEDD529E5B7F757063",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-7757D8B1919F4DCD9626DDCE6BA05D14",
+                  "seal_popw": "SEAL-POPW-0051003C-9302E4B786BA9FBA484BF48CD456DF79",
                   "silicon_reflex_ms": 0.0079,
                   "state_scalars": [
                     0.45,
@@ -1608,12 +1695,12 @@
                   "status": "CONVERGED",
                   "target_damping": 0.98,
                   "telemetry": {
-                    "entropy_ent": 0.0013,
-                    "gen_cycle": 30120720,
+                    "entropy_ent": 0.0018,
+                    "gen_cycle": 30184230,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
+                    "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5557
+                    "v_out_measured_v": 0.5579
                   },
                   "thermal_stability_index": 0.9875,
                   "track": "PHYSICAL_INFRA"
@@ -1646,7 +1733,7 @@
         "description": "Smart power grid frequency damping and renewable integration stability co-processor (Domain 12). Synchronously damps frequency transients and balances dynamic spin loads.",
         "operationId": "solve_grid_stability",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -1661,6 +1748,21 @@
                 ],
                 "context_id": "grid-substation-phase-01",
                 "target_damping": 0.98
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Smart Grid Frequency Damping & Phase Inertia payload",
+                  "value": {
+                    "state_scalars": [
+                      0.49,
+                      0.51,
+                      0.5,
+                      0.5
+                    ],
+                    "context_id": "grid-substation-phase-01",
+                    "target_damping": 0.98
+                  }
+                }
               }
             }
           }
@@ -1713,7 +1815,7 @@
                 "example": {
                   "context_id": "grid-substation-phase-01",
                   "domain": "Grid-Stability",
-                  "effective_damping_zeta": 1.008,
+                  "effective_damping_zeta": 1.0079,
                   "equilibrium_vector": [
                     0.3447,
                     0.3589,
@@ -1723,8 +1825,8 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "frequency_damping_ms": 0.0079,
                   "grid_inertia_regime": "ANALOG_SYNCHRONOUS_EQUILIBRIUM",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-85178CF67C587E731832769769A176EE",
-                  "seal_popw": "SEAL-POPW-0051003C-0321FDDCA03B63FAF629883CB601C912",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-21B044D7337971ABC54B2484FC36CFFA",
+                  "seal_popw": "SEAL-POPW-0051003C-3744E66E2AEA66E164182104EB47B072",
                   "silicon_reflex_ms": 0.0079,
                   "spin_load_balance_score": 0.9852,
                   "state_scalars": [
@@ -1736,12 +1838,12 @@
                   "status": "CONVERGED",
                   "target_damping": 0.98,
                   "telemetry": {
-                    "entropy_ent": 0.0012,
-                    "gen_cycle": 30120721,
+                    "entropy_ent": 0.0016,
+                    "gen_cycle": 30184232,
                     "hardware_connected": true,
                     "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5599
+                    "v_out_measured_v": 0.5569
                   },
                   "track": "PHYSICAL_INFRA"
                 }
@@ -1773,7 +1875,7 @@
         "description": "Predictive cloud damping controller anticipating latent heat intrusion during refrigerated truck / cold storage door openings and defrost cycles to arrest recrystallization.",
         "operationId": "coldchain_phase_homeostasis",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -1784,6 +1886,17 @@
                 "gradient_velocity": 480.0,
                 "gradient_acceleration": 14200.0,
                 "active_strain": 1.28
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Cold-Chain Latent Heat Phase Homeostasis payload",
+                  "value": {
+                    "flux_potential_v": 0.52,
+                    "gradient_velocity": 480.0,
+                    "gradient_acceleration": 14200.0,
+                    "active_strain": 1.28
+                  }
+                }
               }
             }
           }
@@ -1801,7 +1914,7 @@
                   "control_intensity": 0.206,
                   "domain": "ColdChain-Phase",
                   "domain_metrics": {
-                    "door_open_thermal_recovery_ms": 25.77,
+                    "door_open_thermal_recovery_ms": 25.76,
                     "latent_heat_intrusion_damping_pct": 99.9,
                     "recrystallization_prevention_margin_k": 4.59,
                     "units": {
@@ -1821,18 +1934,18 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0255,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-DA70C627DEB9786BA5B3C8F9ECC9D10532D1B70A3C06AED8E5B31C4B6B026150",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D4C60012FF4B860F6F138DE7033B54A3",
+                  "hardware_reflex_ms": 0.0073,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-5F87B38692CF784246659F5ED06D155951A0E3EA65A780402235E240F306649C",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-0EDD6ECF7753D2ADF647B36FF8D58495",
                   "state_mode": 2,
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0018,
-                    "gen_cycle": 30120723,
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30184234,
                     "hardware_connected": true,
                     "hardware_uid": "0051003C3434510C32333934",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5583
+                    "v_out_measured_v": 0.5599
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
                   "zeta": 0.614
@@ -1865,7 +1978,7 @@
         "description": "Cloud B2B digital twin simulating electrostatic chuck (ESC) and chamber thermal flux gradients before/after plasma ignition for Run-to-Run (R2R) recipe correction.",
         "operationId": "semicon_thermal_twin",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -1876,6 +1989,17 @@
                 "gradient_velocity": 910.0,
                 "gradient_acceleration": 27500.0,
                 "active_strain": 1.85
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Semiconductor ESC & Chamber Thermal Digital Twin payload",
+                  "value": {
+                    "flux_potential_v": 0.84,
+                    "gradient_velocity": 910.0,
+                    "gradient_acceleration": 27500.0,
+                    "active_strain": 1.85
+                  }
+                }
               }
             }
           }
@@ -1914,18 +2038,18 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0056,
-                  "hardware_seal_id": "SEAL-0051003C-0736985A91278ED224E82EFD7F6C7F7E1A1BD6EC3E867CD3F08A1197DFB980C5",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8C82CE236839A931C33C654DAE4357EC",
+                  "hardware_reflex_ms": 0.0081,
+                  "hardware_seal_id": "SEAL-0051003C-E77FD6B0A3F22A012233C62EA35589308E53D8D2886E0B22411F03BD8C68CD6C",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-9CDEBF7CAD3CA7B826CAC6A54CEFE559",
                   "state_mode": 3,
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.001,
-                    "gen_cycle": 30120724,
+                    "entropy_ent": 0.0016,
+                    "gen_cycle": 30184236,
                     "hardware_connected": true,
                     "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5539
+                    "v_out_measured_v": 0.5573
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
                   "zeta": 0.671
@@ -2013,6 +2137,20 @@
                 "active_strain": 1.42,
                 "operating_temp_c": 44.5,
                 "load_ratio": 0.72
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Real-Time Robotic Actuator Health Diagnostics payload",
+                  "value": {
+                    "actuator_id": "robot-arm-j2-harmonic",
+                    "flux_potential_v": 0.62,
+                    "gradient_velocity": 510.0,
+                    "gradient_acceleration": 15200.0,
+                    "active_strain": 1.42,
+                    "operating_temp_c": 44.5,
+                    "load_ratio": 0.72
+                  }
+                }
               }
             }
           }
@@ -2087,29 +2225,29 @@
                 "example": {
                   "actuator_id": "robot-arm-j2-harmonic",
                   "control_intensity": 0.48,
-                  "diagnostic_summary": "[Actuator Diagnostics] robot-arm-j2-harmonic | Grade: OPTIMAL | Health: 88.8/100 | Stiffness: 91.84% | Zeta: 0.9829 | Gain: 0.480",
+                  "diagnostic_summary": "[Actuator Diagnostics] robot-arm-j2-harmonic | Grade: OPTIMAL | Health: 88.8/100 | Stiffness: 91.84% | Zeta: 0.9830 | Gain: 0.480",
                   "domain": "Actuator-Health-Diagnostics",
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0126,
-                  "hardware_seal_id": "SEAL-0051003C-5549C62A4CB43B7865B31265454A2A1B80528330373DCCB5FF82BFC51F52D643",
+                  "hardware_reflex_ms": 0.0071,
+                  "hardware_seal_id": "SEAL-0051003C-EB882F5B0D3439DB64D98047EEB9BC3531674B2A2D0CE8522990D36E9318A873",
                   "health_grade": "OPTIMAL",
                   "health_score": 88.82,
                   "hysteresis_energy_loss_j": 2.354,
                   "hysteresis_energy_loss_pct": 4.35,
                   "load_ratio": 0.72,
                   "operating_temp_c": 44.5,
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-56A285060377480482A88A89FE603D63",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-E82A68D01E24573FC960501C79E03DAF",
                   "recommended_damping_gain": 0.48,
-                  "seal_popw": "SEAL-POPW-0051003C-28FD05527BFC85DA8D0FE706771CF246",
+                  "seal_popw": "SEAL-POPW-0051003C-2A95E00DFE7ECDB8EB5CDCFD3FD70C0F",
                   "status": "hardware_active",
                   "stiffness_retention_pct": 91.84,
                   "telemetry": {
-                    "entropy_ent": 0.001,
-                    "gen_cycle": 30120726,
+                    "entropy_ent": 0.0017,
+                    "gen_cycle": 30184237,
                     "hardware_connected": true,
                     "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5541
+                    "v_out_measured_v": 0.5575
                   },
                   "units": {
                     "hardware_reflex_ms": "milliseconds (ms)",
@@ -2121,7 +2259,7 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "zero_prng_deterministic": true,
-                  "zeta": 0.9829
+                  "zeta": 0.983
                 }
               }
             }
@@ -2196,6 +2334,21 @@
                 "daily_operating_hours": 16.0,
                 "duty_load_factor": 0.75,
                 "ambient_temp_c": 35.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical 3-Year Actuator Degradation & RUL Forecast payload",
+                  "value": {
+                    "actuator_id": "robot-arm-j2-harmonic",
+                    "flux_potential_v": 0.62,
+                    "gradient_velocity": 510.0,
+                    "gradient_acceleration": 15200.0,
+                    "active_strain": 1.42,
+                    "daily_operating_hours": 16.0,
+                    "duty_load_factor": 0.75,
+                    "ambient_temp_c": 35.0
+                  }
+                }
               }
             }
           }
@@ -2278,8 +2431,8 @@
                       "cumulative_operating_hours": 0.0,
                       "label": "Current (0M)",
                       "month": 0,
-                      "predicted_health_score": 88.88,
-                      "predicted_zeta": 0.983,
+                      "predicted_health_score": 88.89,
+                      "predicted_zeta": 0.9832,
                       "projected_grade": "OPTIMAL",
                       "stiffness_retention_pct": 91.91
                     },
@@ -2288,7 +2441,7 @@
                       "label": "6 Months",
                       "month": 6,
                       "predicted_health_score": 84.75,
-                      "predicted_zeta": 0.9172,
+                      "predicted_zeta": 0.9174,
                       "projected_grade": "OPTIMAL",
                       "stiffness_retention_pct": 87.42
                     },
@@ -2297,7 +2450,7 @@
                       "label": "1 Year (12M)",
                       "month": 12,
                       "predicted_health_score": 80.33,
-                      "predicted_zeta": 0.8468,
+                      "predicted_zeta": 0.847,
                       "projected_grade": "OPTIMAL",
                       "stiffness_retention_pct": 82.62
                     },
@@ -2306,7 +2459,7 @@
                       "label": "2 Years (24M)",
                       "month": 24,
                       "predicted_health_score": 70.63,
-                      "predicted_zeta": 0.6922,
+                      "predicted_zeta": 0.6924,
                       "projected_grade": "WATCH",
                       "stiffness_retention_pct": 72.07
                     },
@@ -2315,15 +2468,15 @@
                       "label": "3 Years (36M)",
                       "month": 36,
                       "predicted_health_score": 59.78,
-                      "predicted_zeta": 0.5194,
+                      "predicted_zeta": 0.5195,
                       "projected_grade": "WATCH",
                       "stiffness_retention_pct": 60.27
                     }
                   ],
                   "domain": "Actuator-3Yr-Lifecycle",
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0068,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-E983D661213AAC6A6A75FD2EF0392A8A107F16C390E6D0C8DDC8A5BF4E6E1A67",
+                  "hardware_reflex_ms": 0.0282,
+                  "hardware_seal_id": "SEAL-0051003C-08A90250A91E2FF2BEE36AE54B2A628379A562A399A6D01C4DE13B8133559809",
                   "operating_profile": {
                     "ambient_temp_c": 35.0,
                     "daily_operating_hours": 16.0,
@@ -2335,18 +2488,18 @@
                     "damping_zeta_min": 0.6,
                     "stiffness_retention_min_pct": 70.0
                   },
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8A9C0153ED2B829906CEC1C90F0B4D3A",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2992C24A98AC5E67EAC3CCD96C740682",
                   "recommended_replacement_point": "Month 25.8 (12551 operating hours) — Schedule preventive gearbox/bearing overhaul before stiffness reaches 70% physical limit",
                   "rul_months": 30.32,
-                  "seal_popw": "SEAL-POPW-0051003C-2F7AFF13D19112C985513EBE9EBBD2DB",
+                  "seal_popw": "SEAL-POPW-0051003C-CA2B92B8E4E7CE06C6CBCB8BED22F844",
                   "status": "hardware_active",
                   "telemetry": {
-                    "entropy_ent": 0.0012,
-                    "gen_cycle": 30120728,
+                    "entropy_ent": 0.001,
+                    "gen_cycle": 30184239,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
+                    "hardware_uid": "0051003C",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5553
+                    "v_out_measured_v": 0.5593
                   },
                   "units": {
                     "hardware_reflex_ms": "milliseconds (ms)",
@@ -2356,7 +2509,7 @@
                     "stiffness_retention_pct": "percent (%)"
                   },
                   "zero_prng_deterministic": true,
-                  "zeta": 0.983
+                  "zeta": 0.9832
                 }
               }
             }
@@ -2431,6 +2584,21 @@
                 "impulse_overload_pct": 180.0,
                 "emergency_stop_g": 4.5,
                 "thermal_spike_c": 65.0
+              },
+              "examples": {
+                "Example_1": {
+                  "summary": "Canonical Multi-State Impulse Stress Matrix Simulator payload",
+                  "value": {
+                    "actuator_id": "robot-arm-j2-harmonic",
+                    "flux_potential_v": 0.62,
+                    "gradient_velocity": 510.0,
+                    "gradient_acceleration": 15200.0,
+                    "active_strain": 1.42,
+                    "impulse_overload_pct": 180.0,
+                    "emergency_stop_g": 4.5,
+                    "thermal_spike_c": 65.0
+                  }
+                }
               }
             }
           }
@@ -2479,18 +2647,18 @@
                   "control_intensity": 0.49,
                   "domain": "Actuator-Stress-Matrix",
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.017,
-                  "hardware_seal_id": "SEAL-0051003C-1177CAF78B4F1E9B9B65851DB0FE189B2E66500FC2C7C36C52565AC0DF0FCE98",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-AAE57374F4073AF66E963436D3251C4D",
+                  "hardware_reflex_ms": 0.0238,
+                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-DD11823AB47A10BC2BECD8AEC306959E863AC762DFEFA367127AE65590A99311",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-9EAD28144225B8264BB6272C51686740",
                   "scenario_matrix": [
                     {
                       "age_months": 0,
                       "conventional_pid_baseline": {
                         "peak_overshoot_pct": 66.86,
                         "risk_level": "HIGH",
-                        "settling_time_ms": 896.66
+                        "settling_time_ms": 896.56
                       },
-                      "passive_zeta": 0.9787,
+                      "passive_zeta": 0.9788,
                       "pcam_effective_zeta": 1.1942,
                       "pcam_vs_pid_improvement": {
                         "overshoot_reduction_pct": 99.0,
@@ -2506,11 +2674,11 @@
                     {
                       "age_months": 12,
                       "conventional_pid_baseline": {
-                        "peak_overshoot_pct": 77.89,
+                        "peak_overshoot_pct": 77.88,
                         "risk_level": "HIGH",
-                        "settling_time_ms": 1305.96
+                        "settling_time_ms": 1305.79
                       },
-                      "passive_zeta": 0.8387,
+                      "passive_zeta": 0.8388,
                       "pcam_effective_zeta": 1.1334,
                       "pcam_vs_pid_improvement": {
                         "overshoot_reduction_pct": 98.37,
@@ -2518,7 +2686,7 @@
                       },
                       "peak_overshoot_pct": 1.27,
                       "risk_level": "LOW",
-                      "settling_time_ms": 16.54,
+                      "settling_time_ms": 16.53,
                       "state_key": "projected_1yr_12m",
                       "state_label": "1-Year Projected State (12 Months)",
                       "stiffness_retention_pct": 83.13
@@ -2526,11 +2694,11 @@
                     {
                       "age_months": 36,
                       "conventional_pid_baseline": {
-                        "peak_overshoot_pct": 97.99,
+                        "peak_overshoot_pct": 97.97,
                         "risk_level": "CRITICAL",
                         "settling_time_ms": 1400.0
                       },
-                      "passive_zeta": 0.6187,
+                      "passive_zeta": 0.6188,
                       "pcam_effective_zeta": 1.025,
                       "pcam_vs_pid_improvement": {
                         "overshoot_reduction_pct": 97.48,
@@ -2544,7 +2712,7 @@
                       "stiffness_retention_pct": 67.93
                     }
                   ],
-                  "seal_popw": "SEAL-POPW-0051003C-6824DF75B70FA6433D53C2C64280F8FF",
+                  "seal_popw": "SEAL-POPW-0051003C-DC8D0E3DFAE813814F3DC730F0089984",
                   "shock_condition": {
                     "composite_shock_severity": 1.225,
                     "emergency_stop_g": 4.5,
@@ -2558,12 +2726,12 @@
                     "worst_case_state": "projected_3yr_36m"
                   },
                   "telemetry": {
-                    "entropy_ent": 0.0017,
-                    "gen_cycle": 30120729,
+                    "entropy_ent": 0.0012,
+                    "gen_cycle": 30184241,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
+                    "hardware_uid": "0051003C3434510C32333934",
                     "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5574
+                    "v_out_measured_v": 0.5601
                   },
                   "units": {
                     "hardware_reflex_ms": "milliseconds (ms)",
@@ -2573,7 +2741,7 @@
                     "settling_time_ms": "milliseconds (ms)"
                   },
                   "zero_prng_deterministic": true,
-                  "zeta": 0.9787
+                  "zeta": 0.9788
                 }
               }
             }
@@ -2624,14 +2792,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "agent_id",
-          "model_id",
-          "risk_classification",
-          "autonomy_pressure",
-          "drift_score",
-          "hallucination_index"
-        ],
         "type": "object"
       },
       "DisturbancePayload": {
@@ -2665,12 +2825,6 @@
             "type": "number"
           }
         },
-        "required": [
-          "flux_potential_v",
-          "gradient_velocity",
-          "gradient_acceleration",
-          "active_strain"
-        ],
         "type": "object"
       },
       "ErrorResponse": {
@@ -2814,12 +2968,6 @@
             "type": "array"
           }
         },
-        "required": [
-          "session_id",
-          "action_type",
-          "wave_telemetry",
-          "liveness_score"
-        ],
         "type": "object"
       },
       "ReflexSolutionResponse": {
@@ -2925,10 +3073,6 @@
       },
       "SubstrateScalarsRequest": {
         "type": "object",
-        "required": [
-          "state_scalars",
-          "context_id"
-        ],
         "properties": {
           "state_scalars": {
             "type": "array",
