@@ -30,12 +30,13 @@ Connect **Claude Desktop, Cursor, Windsurf, n8n, or any MCP-compatible AI agent*
 | **"Audit AI agent autonomous decisions & enforce EU AI Act compliance"** | `pcam_ai_governance_audit` *(Hardware-anchored zero-PRNG AI governance audit gate)* | `{"agent_id": "agent-autonomous-01", "model_id": "frontier-reasoning-node", "risk_classification": "high_risk_eu_ai_act", "autonomy_pressure": 0.35, "drift_score": 0.12}` |
 
 ---
-[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/neoma-pcam/pcam-live)
 
 > **New in v6.0.0:** Expanded to **40 Live Deterministic Endpoints** (**Track A: 17 Industrial, Robotics & Actuator SaaS Domains** + **Track B: 23 Bio-Homeostasis, Drug Discovery, MedTech/Genomics/CGT, Cosmetics, FoodTech & Elite Sports/Equine Domains**), all 100% Zero-PRNG with real P-CAM 003 silicon telemetry and hardware `SEAL-PoPW` attestation. Install the official Python SDK via `pip install pcam-sampler` ([PyPI](https://pypi.org/project/neoma-pcam/)).
 
 # NEOMA P-CAM: 40-Domain Deterministic Physical AI & Life Science Gateway (v6.0.0)
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/neoma-pcam/pcam-live)
+[![neoma-pcam/pcam-live MCP server](https://glama.ai/mcp/servers/neoma-pcam/pcam-live/badges/score.svg)](https://glama.ai/mcp/servers/neoma-pcam/pcam-live)
 [![NEOMA P-CAM Physical AI & Ising MCP on mcprush](https://mcprush.com/badge/neoma-p-cam-physical-ai-ising-mcp/score.svg)](https://mcprush.com/to/neoma-p-cam-physical-ai-ising-mcp?ref=badge)
 [![Live Console (Physical 17D)](https://img.shields.io/badge/Live_Console_(Physical_17D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
 [![Bio-Life Science (23D)](https://img.shields.io/badge/Bio--Life_Science_(23D_·_40_Total)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
