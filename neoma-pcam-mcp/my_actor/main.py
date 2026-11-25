@@ -16,6 +16,8 @@ if APIFY_API_KEY:
 PCAM_BASE_URL = os.getenv("PCAM_BASE_URL", "https://api.neoma-pcam.com")
 PCAM_API_KEY = os.getenv("PCAM_API_KEY", "")
 SEAL_PREFIX = "SEAL-PCAM-ENCLAVE-"
+# Current gateway guard value; the legacy value is still accepted during rollout.
+ACCEPTED_GUARDS = ("ACTIVE_GW_HMAC_GUARD", "ACTIVE_HW_PUF_GUARD")
 DOMAIN_ENDPOINTS = {
     "universal": "/v1/solve-universal-equilibrium",
     "quant": "/v1/quant/predict",
@@ -69,8 +71,8 @@ async def _call_pcam_gateway(endpoint: str, payload: dict[str, Any]) -> dict[str
         resp.raise_for_status()
         data = resp.json()
         seal = data.get("puf_dynamic_seal", "")
-        if data.get("firewall_guard") != "ACTIVE_HW_PUF_GUARD" or not seal.startswith(SEAL_PREFIX):
-            raise RuntimeError("Unverified PUF gateway signature; billing aborted.")
+        if data.get("firewall_guard") not in ACCEPTED_GUARDS or not seal.startswith(SEAL_PREFIX):
+            raise RuntimeError("Unverified gateway HMAC seal; billing aborted.")
         return data
 
 
@@ -91,7 +93,7 @@ async def solve_nonlinear_equilibrium(
     active_strain: float,
     domain: Literal["universal", "quant", "battery", "pharma", "robotics", "mobility", "chemistry", "security", "governance", "ising"] = "universal",
 ) -> dict[str, Any]:
-    """10 Official Domains: Solve stiff non-linear physical equilibrium across 10 domains in <0.02ms with dynamic silicon PUF seal."""
+    """10 Official Domains: Solve stiff non-linear physical equilibrium across 10 domains with a gateway-level HMAC integrity seal."""
     ep = DOMAIN_ENDPOINTS.get(domain, "/v1/solve-universal-equilibrium")
     res = await _call_pcam_gateway(ep, {
         "flux_potential_v": flux_potential_v,
@@ -127,9 +129,9 @@ async def solve_ising_optimization(
 
 @server.tool()
 async def verify_silicon_seal(puf_dynamic_seal: str) -> dict[str, Any]:
-    """Free audit tool: Verify authenticity of a NEOMA P-CAM dynamic silicon PUF receipt."""
+    """Free audit tool: check the format of a NEOMA P-CAM gateway-level HMAC integrity seal."""
     ok = puf_dynamic_seal.startswith(SEAL_PREFIX) and len(puf_dynamic_seal) == len(SEAL_PREFIX) + 32
-    return {"verified": ok, "firewall_guard": "ACTIVE_HW_PUF_GUARD" if ok else "INVALID_SEAL"}
+    return {"verified": ok, "firewall_guard": "ACTIVE_GW_HMAC_GUARD" if ok else "INVALID_SEAL"}
 
 
 @server.tool()

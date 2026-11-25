@@ -155,7 +155,7 @@ This Actor uses the [Apify Pay Per Event (PPE)](https://docs.apify.com/platform/
 | `pcam-ising-solve` | P-CAM 64-Spin Ising Optimization Solve | **$0.05** | Native 64-spin silicon ground-state relaxation |
 | `pcam-trust-gate-evaluate` | P-CAM Wave Fingerprint Physical Trust Gate | **$0.03** | Wave physical medium gate & dynamic signature |
 | `pcam-governance-audit` | P-CAM AI Governance & EU AI Act Audit Gate | **$0.04** | Hardware-anchored `SEAL-GOV-CH17-*` certificate |
-| *(free audit tool)* | Silicon Seal Verification | **$0.00** | Free cryptographic PUF receipt audit |
+| *(free audit tool)* | Silicon Seal Verification | **$0.00** | Free gateway HMAC seal format check |
 
 ---
 

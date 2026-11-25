@@ -123,10 +123,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Rehab-Homeostasis",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -206,7 +206,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Rehab-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -319,10 +327,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Physiological-Twin",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -402,7 +410,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Physiological-Twin equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -515,10 +531,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Prognostic-Synthesis",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -598,7 +614,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Prognostic-Synthesis equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -693,10 +717,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Pharma-Bioreactor",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -776,7 +800,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
@@ -880,10 +912,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Precision-Chemistry",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -963,7 +995,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
@@ -1085,10 +1125,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "StemCell-Isothermal",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -1168,7 +1208,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: StemCell-Isothermal equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -1281,10 +1329,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Cryo-Homeostasis",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -1364,7 +1412,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Cryo-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -1477,10 +1533,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "AgTech-Seed-Thermal",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -1560,7 +1616,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: AgTech-Seed-Thermal equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -1661,10 +1725,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Molecular-Docking-Ising",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -1744,7 +1808,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Molecular-Docking-Ising equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -1845,10 +1917,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "LNP-Formulation-Homeostasis",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -1928,7 +2000,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: LNP-Formulation-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -2029,10 +2109,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Microfluidic-PKPD-Twin",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2112,7 +2192,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Microfluidic-PKPD-Twin equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -2213,10 +2301,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Lyophilization-Stability",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2296,7 +2384,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Lyophilization-Stability equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -2397,10 +2493,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Neuro-Modulation-Sync",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2480,7 +2576,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Neuro-Modulation-Sync equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -2581,10 +2685,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Genomic-CRISPR-Ising",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2664,7 +2768,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Genomic-CRISPR-Ising equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -2765,10 +2877,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Downstream-TFF-Filtration",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2848,7 +2960,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Downstream-TFF-Filtration equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -2949,10 +3069,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Bioprinting-Scaffold-Rheology",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3032,7 +3152,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Bioprinting-Scaffold-Rheology equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -3133,10 +3261,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Cosmetic-Emulsion-Stability",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3216,7 +3344,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Cosmetic-Emulsion-Stability equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -3317,10 +3453,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Transdermal-Delivery-Twin",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3400,7 +3536,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Transdermal-Delivery-Twin equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -3501,10 +3645,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Fermentation-Yeast-Homeostasis",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3584,7 +3728,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Fermentation-Yeast-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -3685,10 +3837,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Enzyme-Kinetics-Ising",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3768,7 +3920,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Enzyme-Kinetics-Ising equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -3869,10 +4029,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Food-Rheology-Encapsulation",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3952,7 +4112,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Food-Rheology-Encapsulation equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -4053,10 +4221,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Sports-Biomechanics-Prognostics",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -4136,7 +4304,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Sports-Biomechanics-Prognostics equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -4237,10 +4413,10 @@
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
-                  "damping_regime": "Underdamped",
+                  "damping_regime": "RESONANT_UNDERDAMPED",
                   "domain": "Equine-Lameness-Diagnostics",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -4320,7 +4496,15 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Equine-Lameness-Diagnostics equilibrium state handed to embodied LM (Zero-PRNG)"
@@ -4377,7 +4561,7 @@
                 "example": {
                   "hardware_connected": true,
                   "port": "HIL_LINK",
-                  "last_ok_mask": 16,
+                  "last_ok_mask": "0x10",
                   "hardware_uid": "3c0051000c51343434393332",
                   "last_mean_v_out_v": 0.0,
                   "last_mean_entropy_ent": 0.0005,
@@ -4416,16 +4600,21 @@
             "type": "string"
           },
           "last_ok_mask": {
-            "type": "integer"
+            "type": "string",
+            "pattern": "^0x[0-9a-f]{2}$",
+            "description": "Hex bitmask of nodes that answered the last cluster ping, e.g. \"0x1f\" = all five (same form as ok_mask).",
+            "example": "0x1f"
           },
           "hardware_uid": {
             "type": "string"
           },
           "last_mean_v_out_v": {
-            "type": "number"
+            "type": "number",
+            "description": "Last measured mean output voltage in V, rounded to 4 decimals."
           },
           "last_mean_entropy_ent": {
-            "type": "number"
+            "type": "number",
+            "description": "Step-to-step ADC wave fluctuation index: mean |raw[k] - raw[k-1]| over the settling window, scaled *10000/65535 on the node and /10000 by the gateway (range 0..6.5535, 1e-4 resolution). Not a Shannon entropy."
           },
           "last_measured_us": {
             "type": "number"
@@ -4442,7 +4631,18 @@
               "null"
             ]
           }
-        }
+        },
+        "required": [
+          "hardware_connected",
+          "port",
+          "last_ok_mask",
+          "hardware_uid",
+          "last_mean_v_out_v",
+          "last_mean_entropy_ent",
+          "last_measured_us",
+          "last_uart_rtt_ms",
+          "total_measurements"
+        ]
       },
       "HilNode": {
         "type": "object",
@@ -4455,7 +4655,17 @@
             "type": "string"
           },
           "status_code": {
-            "type": "integer"
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "description": "0 = measured OK; 1 = over-voltage cutoff; 2..5 = node-side non-OK states (timeout / offline / invalid); 6 = gateway wave-coupling plausibility check failed (only in HTTP 503 bodies). Any non-zero value is never returned as a 200 measurement."
           },
           "ovp_tripped": {
             "type": "boolean"
@@ -4470,12 +4680,24 @@
             "type": "integer"
           },
           "entropy_ent": {
-            "type": "number"
+            "type": "number",
+            "description": "Step-to-step ADC wave fluctuation index: mean |raw[k] - raw[k-1]| over the settling window, scaled *10000/65535 on the node and /10000 by the gateway (range 0..6.5535, 1e-4 resolution). Not a Shannon entropy."
           },
           "measured_us": {
             "type": "number"
           }
-        }
+        },
+        "required": [
+          "node_index",
+          "bus_slot",
+          "status_code",
+          "ovp_tripped",
+          "target_excitation_v",
+          "v_out_measured_v",
+          "adc_raw_16bit",
+          "entropy_ent",
+          "measured_us"
+        ]
       },
       "HilTelemetryBlock": {
         "type": "object",
@@ -4487,7 +4709,8 @@
             "type": "number"
           },
           "entropy_ent": {
-            "type": "number"
+            "type": "number",
+            "description": "Step-to-step ADC wave fluctuation index: mean |raw[k] - raw[k-1]| over the settling window, scaled *10000/65535 on the node and /10000 by the gateway (range 0..6.5535, 1e-4 resolution). Not a Shannon entropy."
           },
           "measured_us": {
             "type": "number"
@@ -4521,7 +4744,16 @@
             "description": "Zero-based index of routed_node (0 = HIL_NODE_1 ... 4 = HIL_NODE_5); equals the ok_mask bit position.",
             "example": 0
           }
-        }
+        },
+        "required": [
+          "hardware_uid",
+          "v_out_measured_v",
+          "entropy_ent",
+          "measured_us",
+          "uart_rtt_ms",
+          "active_nodes",
+          "hardware_connected"
+        ]
       },
       "HilDomainResponse": {
         "type": "object",
@@ -4530,10 +4762,39 @@
           "status",
           "domain",
           "track",
+          "architecture",
+          "zero_cpu_substitution",
+          "zero_prng_deterministic",
+          "coupling_regime",
+          "f_carrier_hz",
+          "effective_resonant_freq_hz",
+          "freq_shift_hz",
+          "resonance_q_index",
+          "effective_capacitance_pf",
+          "effective_resistance_kohm",
+          "dielectric_charge_uv",
           "zeta",
-          "ok_mask",
+          "damping_regime",
+          "control_intensity",
+          "measured_us",
+          "mean_node_measured_us",
+          "hardware_reflex_ms",
+          "uart_rtt_ms",
           "v_out_measured_v",
-          "telemetry"
+          "entropy_ent",
+          "ok_mask",
+          "nodes",
+          "seal_popw",
+          "hardware_seal_id",
+          "puf_dynamic_seal",
+          "firewall_guard",
+          "telemetry",
+          "cognitive_synthesis",
+          "routing",
+          "routed_node",
+          "target_channel",
+          "cluster_alive_mask",
+          "failover_skipped_nodes"
         ],
         "properties": {
           "status": {
@@ -4559,12 +4820,54 @@
           "zero_prng_deterministic": {
             "type": "boolean"
           },
+          "coupling_regime": {
+            "type": "string",
+            "enum": [
+              "WAVE_RESONANCE_COUPLED"
+            ],
+            "description": "Physical kernel axis: resonance / wave-settling dynamics (primary), with C and R as coupled secondary state variables."
+          },
+          "f_carrier_hz": {
+            "type": "number",
+            "description": "Excitation carrier frequency in Hz (constant)."
+          },
+          "effective_resonant_freq_hz": {
+            "type": "number",
+            "description": "Effective resonant frequency f_eff = f_carrier * sqrt(1 - zeta^2) in Hz. Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+          },
+          "freq_shift_hz": {
+            "type": "number",
+            "description": "f_eff - f_carrier in Hz (<= 0). Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+          },
+          "resonance_q_index": {
+            "type": "number",
+            "description": "Resonance quality index Q = pi * f_carrier * tau / (1 + entropy_ent), tau = measured_us. Higher = sharper resonance / longer energy retention. Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+          },
+          "effective_capacitance_pf": {
+            "type": "number",
+            "description": "Coupled equivalent capacitance in pF: C = 1 / ((2*pi*f_eff)^2 * L_ref) * (1 + dielectric_charge_uv / drive_uv), L_ref = 1 mH nominal model constant. Its magnitude is set by L_ref; only relative changes are informative. Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+          },
+          "effective_resistance_kohm": {
+            "type": "number",
+            "description": "Coupled equivalent series loss in kOhm: R = 2*pi*f_eff*L_ref / Q, L_ref = 1 mH nominal model constant. Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+          },
+          "dielectric_charge_uv": {
+            "type": "number",
+            "description": "Sensed charge-coupling signal in microvolts: adc_raw_16bit * 3,300,000 / 65535, 2 decimals (measured)."
+          },
           "zeta": {
             "type": "number",
-            "description": "measured V_out / mean applied target V, clamped 0.05..3.0"
+            "description": "Dynamic wave-settling damping ratio zeta = 1 / (2 * resonance_q_index), 4 decimals. Replaces the former static V_out / V_target ratio.",
+            "exclusiveMinimum": 0
           },
           "damping_regime": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "RESONANT_UNDERDAMPED",
+              "CRITICALLY_DAMPED_EQUILIBRIUM",
+              "CAPACITIVE_OVERDAMPED"
+            ],
+            "description": "zeta < 1 RESONANT_UNDERDAMPED; |zeta - 1| < 1e-4 CRITICALLY_DAMPED_EQUILIBRIUM; zeta > 1 CAPACITIVE_OVERDAMPED."
           },
           "control_intensity": {
             "type": "number",
@@ -4586,7 +4889,8 @@
             "type": "number"
           },
           "entropy_ent": {
-            "type": "number"
+            "type": "number",
+            "description": "Step-to-step ADC wave fluctuation index: mean |raw[k] - raw[k-1]| over the settling window, scaled *10000/65535 on the node and /10000 by the gateway (range 0..6.5535, 1e-4 resolution). Not a Shannon entropy."
           },
           "ok_mask": {
             "type": "string",
@@ -4599,16 +4903,23 @@
             }
           },
           "seal_popw": {
-            "type": "string"
+            "type": "string",
+            "description": "Gateway-level SHA-256 short seal (first 32 hex) of the same measurement message."
           },
           "hardware_seal_id": {
-            "type": "string"
+            "type": "string",
+            "description": "Gateway-level SHA-256 digest of the measurement message (domain, uid, seq, timestamp, v_out, entropy_ent, measured_us)."
           },
           "puf_dynamic_seal": {
-            "type": "string"
+            "type": "string",
+            "description": "Gateway-level integrity seal: 'SEAL-PCAM-ENCLAVE-' + first 32 hex of HMAC-SHA256(server secret, measurement message). Computed by the gateway, not by an on-chip PUF or enclave; the prefix is kept for backward compatibility."
           },
           "firewall_guard": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "ACTIVE_GW_HMAC_GUARD"
+            ],
+            "description": "Gateway-level HMAC integrity guard is active for this response (seals are computed by the gateway, not on-chip)."
           },
           "telemetry": {
             "$ref": "#/components/schemas/HilTelemetryBlock"
@@ -4697,7 +5008,10 @@
             "type": "integer"
           },
           "tdm_sweeps": {
-            "type": "integer"
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "description": "TDM sweeps actually applied by the nodes (1..8). Default when omitted = 8 (node maximum); larger requests are clamped to 8."
           },
           "spins": {
             "type": "array",
@@ -4728,27 +5042,59 @@
             "type": "number"
           },
           "entropy_ent": {
-            "type": "number"
+            "type": "number",
+            "description": "Step-to-step ADC wave fluctuation index: mean |raw[k] - raw[k-1]| over the settling window, scaled *10000/65535 on the node and /10000 by the gateway (range 0..6.5535, 1e-4 resolution). Not a Shannon entropy."
           },
           "ok_mask": {
             "type": "string"
           },
           "seal_popw": {
-            "type": "string"
+            "type": "string",
+            "description": "Gateway-level SHA-256 short seal (first 32 hex) of the same measurement message."
           },
           "hardware_seal_id": {
-            "type": "string"
+            "type": "string",
+            "description": "Gateway-level SHA-256 digest of the measurement message (domain, uid, seq, timestamp, v_out, entropy_ent, measured_us)."
           },
           "puf_dynamic_seal": {
-            "type": "string"
+            "type": "string",
+            "description": "Gateway-level integrity seal: 'SEAL-PCAM-ENCLAVE-' + first 32 hex of HMAC-SHA256(server secret, measurement message). Computed by the gateway, not by an on-chip PUF or enclave; the prefix is kept for backward compatibility."
           },
           "firewall_guard": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "ACTIVE_GW_HMAC_GUARD"
+            ],
+            "description": "Gateway-level HMAC integrity guard is active for this response (seals are computed by the gateway, not on-chip)."
           },
           "telemetry": {
             "$ref": "#/components/schemas/HilTelemetryBlock"
           }
-        }
+        },
+        "required": [
+          "status",
+          "domain",
+          "architecture",
+          "zero_cpu_substitution",
+          "zero_prng_deterministic",
+          "num_spins",
+          "couplings_count",
+          "tdm_sweeps",
+          "spins",
+          "ground_state_energy",
+          "magnetization",
+          "measured_us",
+          "hardware_reflex_ms",
+          "uart_rtt_ms",
+          "v_out_measured_v",
+          "entropy_ent",
+          "ok_mask",
+          "seal_popw",
+          "hardware_seal_id",
+          "puf_dynamic_seal",
+          "firewall_guard",
+          "telemetry"
+        ]
       },
       "UnauthorizedResponse": {
         "type": "object",
@@ -4798,8 +5144,31 @@
           },
           "detail": {
             "type": "string"
+          },
+          "status_code": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "description": "Present (= 6) when the gateway wave-coupling plausibility gate rejected the measurement: adc_raw_16bit == 0 and fluctuation == 0, measured_us outside 5..5000 us, or 5 identical consecutive probes on the node (stuck-at). detail is then \"Hardware wave-coupling plausibility check failed\"."
           }
-        }
+        },
+        "required": [
+          "error",
+          "code",
+          "domain",
+          "architecture",
+          "ok_mask",
+          "expected_mask",
+          "hardware_connected",
+          "detail"
+        ]
       }
     },
     "securitySchemes": {

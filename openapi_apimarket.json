@@ -3,7 +3,7 @@
   "info": {
     "title": "NEOMA P-CAM v7.0.0 — 17-Domain 5-Node Parallel Analog HIL API",
     "version": "7.0.0",
-    "description": "NEOMA P-CAM v7.0.0 — 5-Node Parallel Analog HIL Cluster (5 parallel analog HIL substrates). Every request applies bounded physical excitation (0.165V-2.805V), samples a 16-bit analog measurement with over-voltage cutoff, reports the genuine on-chip cycle-counter measured_us (zero latency clamping) separately from uart_rtt_ms, uses standard control damping classification (zeta < 1.0 = Underdamped), and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever hardware is offline or incomplete. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json)."
+    "description": "NEOMA P-CAM v7.0.0 — 5-Node Parallel Analog HIL Cluster (5 parallel analog HIL substrates). Every request applies bounded physical excitation (0.165V-2.805V), samples a 16-bit analog measurement with over-voltage cutoff, reports the genuine on-chip cycle-counter measured_us (zero latency clamping) separately from uart_rtt_ms, anchors its physical kernel on resonance / wave-settling dynamics (effective_resonant_freq_hz, freq_shift_hz, resonance_q_index) with coupled C / R state variables (zeta = 1/(2Q); RESONANT_UNDERDAMPED / CRITICALLY_DAMPED_EQUILIBRIUM / CAPACITIVE_OVERDAMPED), returns HTTP 503 with status_code 6 when the wave-coupling plausibility gate fails, seals every response with gateway-level HMAC integrity seals, and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever hardware is offline or incomplete. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json)."
   },
   "paths": {
     "/v1/battery/predict": {
@@ -119,7 +119,7 @@
                     "v_out_measured_v": "Volts (V)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0066,
                   "hardware_seal_id": "SEAL-0051003C3434510C32333934-1EEB4DA41722E6B7F589DAA88C8AF50C7121C7CD9CE6F9A88A03C0E9DFC4F0E5",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-6F5B71EEC9C6625FE62AD5F6FD93ACAA",
@@ -134,7 +134,15 @@
                     "v_out_measured_v": 0.559
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 1.246
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013
                 }
               }
             },
@@ -278,7 +286,7 @@
                     "v_out_measured_v": "Volts (V)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0074,
                   "hardware_seal_id": "SEAL-0051003C-E9454D9987683D03FD1645168567EAB07D30606AFAD036FA2C2C5FC97BC7FC69",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-AC92601173C5FA66C38B17C458FB1B9F",
@@ -293,7 +301,15 @@
                     "v_out_measured_v": 0.5598
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.844
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013
                 }
               }
             },
@@ -462,7 +478,7 @@
                   "damping_zeta": 1.459,
                   "domain": "AI-Governance-Compliance",
                   "execution_permitted": false,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "governance_risk_index": 0.24501,
                   "governance_verdict": "REQUIRE_HUMAN_OVERSIGHT",
                   "hardware_reflex_ms": 0.0062,
@@ -720,7 +736,7 @@
                   "couplings_count": 3,
                   "domain": "Ising-64Spin-Hamiltonian",
                   "equilibrium_converged": true,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "ground_state_energy": -2.8,
                   "hardware_reflex_ms": 0.0238,
                   "hardware_seal_id": "SEAL-0051003C-FBBD7AB7EC252E627DF9A7D49F60E6D954ECE83D8BCF1EE8AF489A3D97CA75F3",
@@ -895,7 +911,7 @@
                     "v_out_measured_v": "Volts (V)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0129,
                   "hardware_seal_id": "SEAL-0051003C-C1006034CBF171DA748243502F7DFB295FA883847AE4BC1249223EF2165089CE",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-2CFC1F851F7E885836244E960165D44E",
@@ -910,7 +926,15 @@
                     "v_out_measured_v": 0.5575
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 1.045
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013
                 }
               }
             },
@@ -1054,7 +1078,7 @@
                     "v_out_measured_v": "Volts (V)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0102,
                   "hardware_seal_id": "SEAL-0051003C-48EF725DDC728597B2678A8297263DCAEF99C4C4509312C2C14B9BA18F358BC2",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-37BFA3D542D55667CD0707E9F26312DE",
@@ -1069,7 +1093,15 @@
                     "v_out_measured_v": 0.5562
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.866
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013
                 }
               }
             },
@@ -1213,7 +1245,7 @@
                     "v_out_measured_v": "Volts (V)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0098,
                   "hardware_seal_id": "SEAL-0051003C3434510C32333934-AA862542548D11D33C8A667BB18B08158AAD930D2B20639F1B3AB1ED8849FE77",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-8655AF1A6526B5509139764A1593CEAD",
@@ -1228,7 +1260,15 @@
                     "v_out_measured_v": 0.5562
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.956
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013
                 }
               }
             },
@@ -1372,7 +1412,7 @@
                     "v_out_measured_v": "Volts (V)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0133,
                   "hardware_seal_id": "SEAL-0051003C-FC4E16678790E41CDA3F1C3FE9A6D2EB37DBA2F48E0BAF9DB8C30AE2D51695B2",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-84D8E277F57161B3A68369277C6C0C66",
@@ -1387,7 +1427,15 @@
                     "v_out_measured_v": 0.5593
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.935
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013
                 }
               }
             },
@@ -1420,7 +1468,7 @@
     },
     "/v1/security/trust-gate": {
       "post": {
-        "description": "Patent Pending: Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Domain 9). Evaluates high-frequency physical wave propagation, zero-point voltage drift, and biometric/spatial context on analog P-CAM silicon. The physical equilibrium engine couples the wave vector with live silicon PUF entropy to evaluate structural stability (zeta). Based on physical divergence and liveness, it deterministically issues 'ALLOW' (trusted execution), 'SAFE_MODE' (restricted sandbox), or 'REVOKE_AND_BLOCK' (immediate quarantine), generating a verifiable dynamic PUF receipt (SEAL-PCAM-ENCLAVE-*). All request fields are optional; empty JSON ({}), omitted fields, legacy scalar payloads, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
+        "description": "Patent Pending: Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Domain 9). Evaluates high-frequency physical wave propagation, zero-point voltage drift, and biometric/spatial context on analog P-CAM silicon. The physical equilibrium engine couples the wave vector with the live wave fluctuation index (entropy_ent) to evaluate structural stability (zeta). Based on physical divergence and liveness, it deterministically issues 'ALLOW' (trusted execution), 'SAFE_MODE' (restricted sandbox), or 'REVOKE_AND_BLOCK' (immediate quarantine), generating a gateway-level HMAC integrity receipt (SEAL-PCAM-ENCLAVE-*). All request fields are optional; empty JSON ({}), omitted fields, legacy scalar payloads, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1560,7 +1608,7 @@
                   "cognitive_security_regime": "[Physical Trust Core] Domain: Physical-Trust-Security | Regime: Hardware-Anchored Trust Execution | Gate: ALLOW | Drift: 0.0212 | Liveness: 0.99",
                   "domain": "Physical-Trust-Security",
                   "dynamic_zero_point": 0.241714,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "fused_dynamic_signature": "SEAL-TRUST-CH17-0051003C-D118438D5580CB9489F1532856DA1D98",
                   "fused_feature_value": 0.220521,
                   "gate_decision": "ALLOW",
@@ -1739,7 +1787,7 @@
                     "v_out_measured_v": "Volts (V)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0079,
                   "hardware_seal_id": "SEAL-0051003C-BBF6D107BC0E99DF0C97985DEC59239F5F385579E897D924D41E380CA3606D6B",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-F1FC3785F71A2D74793CD6174E0651E6",
@@ -1754,7 +1802,15 @@
                     "v_out_measured_v": 0.5597
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.561
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013
                 }
               }
             },
@@ -1890,7 +1946,7 @@
                     0.3522
                   ],
                   "estimated_gpu_power_saved_pct": 83.17,
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-7757D8B1919F4DCD9626DDCE6BA05D14",
                   "seal_popw": "SEAL-POPW-0051003C-9302E4B786BA9FBA484BF48CD456DF79",
                   "silicon_reflex_ms": 0.0079,
@@ -2051,7 +2107,7 @@
                     0.352,
                     0.3522
                   ],
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "frequency_damping_ms": 0.0079,
                   "grid_inertia_regime": "ANALOG_SYNCHRONOUS_EQUILIBRIUM",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-21B044D7337971ABC54B2484FC36CFFA",
@@ -2178,7 +2234,7 @@
                     "v_out_measured_v": "Volts (V)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0073,
                   "hardware_seal_id": "SEAL-0051003C3434510C32333934-5F87B38692CF784246659F5ED06D155951A0E3EA65A780402235E240F306649C",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-0EDD6ECF7753D2ADF647B36FF8D58495",
@@ -2193,7 +2249,15 @@
                     "v_out_measured_v": 0.5599
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.614
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013
                 }
               }
             }
@@ -2297,7 +2361,7 @@
                     "v_out_measured_v": "Volts (V)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0081,
                   "hardware_seal_id": "SEAL-0051003C-E77FD6B0A3F22A012233C62EA35589308E53D8D2886E0B22411F03BD8C68CD6C",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-9CDEBF7CAD3CA7B826CAC6A54CEFE559",
@@ -2312,7 +2376,15 @@
                     "v_out_measured_v": 0.5573
                   },
                   "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.671
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013
                 }
               }
             }
@@ -2507,7 +2579,7 @@
                   "control_intensity": 0.48,
                   "diagnostic_summary": "[Actuator Diagnostics] robot-arm-j2-harmonic | Grade: OPTIMAL | Health: 88.8/100 | Stiffness: 91.84% | Zeta: 0.9830 | Gain: 0.480",
                   "domain": "Actuator-Health-Diagnostics",
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0071,
                   "hardware_seal_id": "SEAL-0051003C-EB882F5B0D3439DB64D98047EEB9BC3531674B2A2D0CE8522990D36E9318A873",
                   "health_grade": "OPTIMAL",
@@ -2539,7 +2611,15 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "zero_prng_deterministic": true,
-                  "zeta": 0.983,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 7.10us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
@@ -2775,7 +2855,7 @@
                     }
                   ],
                   "domain": "Actuator-3Yr-Lifecycle",
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0282,
                   "hardware_seal_id": "SEAL-0051003C-08A90250A91E2FF2BEE36AE54B2A628379A562A399A6D01C4DE13B8133559809",
                   "operating_profile": {
@@ -2810,7 +2890,15 @@
                     "stiffness_retention_pct": "percent (%)"
                   },
                   "zero_prng_deterministic": true,
-                  "zeta": 0.9832,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 28.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
@@ -2968,7 +3056,7 @@
                   "actuator_id": "robot-arm-j2-harmonic",
                   "control_intensity": 0.49,
                   "domain": "Actuator-Stress-Matrix",
-                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
                   "hardware_reflex_ms": 0.0238,
                   "hardware_seal_id": "SEAL-0051003C3434510C32333934-DD11823AB47A10BC2BECD8AEC306959E863AC762DFEFA367127AE65590A99311",
                   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-9EAD28144225B8264BB6272C51686740",
@@ -3063,7 +3151,15 @@
                     "settling_time_ms": "milliseconds (ms)"
                   },
                   "zero_prng_deterministic": true,
-                  "zeta": 0.9788,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+                  "f_carrier_hz": 300000.0,
+                  "effective_resonant_freq_hz": 299999.749,
+                  "freq_shift_hz": -0.251,
+                  "resonance_q_index": 386.5996,
+                  "effective_capacitance_pf": 281.5526,
+                  "effective_resistance_kohm": 0.0049,
+                  "dielectric_charge_uv": 553.9,
+                  "zeta": 0.0013,
                   "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 23.80us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
@@ -3259,15 +3355,32 @@
             "example": 0.085,
             "format": "double",
             "type": "number"
+          },
+          "last_ok_mask": {
+            "type": "string",
+            "pattern": "^0x[0-9a-f]{2}$",
+            "description": "Hex bitmask of nodes that answered the last cluster ping, e.g. \"0x1f\" = all five (same form as ok_mask).",
+            "example": "0x1f"
+          },
+          "last_mean_v_out_v": {
+            "type": "number",
+            "description": "Last measured mean output voltage in V, rounded to 4 decimals."
+          },
+          "last_mean_entropy_ent": {
+            "type": "number",
+            "description": "Step-to-step ADC wave fluctuation index: mean |raw[k] - raw[k-1]| over the settling window, scaled *10000/65535 on the node and /10000 by the gateway (range 0..6.5535, 1e-4 resolution). Not a Shannon entropy."
           }
         },
         "required": [
-          "hardware_uid",
-          "v_out_measured_v",
           "entropy_ent",
-          "shock_rate_pct",
           "gen_cycle",
-          "hardware_connected"
+          "hardware_connected",
+          "hardware_uid",
+          "shock_rate_pct",
+          "v_out_measured_v",
+          "last_ok_mask",
+          "last_mean_v_out_v",
+          "last_mean_entropy_ent"
         ],
         "type": "object"
       },

@@ -233,7 +233,7 @@ Real response captured from `POST /v1/battery/predict` on 2026-11-25 with all 5 
   "domain": "Battery-Energetics",
   "entropy_ent": 0.0004,
   "failover_skipped_nodes": [],
-  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
+  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
   "hardware_reflex_ms": 0.3104,
   "hardware_seal_id": "SEAL-3c0051000c51343434393332-40D3ABBFDC7DEEB474F98007F42E1C9C2E061CB9BA35BFC1BE71D1269F022F3B",
   "mean_node_measured_us": 310.4,

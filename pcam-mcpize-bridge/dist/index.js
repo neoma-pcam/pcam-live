@@ -49,7 +49,7 @@ function createServer() {
         version: "1.0.0"
     });
     // --- Official 5 Standard MCP Tools across 10 Domains ---
-    server.tool("solve_nonlinear_equilibrium", "10 Official Domains: Solve stiff non-linear physical equilibrium across 10 domains in <0.02ms with dynamic silicon PUF seal.", {
+    server.tool("solve_nonlinear_equilibrium", "10 Official Domains: Solve stiff non-linear physical equilibrium across 10 domains with a gateway-level HMAC integrity seal.", {
         flux_potential_v: z.number().describe("Driving field potential or disturbance magnitude (e.g. 0.55)"),
         gradient_velocity: z.number().describe("First-order state rate of change (e.g. 520.0)"),
         gradient_acceleration: z.number().describe("Second-order inertial/shock term (e.g. 16000.0)"),
@@ -91,8 +91,8 @@ function createServer() {
             content: [{ type: "text", text: await forwardRest("/v1/ising/solve", payload) }]
         };
     });
-    server.tool("verify_silicon_seal", "Free audit tool: Verify authenticity of a NEOMA P-CAM dynamic silicon PUF receipt (SEAL-PCAM-ENCLAVE-*).", {
-        puf_dynamic_seal: z.string().describe("PUF dynamic seal string returned by any P-CAM tool call")
+    server.tool("verify_silicon_seal", "Free audit tool: check the format of a NEOMA P-CAM gateway-level HMAC integrity seal (SEAL-PCAM-ENCLAVE-*).", {
+        puf_dynamic_seal: z.string().describe("puf_dynamic_seal value (gateway HMAC seal) returned by any P-CAM tool call")
     }, async ({ puf_dynamic_seal }) => {
         const SEAL_PREFIX = "SEAL-PCAM-ENCLAVE-";
         const ok = puf_dynamic_seal.startsWith(SEAL_PREFIX) && puf_dynamic_seal.length === SEAL_PREFIX.length + 32;
@@ -101,7 +101,7 @@ function createServer() {
                     type: "text",
                     text: JSON.stringify({
                         verified: ok,
-                        firewall_guard: ok ? "ACTIVE_HW_PUF_GUARD" : "INVALID_SEAL"
+                        firewall_guard: ok ? "ACTIVE_GW_HMAC_GUARD" : "INVALID_SEAL"
                     })
                 }]
         };
