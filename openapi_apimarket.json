@@ -88,6 +88,11 @@
                     "zeta": {
                       "example": 0.98,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.60us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -242,6 +247,11 @@
                     "zeta": {
                       "example": 0.94,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 7.40us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -436,6 +446,11 @@
                       "description": "Deterministic zero-PRNG damping stability score (0.0 to 1.0; higher = stable governance control).",
                       "example": 0.945,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.20us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -471,7 +486,8 @@
                     "v_out_measured_v": 0.5602
                   },
                   "zero_data_retention": true,
-                  "zero_prng_deterministic": true
+                  "zero_prng_deterministic": true,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.20us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             },
@@ -691,6 +707,11 @@
                       "description": "Silicon physical damping ratio.",
                       "example": 1.0,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 23.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -729,7 +750,8 @@
                     "spins": "dimensionless (+1 or -1)",
                     "zeta": "dimensionless damping ratio"
                   },
-                  "zeta": 1.1065
+                  "zeta": 1.1065,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 23.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             },
@@ -842,6 +864,11 @@
                     "zeta": {
                       "example": 0.96,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 12.90us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -996,6 +1023,11 @@
                     "zeta": {
                       "example": 0.91,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 10.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1150,6 +1182,11 @@
                     "zeta": {
                       "example": 0.99,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 9.80us measured silicon reflex -> Brain: Quant-Microstructure equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1304,6 +1341,11 @@
                     "zeta": {
                       "example": 0.93,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 13.30us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1503,6 +1545,11 @@
                       "description": "Silicon physical damping ratio of the evaluated trust state.",
                       "example": 1.02,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.20us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1535,7 +1582,8 @@
                     "shock_rate_pct": 200.0,
                     "v_out_measured_v": 0.5607
                   },
-                  "zero_point_drift": 0.021193
+                  "zero_point_drift": 0.021193,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.20us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             },
@@ -1660,6 +1708,11 @@
                       "description": "Dimensionless damping ratio (zeta < 1.0 underdamped; zeta = 1.0 critically damped; zeta > 1.0 overdamped; safe stable regime is 0.1 <= zeta <= 2.0).",
                       "example": 0.95,
                       "type": "number"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 7.90us measured silicon reflex -> Brain: Universal-Equilibrium equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1817,6 +1870,11 @@
                     },
                     "telemetry": {
                       "$ref": "#/components/schemas/HardwareTelemetryResponse"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   }
                 },
@@ -1853,7 +1911,8 @@
                     "v_out_measured_v": 0.5579
                   },
                   "thermal_stability_index": 0.9875,
-                  "track": "PHYSICAL_INFRA"
+                  "track": "PHYSICAL_INFRA",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -1974,6 +2033,11 @@
                     },
                     "telemetry": {
                       "$ref": "#/components/schemas/HardwareTelemetryResponse"
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   }
                 },
@@ -2010,7 +2074,8 @@
                     "shock_rate_pct": 200.0,
                     "v_out_measured_v": 0.5569
                   },
-                  "track": "PHYSICAL_INFRA"
+                  "track": "PHYSICAL_INFRA",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -2429,6 +2494,11 @@
                     "hardware_seal_id": {
                       "type": "string",
                       "example": "SEAL-0051003C3434510C32333934-..."
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 7.10us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   }
                 },
@@ -2469,7 +2539,8 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "zero_prng_deterministic": true,
-                  "zeta": 0.983
+                  "zeta": 0.983,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 7.10us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -2645,6 +2716,11 @@
                     "seal_popw": {
                       "type": "string",
                       "example": "SEAL-POPW-0051003C-..."
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 28.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   }
                 },
@@ -2734,7 +2810,8 @@
                     "stiffness_retention_pct": "percent (%)"
                   },
                   "zero_prng_deterministic": true,
-                  "zeta": 0.9832
+                  "zeta": 0.9832,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 28.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -2879,6 +2956,11 @@
                     "seal_popw": {
                       "type": "string",
                       "example": "SEAL-POPW-0051003C-..."
+                    },
+                    "cognitive_synthesis": {
+                      "type": "string",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 23.80us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                     }
                   }
                 },
@@ -2981,7 +3063,8 @@
                     "settling_time_ms": "milliseconds (ms)"
                   },
                   "zero_prng_deterministic": true,
-                  "zeta": 0.9788
+                  "zeta": 0.9788,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 23.80us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }

@@ -298,6 +298,11 @@
           "zeta": {
             "description": "measured V_out / mean applied target V, clamped 0.05..3.0",
             "type": "number"
+          },
+          "cognitive_synthesis": {
+            "type": "string",
+            "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+            "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
           }
         },
         "required": [
@@ -446,6 +451,11 @@
           },
           "zero_prng_deterministic": {
             "type": "boolean"
+          },
+          "cognitive_synthesis": {
+            "type": "string",
+            "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+            "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 1610.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
           }
         },
         "type": "object"
@@ -810,7 +820,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -994,7 +1005,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1178,7 +1190,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1362,7 +1375,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1572,7 +1586,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1784,7 +1799,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1987,7 +2003,8 @@
                     "measured_us": 1610.8,
                     "v_out_measured_v": 0.0009
                   },
-                  "v_out_measured_v": 0.0009
+                  "v_out_measured_v": 0.0009,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 1610.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/IsingResponse"
@@ -2148,7 +2165,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: ColdChain-Phase equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -2332,7 +2350,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -2516,7 +2535,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -2700,7 +2720,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -2871,7 +2892,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3042,7 +3064,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3226,7 +3249,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3440,7 +3464,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3624,7 +3649,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Quant-Microstructure equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3808,7 +3834,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3992,7 +4019,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -4204,7 +4232,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -4367,7 +4396,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Semicon-Thermal-Twin equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -4581,7 +4611,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -4774,7 +4805,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Universal-Equilibrium equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"

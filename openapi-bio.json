@@ -208,7 +208,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Rehab-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -403,7 +404,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Physiological-Twin equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -598,7 +600,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Prognostic-Synthesis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -773,7 +776,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -959,7 +963,8 @@
                   "v_out_measured_v": 0.0001,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.05
+                  "zeta": 0.05,
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -1165,7 +1170,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: StemCell-Isothermal equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -1360,7 +1366,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Cryo-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -1555,7 +1562,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: AgTech-Seed-Thermal equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -1738,7 +1746,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Molecular-Docking-Ising equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -1921,7 +1930,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: LNP-Formulation-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -2104,7 +2114,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Microfluidic-PKPD-Twin equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -2287,7 +2298,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Lyophilization-Stability equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -2470,7 +2482,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Neuro-Modulation-Sync equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -2653,7 +2666,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Genomic-CRISPR-Ising equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -2836,7 +2850,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Downstream-TFF-Filtration equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -3019,7 +3034,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Bioprinting-Scaffold-Rheology equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -3202,7 +3218,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Cosmetic-Emulsion-Stability equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -3385,7 +3402,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Transdermal-Delivery-Twin equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -3568,7 +3586,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Fermentation-Yeast-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -3751,7 +3770,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Enzyme-Kinetics-Ising equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -3934,7 +3954,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Food-Rheology-Encapsulation equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -4117,7 +4138,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Sports-Biomechanics-Prognostics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -4300,7 +4322,8 @@
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Equine-Lameness-Diagnostics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
                 }
               }
             }
@@ -4578,6 +4601,11 @@
           "phi_retention": {
             "type": "string",
             "description": "BIO_LIFE_SCIENCE track only"
+          },
+          "cognitive_synthesis": {
+            "type": "string",
+            "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
+            "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Rehab-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
           }
         }
       },

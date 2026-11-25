@@ -14,6 +14,11 @@
 > **v7.0.0 Architectural Milestone — 100% Real Hardware-in-the-Loop (5-Node Parallel Analog HIL):**
 > NEOMA P-CAM executes **zero CPU physics substitution, zero PRNG/CPU annealing fallbacks, and zero artificial latency clamping**. Every API request drives real physical excitation on the **STM32H743 analog substrates** (`PA8` 300 kHz PWM → `PA1` 16-bit ADC1_INP17), reports genuine `DWT->CYCCNT` (480 MHz, 2.083 ns/tick) settling time (`measured_us`) separately from UART round-trip latency (`uart_rtt_ms`), and enforces strict **Fail-Closed HTTP 503 (`HARDWARE_MEASUREMENT_UNAVAILABLE`)** whenever hardware measurement is unavailable.
 
+> **Embodied Brain ↔ Spine:**
+> **Brain** — embodied language model (client side: [`pcam_live_q12.py`](pcam_live_q12.py) → Q12 registers → local LM) that interprets the live physical state and puts it into words.
+> **Spine** — 5-node P-CAM 003 analog silicon cluster (`cluster_alive_mask 0x1f`) that performs the sub-millisecond physical equilibrium measurement (`measured_us`).
+> Every `/v1/*` POST response carries a one-line `cognitive_synthesis` log of this Spine → Brain hand-off. The gateway itself runs no language model; it supplies the measured state.
+
 ## Quick Index
 
 | Resource | Address |
@@ -63,7 +68,7 @@ Missing or invalid key → `HTTP 401 {"error":"UNAUTHORIZED","code":401,...}`. A
 
 ### Live Hardware Status (2026-11-25)
 
-All 38 POST domain routes and `/v1/ising/solve` return `HTTP 200` with live measurements carrying the board UID `3c0051000c51343434393332`. The cluster currently answers with **`ok_mask = 0x10`**: node #5 (the MR003 hybrid interface/worker) measures, while workers #1–#4 on the MR004 hub bus are still being brought up. Responses are computed from the nodes that actually measured (`telemetry.active_nodes`); offline nodes report `status_code: 3`.
+All 43 POST `/v1/*` routes listed in `openapi.json` and `openapi-bio.json` (domain and alias routes, including `/v1/ising/solve` and `/v1/solve-universal-equilibrium`) return `HTTP 200` with live measurements and a `cognitive_synthesis` line, carrying the board UID `3c0051000c51343434393332`. **All 5 nodes measure: `cluster_alive_mask = 0x1f`** (workers #1–#4 on the MR004 hub bus + node #5, the MR003 hybrid interface/worker). Domain calls are routed 1:1 round-robin over the alive nodes, so `ok_mask` in a domain reply shows the one node that measured that request (`routed_node`, `target_channel`); `/v1/ising/solve` uses all nodes (`ok_mask 0x1f`). Hardware check on 2026-11-25: `!p` 300/300 with `ok_mask 0x1f`, `/v1/robotics/predict` 20/20 `HTTP 200` rotating #1→#2→#3→#4→#5 with `failover_skipped_nodes: []`.
 
 ### NASA B0005 Live Benchmark (168 Discharge Cycles)
 
@@ -147,6 +152,21 @@ ESP32-S3 USB-UART Bridge
 * **Interactive Track B Swagger UI (23 Non-Clinical Bio/Life Science Domains):** [https://bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs) ([`openapi-bio.json`](openapi-bio.json))
 * **Live Web Consoles:** [Physical 17D Console (`index.html`)](https://neoma-pcam.github.io/pcam-live/) | [Bio 23D Console (`bio.html`)](https://neoma-pcam.github.io/pcam-live/bio.html)
 
+### 2.1 Embodied Brain–Spine Architecture
+
+| Layer | Role | Where it runs |
+| :--- | :--- | :--- |
+| **Brain** (embodied language model) | Interprets the live physical state and puts it into words (Q12 register vector `VOUT/CTRL/SETTLE/ENT` in the model context) | Client side — [`pcam_live_q12.py`](pcam_live_q12.py) with a local LM, or any MCP agent |
+| **Spine** (5-node P-CAM 003 analog silicon) | Sub-millisecond physical equilibrium measurement: `PA8` 300 kHz excitation → `PA1` 16-bit ADC, `DWT->CYCCNT` settling time | 4x STM32H743 workers + MR003 hybrid node behind this gateway |
+
+Each successful `/v1/*` POST response adds one field, `cognitive_synthesis`, built only from that response's measured values, for example:
+
+```text
+[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Q12, Zero-PRNG)
+```
+
+The gateway also prints one line per request: `[BRAIN-SPINE] Spine->Brain synced | mask=0x1f | reflex=18.40us | domain=Battery-Energetics`. All other response keys are unchanged.
+
 ---
 
 ## 3. API Domains (40 Live HIL Endpoints)
@@ -217,38 +237,60 @@ Track B `/v1/bio/*` responses add `"regulatory_scope": "NON_CLINICAL_RND_AND_DIG
 
 ## 4. Example Live HIL JSON Response
 
-Real response captured from `POST /v1/battery/predict` on 2026-11-25 (current state: node #5 measures, `ok_mask 0x10`; nodes 0–3 offline = `status_code 3`). Every domain route returns this same structure with its own `domain` / `track`.
+Real response captured from `POST /v1/battery/predict` on 2026-11-25 with all 5 nodes alive (`cluster_alive_mask 0x1f`; this request was routed 1:1 to worker #2, so `ok_mask` is `0x02` and only that node is in `nodes`). Every domain route returns this same structure with its own `domain` / `track`.
 
 ```json
 {
-  "status": "hardware_measured_5node_hil",
-  "domain": "Battery-Energetics",
-  "track": "PHYSICAL_INDUSTRIAL",
   "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+  "cluster_alive_mask": "0x1f",
+  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Q12, Zero-PRNG)",
+  "control_intensity": 0.0,
+  "damping_regime": "Underdamped",
+  "domain": "Battery-Energetics",
+  "entropy_ent": 0.0003,
+  "failover_skipped_nodes": [],
+  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+  "hardware_reflex_ms": 0.0184,
+  "hardware_seal_id": "SEAL-3c0051000c51343434393332-6FA2B32539E5D7BBE31DB9BBE90AB87672219B9620D5AE6E3745DEBC4CD96FC1",
+  "mean_node_measured_us": 18.4,
+  "measured_us": 18.4,
+  "nodes": [
+    {
+      "adc_raw_16bit": 0,
+      "bus_slot": "SPI1_CH1_WORKER2",
+      "entropy_ent": 0.0003,
+      "measured_us": 18.4,
+      "node_index": 1,
+      "ovp_tripped": false,
+      "status_code": 0,
+      "target_excitation_v": 2.6483,
+      "v_out_measured_v": 0.0
+    }
+  ],
+  "ok_mask": "0x02",
+  "puf_dynamic_seal": "SEAL-PCAM003-COM3-1976EB3D13A6B70C86D5EA48A00A5F19",
+  "routed_node": "SPI1_CH1_WORKER2",
+  "routing": "round_robin_1to1",
+  "seal_popw": "SEAL-POPW-3c005100-6FA2B32539E5D7BBE31DB9BBE90AB876",
+  "status": "hardware_measured_5node_hil",
+  "target_channel": 1,
+  "telemetry": {
+    "active_nodes": 1,
+    "entropy_ent": 0.0003,
+    "hardware_connected": true,
+    "hardware_uid": "3c0051000c51343434393332",
+    "measured_us": 18.4,
+    "routed_node": "SPI1_CH1_WORKER2",
+    "target_channel": 1,
+    "uart_rtt_ms": 28.551,
+    "v_out_measured_v": 0.0
+  },
+  "track": "PHYSICAL_INDUSTRIAL",
+  "uart_rtt_ms": 28.551,
+  "v_out_measured_v": 0.0,
   "zero_cpu_substitution": true,
   "zero_prng_deterministic": true,
-  "zeta": 0.05,
-  "damping_regime": "Underdamped",
-  "control_intensity": 0.0,
-  "measured_us": 200.2,
-  "mean_node_measured_us": 200.2,
-  "hardware_reflex_ms": 0.2002,
-  "uart_rtt_ms": 52.058,
-  "v_out_measured_v": 0.0001,
-  "entropy_ent": 0.0007,
-  "ok_mask": "0x10",
-  "nodes": [
-    {"adc_raw_16bit": 0, "bus_slot": "SPI1_CH0_WORKER1", "entropy_ent": 0.0, "measured_us": 0.0, "node_index": 0, "ovp_tripped": false, "status_code": 3, "target_excitation_v": 2.1, "v_out_measured_v": 0.0},
-    {"adc_raw_16bit": 0, "bus_slot": "SPI1_CH1_WORKER2", "entropy_ent": 0.0, "measured_us": 0.0, "node_index": 1, "ovp_tripped": false, "status_code": 3, "target_excitation_v": 2.215, "v_out_measured_v": 0.0},
-    {"adc_raw_16bit": 0, "bus_slot": "SPI1_CH2_WORKER3", "entropy_ent": 0.0, "measured_us": 0.0, "node_index": 2, "ovp_tripped": false, "status_code": 3, "target_excitation_v": 2.1, "v_out_measured_v": 0.0},
-    {"adc_raw_16bit": 0, "bus_slot": "SPI1_CH3_WORKER4", "entropy_ent": 0.0, "measured_us": 0.0, "node_index": 3, "ovp_tripped": false, "status_code": 3, "target_excitation_v": 2.5705, "v_out_measured_v": 0.0},
-    {"adc_raw_16bit": 1, "bus_slot": "SPI2_CH17_HYBRID_WORKER5", "entropy_ent": 0.0007, "measured_us": 200.2, "node_index": 4, "ovp_tripped": false, "status_code": 0, "target_excitation_v": 1.525, "v_out_measured_v": 0.0001}
-  ],
-  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
-  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
-  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-  "telemetry": {"active_nodes": 1, "entropy_ent": 0.0007, "hardware_connected": true, "hardware_uid": "3c0051000c51343434393332", "measured_us": 200.2, "uart_rtt_ms": 52.058, "v_out_measured_v": 0.0001}
+  "zeta": 0.05
 }
 ```
 
