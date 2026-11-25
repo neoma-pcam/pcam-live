@@ -2,7 +2,7 @@
 NEOMA P-CAM & PyBaMM Battery Thermal Runaway Mitigation Integration (v5.3.0)
 ===========================================================================
 100% Zero-PRNG, zero-simulation hardware interface.
-Transmits normalized electrochemical boundary derivatives to the P-CAM 003
+Transmits normalized electrochemical boundary derivatives to the P-CAM
 analog silicon enclave and audits live hardware telemetry.
 """
 
@@ -19,7 +19,7 @@ def query_pcam_battery_energetics(
     acceleration: float = 16000.0,
     strain: float = 1.55,
 ):
-    """Invokes live P-CAM 003 silicon enclave for electrochemical runaway damping."""
+    """Invokes live P-CAM silicon enclave for electrochemical runaway damping."""
     payload = {
         "flux_potential_v": voltage_v,
         "gradient_velocity": velocity,
@@ -68,7 +68,7 @@ def run_live_battery_hardware_audit():
     print("==================================================================\n")
 
     print("[1] Extracting 4 dimensionless electrochemical boundary scalars...")
-    print("[2] Dispatching boundary state to NEOMA P-CAM 003 Silicon Enclave...")
+    print("[2] Dispatching boundary state to NEOMA P-CAM Silicon Enclave...")
     result, rtt_ms, active_url = query_pcam_battery_energetics()
 
     telem = result.get("telemetry", {})
@@ -80,7 +80,7 @@ def run_live_battery_hardware_audit():
     assert uid.startswith(EXPECTED_UID_PREFIX), f"Hardware UID mismatch: {uid}"
     assert seal.startswith(f"SEAL-{EXPECTED_UID_PREFIX}"), f"Invalid SEAL-PoPW: {seal}"
 
-    print("\n----------------- [P-CAM 003 SILICON TELEMETRY] ----------------")
+    print("\n----------------- [P-CAM SILICON TELEMETRY] ----------------")
     print(f"Verified Endpoint       : {active_url}")
     print(f"Status                  : {result.get('status')}")
     print(f"Domain                  : {result.get('domain')}")

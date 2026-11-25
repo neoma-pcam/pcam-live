@@ -12,11 +12,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
 > **v7.0.0 Architectural Milestone — 100% Real Hardware-in-the-Loop (5-Node Parallel Analog HIL):**
-> NEOMA P-CAM executes **zero CPU physics substitution, zero PRNG/CPU annealing fallbacks, and zero artificial latency clamping**. Every API request drives real physical excitation on the **STM32H743 analog substrates** (`PA8` 300 kHz PWM → `PA1` 16-bit ADC1_INP17), reports genuine `DWT->CYCCNT` (480 MHz, 2.083 ns/tick) settling time (`measured_us`) separately from UART round-trip latency (`uart_rtt_ms`), and enforces strict **Fail-Closed HTTP 503 (`HARDWARE_MEASUREMENT_UNAVAILABLE`)** whenever hardware measurement is unavailable.
+> NEOMA P-CAM executes **zero CPU physics substitution, zero PRNG/CPU annealing fallbacks, and zero artificial latency clamping**. Every API request drives real physical excitation on the **parallel analog HIL substrates** and a 16-bit analog measurement, reports the genuine on-chip cycle-counter settling time (`measured_us`) separately from link round-trip latency (`uart_rtt_ms`), and enforces strict **Fail-Closed HTTP 503 (`HARDWARE_MEASUREMENT_UNAVAILABLE`)** whenever hardware measurement is unavailable.
 
 > **Embodied Brain ↔ Spine:**
-> **Brain** — embodied language model (client side: [`pcam_live_q12.py`](pcam_live_q12.py) → Q12 registers → local LM) that interprets the live physical state and puts it into words.
-> **Spine** — 5-node P-CAM 003 analog silicon cluster (`cluster_alive_mask 0x1f`) that performs the sub-millisecond physical equilibrium measurement (`measured_us`).
+> **Brain** — embodied language model on the client side that interprets the live physical state and puts it into words.
+> **Spine** — 5-node P-CAM analog silicon cluster (`cluster_alive_mask 0x1f`) that performs the sub-millisecond physical equilibrium measurement (`measured_us`).
 > Every `/v1/*` POST response carries a one-line `cognitive_synthesis` log of this Spine → Brain hand-off. The gateway itself runs no language model; it supplies the measured state.
 
 ## Quick Index
@@ -29,24 +29,15 @@
 | **OpenAPI specs** | [`openapi.json`](openapi.json) (served at `/openapi.json`) · [`openapi-bio.json`](openapi-bio.json) (served at `/bio/openapi.json`) |
 | **Live hardware telemetry (public, no key)** | `GET https://api.neoma-pcam.com/v1/telemetry` |
 | **Domain index** | [§3 API Domains](#3-api-domains-40-live-hil-endpoints) · [NASA B0005 benchmark](#nasa-b0005-live-benchmark-168-discharge-cycles) |
-| **Language models (LLM) & 12Q** | [LLM grounding, MCP and 12Q encoding](#language-model-llm-grounding--12q) · MCP endpoint `POST https://api.neoma-pcam.com/mcp` |
+| **Language models (LLM)** | [LLM grounding and MCP](#language-model-llm-grounding) · MCP endpoint `POST https://api.neoma-pcam.com/mcp` |
 
-### Language-Model (LLM) Grounding & 12Q
+### Language-Model (LLM) Grounding
 
 P-CAM is not a language model. It gives LLMs and AI agents a source of **physically measured facts**.
 
 - **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP, tools `solve_nonlinear_equilibrium` and `solve_ising_optimization`) or the REST domain routes. Every answer is a live hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`) bound to a hardware seal, so a model can cite measured values instead of generating them.
 - **Hallucination control:** physical statements are taken from these measured, sealed fields. When the hardware cannot measure, the gateway returns `HTTP 503` instead of a fabricated value, so an agent never receives invented physics. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.
-- **12Q (Q12 fixed-point embodiment encoding):** measured values are encoded as four 16-bit Q12 registers (value × 4096):
-
-  | Register | Source (live gateway reply) |
-  | :--- | :--- |
-  | `VOUT` | measured PA1 voltage, from `adc_raw_16bit` × 3.3 / 65535 |
-  | `CTRL` | `control_intensity` |
-  | `SETTLE` | `measured_us` / 2000 µs excitation window |
-  | `ENT` | `entropy_ent` |
-
-  The register vector is injected into the LLM context as the model's embodied state. Reference client: [`pcam_live_q12.py`](pcam_live_q12.py) (reads the routed node of a live domain call; raises instead of using dummy values). Resolution: 1 Q12 count = 244 µV for `VOUT`. 12Q runs on the client; it has no separate REST route.
+- **Embodied state:** a client can place the measured fields into the model context as the model's embodied physical state. The encoding is done on the client side; there is no separate REST route for it.
 
 ### Authentication
 
@@ -68,7 +59,7 @@ Missing or invalid key → `HTTP 401 {"error":"UNAUTHORIZED","code":401,...}`. A
 
 ### Live Hardware Status (2026-11-25)
 
-All 43 POST `/v1/*` routes listed in `openapi.json` and `openapi-bio.json` (domain and alias routes, including `/v1/ising/solve` and `/v1/solve-universal-equilibrium`) return `HTTP 200` with live measurements and a `cognitive_synthesis` line, carrying the board UID `3c0051000c51343434393332`. **All 5 nodes measure: `cluster_alive_mask = 0x1f`** (workers #1–#4 on the MR004 hub bus + node #5, the MR003 hybrid interface/worker). Domain calls are routed 1:1 round-robin over the alive nodes, so `ok_mask` in a domain reply shows the one node that measured that request (`routed_node`, `target_channel`); `/v1/ising/solve` uses all nodes (`ok_mask 0x1f`). Hardware check on 2026-11-25: `!p` 300/300 with `ok_mask 0x1f`, `/v1/robotics/predict` 20/20 `HTTP 200` rotating #1→#2→#3→#4→#5 with `failover_skipped_nodes: []`.
+All 43 POST `/v1/*` routes listed in `openapi.json` and `openapi-bio.json` (domain and alias routes, including `/v1/ising/solve` and `/v1/solve-universal-equilibrium`) return `HTTP 200` with live measurements and a `cognitive_synthesis` line, carrying the board UID `3c0051000c51343434393332`. **All 5 nodes measure: `cluster_alive_mask = 0x1f`** (4 worker substrates behind the hardware router + node #5, the hybrid interface/worker). Domain calls are routed 1:1 round-robin over the alive nodes, so `ok_mask` in a domain reply shows the one node that measured that request (`routed_node`, `target_channel`); `/v1/ising/solve` uses all nodes (`ok_mask 0x1f`). Hardware check on 2026-11-25: `!p` 300/300 with `ok_mask 0x1f`, `/v1/robotics/predict` 20/20 `HTTP 200` rotating #1→#2→#3→#4→#5 with `failover_skipped_nodes: []`.
 
 ### NASA B0005 Live Benchmark (168 Discharge Cycles)
 
@@ -89,47 +80,40 @@ All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005
 
 ---
 
-## 1. Verified 5-Node Parallel Analog HIL Hardware Topology
+## 1. 5-Node Parallel Analog HIL Cluster
 
 ```text
-Desktop PC Gateway (Rust, COM3 @ 921,600 bps, Lowercase-only CRC-16 protocol)
-       │
-       ▼  USB-CDC <-> UART1 (GPIO44/43, IO16=BOOT0, IO17=NRST)
-ESP32-S3 USB-UART Bridge
-       │
-       ▼  USART1 (PA9/PA10, 921,600 bps)
-┌──────────────────────────────────────────────────────────────────────┐
-│ Worker #5 (STM32H743VIT6 — Hybrid Interface / 5th Analog HIL Node)  │
-│  • Role A: Routes COM3 <-> MR004 Hub over 17th SPI Port (SPI2/PB12)  │
-│  • Role B: Executes 5th parallel PA8 (300kHz PWM) -> PA1 (ADC1) HIL │
-└──────────────────────────────────┬───────────────────────────────────┘
-                                   │ SPI2 (PB12=CS, 8-bit, 4 MHz)
-                                   ▼
-┌──────────────────────────────────────────────────────────────────────┐
-│ NEOMA_MR004 Hub Router (STM32G070CBT6 @ 64 MHz)                      │
-│  • SPI1 Master (8-bit, 8 MHz) + CD74HC154M 4-to-16 CS Decoder        │
-│  • Active Channels: CH 0 ~ CH 3 ONLY (CH 4 unconnected, never polled)│
-└──────────┬──────────────┬──────────────┬──────────────┬──────────────┘
-           ▼              ▼              ▼              ▼
-     [Worker #1]    [Worker #2]    [Worker #3]    [Worker #4]
-      SPI1 CH 0      SPI1 CH 1      SPI1 CH 2      SPI1 CH 3
-     STM32H743      STM32H743      STM32H743      STM32H743
-     PA8 -> PA1     PA8 -> PA1     PA8 -> PA1     PA8 -> PA1
+┌───────────────────────────────────────────────────────────────┐
+│                      NEOMA Enclave Gateway                    │
+│   REST · MCP · Swagger  │  Auth & Rate Limit  │  Fail-Closed  │
+└───────────────────────────────┬───────────────────────────────┘
+                                │  sealed, signed HIL link
+                                ▼
+┌───────────────────────────────────────────────────────────────┐
+│               Deterministic Hardware Router                   │
+│     1:1 round-robin routing · alive-mask health · failover    │
+└───────┬───────────┬───────────┬───────────┬───────────┬───────┘
+        ▼           ▼           ▼           ▼           ▼
+   ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐
+   │ HIL     │ │ HIL     │ │ HIL     │ │ HIL     │ │ HIL     │
+   │ NODE 1  │ │ NODE 2  │ │ NODE 3  │ │ NODE 4  │ │ NODE 5  │
+   └─────────┘ └─────────┘ └─────────┘ └─────────┘ └─────────┘
+        5 Parallel Analog HIL Substrates  (cluster mask 0x1f)
 ```
 
-### Physical Electrical & Timing Specifications (Measured, Unclamped)
+### Measurement Properties
 
-| Parameter | Verified Hardware Specification |
+| Property | Specification |
 | :--- | :--- |
-| **Active Physical HIL Nodes** | **5x `STM32H743VIT6`** (4x via `MR004 SPI1 CH0~CH3` + 1x via `MR004 SPI2 CH17` Hybrid Interface/Worker) |
-| **Excitation Output (`PA8`)** | `TIM1_CH1` **300 kHz PWM** (`ARR = 399` @ 120 MHz, 3.33 µs period), software-clamped to **`0.165 V – 2.805 V`** (5%–85% duty) |
-| **Equilibrium Sensing (`PA1`, LQFP100 pin 23)** | `ADC1_INP17` **16-bit Single-Ended** (`0..65535`, Vref = 3.3 V, 50.35 µV/LSB), equilibrium detected at 4 consecutive reads within `<= 1.5 mV` |
-| **Over-Voltage Protection (OVP)** | Immediate hardware output cutoff (`CCR = 0`) if `PA1 >= 3.10 V` (`raw >= 61563`) |
-| **Hardware Settling Timer** | Cortex-M7 `DWT->CYCCNT` @ **480 MHz** (**2.083 ns/tick**), reported verbatim as `measured_us` (typical physical RC settling **~20 µs – 500 µs**, zero minimum clamping) |
-| **Serial Bus Round-Trip (`uart_rtt_ms`)** | Reported separately from `measured_us` (measured PC ↔ ESP32 ↔ STM32 RTT **~15 ms – 55 ms** @ 921,600 bps, including the hub round) |
-| **64-Spin Ising Execution** | **5-Node Parallel Time-Division Multiplexed (TDM) Analog Sweep** (12–13 spins/node in parallel across all 5 substrates; spin state determined directly by measured `V_OUT` vs. hardware `V_base`, zero PRNG / zero CPU annealing) |
-| **Damping Regime Classification** | Standard control-engineering definition: `zeta < 1.0` = `"Underdamped"`, `\|zeta - 1.0\| < 1e-4` = `"Critically Damped"`, `zeta > 1.0` = `"Overdamped"` |
-| **Failure Mode** | Strict **Fail-Closed `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`** if COM3 is offline or no node measures. Partial clusters answer `HTTP 200` with `ok_mask` / `telemetry.active_nodes` showing exactly which nodes measured (node #5 = bit `0x10`) |
+| **Active HIL nodes** | 5 parallel analog HIL substrates (`HIL_NODE_1` … `HIL_NODE_5`, `ok_mask` bits `0x01` … `0x10`) |
+| **Excitation** | Bounded physical excitation, software-clamped to `0.165 V – 2.805 V` |
+| **Equilibrium sensing** | 16-bit single-ended analog measurement (`0..65535`), equilibrium detected at 4 consecutive reads within `<= 1.5 mV` |
+| **Over-voltage protection** | Immediate excitation cutoff when the measured node voltage approaches the supply rail |
+| **Hardware settling timer** | On-chip cycle counter, reported verbatim as `measured_us` (typical settling ~10 µs – 500 µs, zero minimum clamping) |
+| **Link round-trip (`uart_rtt_ms`)** | Reported separately from `measured_us` (typically ~5 ms – 55 ms including the router round) |
+| **64-spin Ising execution** | 5-node parallel time-division multiplexed analog sweep (12–13 spins per node; spin state set by measured `V_OUT` vs. the node baseline, zero PRNG / zero CPU annealing) |
+| **Damping regime classification** | `zeta < 1.0` = `"Underdamped"`, `\|zeta - 1.0\| < 1e-4` = `"Critically Damped"`, `zeta > 1.0` = `"Overdamped"` |
+| **Failure mode** | Strict **Fail-Closed `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`** when the HIL link is offline or no node measures |
 
 ---
 
@@ -156,13 +140,13 @@ ESP32-S3 USB-UART Bridge
 
 | Layer | Role | Where it runs |
 | :--- | :--- | :--- |
-| **Brain** (embodied language model) | Interprets the live physical state and puts it into words (Q12 register vector `VOUT/CTRL/SETTLE/ENT` in the model context) | Client side — [`pcam_live_q12.py`](pcam_live_q12.py) with a local LM, or any MCP agent |
-| **Spine** (5-node P-CAM 003 analog silicon) | Sub-millisecond physical equilibrium measurement: `PA8` 300 kHz excitation → `PA1` 16-bit ADC, `DWT->CYCCNT` settling time | 4x STM32H743 workers + MR003 hybrid node behind this gateway |
+| **Brain** (embodied language model) | Interprets the live physical state and puts it into words (the measured fields are placed in the model context) | Client side — any local LM or MCP agent |
+| **Spine** (5-node P-CAM analog silicon) | Sub-millisecond physical equilibrium measurement with on-chip settling time (`measured_us`) | 5 parallel analog HIL substrates behind this gateway |
 
 Each successful `/v1/*` POST response adds one field, `cognitive_synthesis`, built only from that response's measured values, for example:
 
 ```text
-[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Q12, Zero-PRNG)
+[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x1f) 18.40us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)
 ```
 
 The gateway also prints one line per request: `[BRAIN-SPINE] Spine->Brain synced | mask=0x1f | reflex=18.40us | domain=Battery-Energetics`. All other response keys are unchanged.
@@ -241,53 +225,53 @@ Real response captured from `POST /v1/battery/predict` on 2026-11-25 with all 5 
 
 ```json
 {
-  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+  "architecture": "5-Node Parallel Analog HIL Cluster",
   "cluster_alive_mask": "0x1f",
-  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Q12, Zero-PRNG)",
-  "control_intensity": 0.0,
+  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x1f) 310.40us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)",
+  "control_intensity": 0.0002,
   "damping_regime": "Underdamped",
   "domain": "Battery-Energetics",
-  "entropy_ent": 0.0003,
+  "entropy_ent": 0.0004,
   "failover_skipped_nodes": [],
   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-  "hardware_reflex_ms": 0.0184,
-  "hardware_seal_id": "SEAL-3c0051000c51343434393332-6FA2B32539E5D7BBE31DB9BBE90AB87672219B9620D5AE6E3745DEBC4CD96FC1",
-  "mean_node_measured_us": 18.4,
-  "measured_us": 18.4,
+  "hardware_reflex_ms": 0.3104,
+  "hardware_seal_id": "SEAL-3c0051000c51343434393332-40D3ABBFDC7DEEB474F98007F42E1C9C2E061CB9BA35BFC1BE71D1269F022F3B",
+  "mean_node_measured_us": 310.4,
+  "measured_us": 310.4,
   "nodes": [
     {
-      "adc_raw_16bit": 0,
-      "bus_slot": "SPI1_CH1_WORKER2",
-      "entropy_ent": 0.0003,
-      "measured_us": 18.4,
+      "adc_raw_16bit": 15,
+      "bus_slot": "HIL_NODE_2",
+      "entropy_ent": 0.0004,
+      "measured_us": 310.4,
       "node_index": 1,
       "ovp_tripped": false,
       "status_code": 0,
       "target_excitation_v": 2.6483,
-      "v_out_measured_v": 0.0
+      "v_out_measured_v": 0.0008
     }
   ],
   "ok_mask": "0x02",
-  "puf_dynamic_seal": "SEAL-PCAM003-COM3-1976EB3D13A6B70C86D5EA48A00A5F19",
-  "routed_node": "SPI1_CH1_WORKER2",
+  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-2A674341DA658E66BA02D0AD4E077E16",
+  "routed_node": "HIL_NODE_2",
   "routing": "round_robin_1to1",
-  "seal_popw": "SEAL-POPW-3c005100-6FA2B32539E5D7BBE31DB9BBE90AB876",
+  "seal_popw": "SEAL-POPW-3c005100-40D3ABBFDC7DEEB474F98007F42E1C9C",
   "status": "hardware_measured_5node_hil",
   "target_channel": 1,
   "telemetry": {
     "active_nodes": 1,
-    "entropy_ent": 0.0003,
+    "entropy_ent": 0.0004,
     "hardware_connected": true,
     "hardware_uid": "3c0051000c51343434393332",
-    "measured_us": 18.4,
-    "routed_node": "SPI1_CH1_WORKER2",
+    "measured_us": 310.4,
+    "routed_node": "HIL_NODE_2",
     "target_channel": 1,
-    "uart_rtt_ms": 28.551,
-    "v_out_measured_v": 0.0
+    "uart_rtt_ms": 28.403,
+    "v_out_measured_v": 0.0008
   },
   "track": "PHYSICAL_INDUSTRIAL",
-  "uart_rtt_ms": 28.551,
-  "v_out_measured_v": 0.0,
+  "uart_rtt_ms": 28.403,
+  "v_out_measured_v": 0.0008,
   "zero_cpu_substitution": true,
   "zero_prng_deterministic": true,
   "zeta": 0.05
@@ -300,7 +284,7 @@ When the board is disconnected or no node can measure, the gateway strictly retu
   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
   "code": 503,
   "domain": "Battery-Energetics",
-  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+  "architecture": "5-Node Parallel Analog HIL Cluster",
   "ok_mask": "0x00",
   "expected_mask": "0x1f",
   "hardware_connected": false,
@@ -312,7 +296,7 @@ When the board is disconnected or no node can measure, the gateway strictly retu
 
 ## 5. Repository Boundary, Security & Disclaimers
 
-- **Public vs. Private Separation:** This public repository (`pcam-live`) holds open API specifications (`openapi*.json`), live web portals (`index.html`, `bio.html`), MCP metadata, and client SDK/examples. Enclave gateway internals, secrets (`.env`), and microcontroller firmware are maintained strictly outside public repositories (`pcam-enclave-core` & private STM32 workspaces).
-- **Latency Measurement Boundary:** `measured_us` reflects genuine on-board STM32H743 `DWT->CYCCNT` excitation-to-equilibrium convergence time. `uart_rtt_ms` reflects local USB-UART bridge round-trip latency. Public internet WAN RTT varies by client geography.
+- **Public vs. Private Separation:** This public repository (`pcam-live`) holds open API specifications (`openapi*.json`), live web portals (`index.html`, `bio.html`), MCP metadata, and client SDK/examples. Enclave gateway internals, secrets (`.env`), and microcontroller firmware are maintained strictly outside public repositories (`pcam-enclave-core` & private firmware workspaces).
+- **Latency Measurement Boundary:** `measured_us` reflects the genuine on-board cycle-counter excitation-to-equilibrium convergence time. `uart_rtt_ms` reflects the local HIL link round-trip latency. Public internet WAN RTT varies by client geography.
 - **No Clinical or Safety-Critical Warranty:** Provided under the MIT License (`AS IS`). Track B endpoints are strictly non-clinical R&D (`ZERO_PII_SCALAR_ONLY`). Always maintain independent hardware interlocks in industrial deployments.
 - **Contact:** [contact@neoma-pcam.com](mailto:contact@neoma-pcam.com) | [ceo@neoma-pcam.com](mailto:ceo@neoma-pcam.com)

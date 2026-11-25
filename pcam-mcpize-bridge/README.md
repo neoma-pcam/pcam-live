@@ -5,7 +5,7 @@ Deterministic, room-temperature analog silicon 64-spin Ising Hamiltonian solver,
 ## 🛠️ Official 5 MCP Tools
 1. `solve_nonlinear_equilibrium`: Multi-domain physical equilibrium solver across all 10 official domains (`universal`, `quant`, `battery`, `pharma`, `robotics`, `mobility`, `chemistry`, `security`, `governance`, `ising`).
 2. `solve_ising_optimization`: Native 64-spin Ising Hamiltonian ground-state minimization on room-temperature silicon.
-3. `verify_silicon_seal`: Free provenance audit tool to verify cryptographic PUF dynamic receipts (`SEAL-PCAM003-COM3-*`).
+3. `verify_silicon_seal`: Free provenance audit tool to verify cryptographic PUF dynamic receipts (`SEAL-PCAM-ENCLAVE-*`).
 4. `pcam_physical_trust_gate`: Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Patent Pending) (Domain 9).
 5. `pcam_ai_governance_audit`: Hardware-anchored zero-PRNG AI governance and EU AI Act regulatory compliance audit gate (Domain 10).
 

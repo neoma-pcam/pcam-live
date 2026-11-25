@@ -3,7 +3,7 @@
   "info": {
     "title": "NEOMA P-CAM v7.0.0 — 17-Domain 5-Node Parallel Analog HIL API",
     "version": "7.0.0",
-    "description": "NEOMA P-CAM v7.0.0 — 5-Node Parallel Analog HIL Cluster (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid Interface/Worker behind STM32G070 MR004 Hub & ESP32-S3 COM3). Every request applies physical 300 kHz PWM excitation on PA8 (0.165V-2.805V), samples PA1 16-bit ADC1 with >=3.10V OVP cutoff, reports genuine DWT->CYCCNT measured_us (zero latency clamping) separately from uart_rtt_ms, uses standard control damping classification (zeta < 1.0 = Underdamped), and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever hardware is offline or incomplete. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json)."
+    "description": "NEOMA P-CAM v7.0.0 — 5-Node Parallel Analog HIL Cluster (5 parallel analog HIL substrates). Every request applies bounded physical excitation (0.165V-2.805V), samples a 16-bit analog measurement with over-voltage cutoff, reports the genuine on-chip cycle-counter measured_us (zero latency clamping) separately from uart_rtt_ms, uses standard control damping classification (zeta < 1.0 = Underdamped), and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever hardware is offline or incomplete. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json)."
   },
   "paths": {
     "/v1/battery/predict": {
@@ -91,8 +91,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.60us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 6.60us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -122,7 +122,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0066,
                   "hardware_seal_id": "SEAL-0051003C3434510C32333934-1EEB4DA41722E6B7F589DAA88C8AF50C7121C7CD9CE6F9A88A03C0E9DFC4F0E5",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-6F5B71EEC9C6625FE62AD5F6FD93ACAA",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-6F5B71EEC9C6625FE62AD5F6FD93ACAA",
                   "state_mode": 3,
                   "status": "hardware_active",
                   "telemetry": {
@@ -144,13 +144,13 @@
             "description": "Physical Boundary or Schema Violation"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -250,8 +250,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 7.40us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 7.40us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -281,7 +281,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0074,
                   "hardware_seal_id": "SEAL-0051003C-E9454D9987683D03FD1645168567EAB07D30606AFAD036FA2C2C5FC97BC7FC69",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-AC92601173C5FA66C38B17C458FB1B9F",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-AC92601173C5FA66C38B17C458FB1B9F",
                   "state_mode": 3,
                   "status": "hardware_active",
                   "telemetry": {
@@ -303,13 +303,13 @@
             "description": "Physical Boundary or Schema Violation"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -449,8 +449,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.20us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 6.20us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -469,7 +469,7 @@
                   "hardware_seal_id": "SEAL-0051003C-728F07DF5E5AE12FE97A26C9D109CB2422D0FA7C869C4BC2C85E56FDFADE40D8",
                   "human_approval_required": true,
                   "model_id": "frontier-reasoning-node",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-66C0FFC89E0DAC1A78585940C4835BCB",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-66C0FFC89E0DAC1A78585940C4835BCB",
                   "regulatory_alignment": [
                     "EU_AI_ACT_ART_9_12_14",
                     "NIST_AI_RMF_GOVERN",
@@ -487,7 +487,7 @@
                   },
                   "zero_data_retention": true,
                   "zero_prng_deterministic": true,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.20us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 6.20us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             },
@@ -497,13 +497,13 @@
             "description": "Empty body, missing required fields, or parameter out of bounds"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -710,8 +710,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 23.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 23.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -726,7 +726,7 @@
                   "hardware_seal_id": "SEAL-0051003C-FBBD7AB7EC252E627DF9A7D49F60E6D954ECE83D8BCF1EE8AF489A3D97CA75F3",
                   "magnetization": 0.0,
                   "num_spins": 4,
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-7D20BBBCF48A40B10109DB927A86B5B7",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-7D20BBBCF48A40B10109DB927A86B5B7",
                   "relaxation_sweeps": 64,
                   "spins": [
                     1,
@@ -751,7 +751,7 @@
                     "zeta": "dimensionless damping ratio"
                   },
                   "zeta": 1.1065,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 23.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 23.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             },
@@ -761,13 +761,13 @@
             "description": "Physical Boundary or Schema Violation"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -867,8 +867,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 12.90us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 12.90us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -898,7 +898,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0129,
                   "hardware_seal_id": "SEAL-0051003C-C1006034CBF171DA748243502F7DFB295FA883847AE4BC1249223EF2165089CE",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2CFC1F851F7E885836244E960165D44E",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-2CFC1F851F7E885836244E960165D44E",
                   "state_mode": 2,
                   "status": "hardware_active",
                   "telemetry": {
@@ -920,13 +920,13 @@
             "description": "Physical Boundary or Schema Violation"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -1026,8 +1026,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 10.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 10.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1057,7 +1057,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0102,
                   "hardware_seal_id": "SEAL-0051003C-48EF725DDC728597B2678A8297263DCAEF99C4C4509312C2C14B9BA18F358BC2",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-37BFA3D542D55667CD0707E9F26312DE",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-37BFA3D542D55667CD0707E9F26312DE",
                   "state_mode": 1,
                   "status": "hardware_active",
                   "telemetry": {
@@ -1079,13 +1079,13 @@
             "description": "Physical Boundary or Schema Violation"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -1185,8 +1185,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 9.80us measured silicon reflex -> Brain: Quant-Microstructure equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 9.80us measured silicon reflex -> Brain: Quant-Microstructure equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1216,7 +1216,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0098,
                   "hardware_seal_id": "SEAL-0051003C3434510C32333934-AA862542548D11D33C8A667BB18B08158AAD930D2B20639F1B3AB1ED8849FE77",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8655AF1A6526B5509139764A1593CEAD",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-8655AF1A6526B5509139764A1593CEAD",
                   "state_mode": 1,
                   "status": "hardware_active",
                   "telemetry": {
@@ -1238,13 +1238,13 @@
             "description": "Physical Boundary or Schema Violation"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -1261,7 +1261,7 @@
     },
     "/v1/robotics/predict": {
       "post": {
-        "description": "hardware-measured DWT->CYCCNT settling time (measured_us) robotic dynamic compliance and kinematic singularity damping co-processor (Domain 5). Damps impact shocks upon unexpected rigid contact and mitigates kinematic singularity instability by tuning impedance stiffness.",
+        "description": "hardware-measured on-chip cycle-counter settling time (measured_us) robotic dynamic compliance and kinematic singularity damping co-processor (Domain 5). Damps impact shocks upon unexpected rigid contact and mitigates kinematic singularity instability by tuning impedance stiffness.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1344,8 +1344,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 13.30us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 13.30us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1375,7 +1375,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0133,
                   "hardware_seal_id": "SEAL-0051003C-FC4E16678790E41CDA3F1C3FE9A6D2EB37DBA2F48E0BAF9DB8C30AE2D51695B2",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-84D8E277F57161B3A68369277C6C0C66",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-84D8E277F57161B3A68369277C6C0C66",
                   "state_mode": 2,
                   "status": "hardware_active",
                   "telemetry": {
@@ -1397,13 +1397,13 @@
             "description": "Physical Boundary or Schema Violation"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -1420,7 +1420,7 @@
     },
     "/v1/security/trust-gate": {
       "post": {
-        "description": "Patent Pending: Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Domain 9). Evaluates high-frequency physical wave propagation, zero-point voltage drift, and biometric/spatial context on analog P-CAM silicon. The physical equilibrium engine couples the wave vector with live silicon PUF entropy to evaluate structural stability (zeta). Based on physical divergence and liveness, it deterministically issues 'ALLOW' (trusted execution), 'SAFE_MODE' (restricted sandbox), or 'REVOKE_AND_BLOCK' (immediate quarantine), generating a verifiable dynamic PUF receipt (SEAL-PCAM003-COM3-*). All request fields are optional; empty JSON ({}), omitted fields, legacy scalar payloads, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
+        "description": "Patent Pending: Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Domain 9). Evaluates high-frequency physical wave propagation, zero-point voltage drift, and biometric/spatial context on analog P-CAM silicon. The physical equilibrium engine couples the wave vector with live silicon PUF entropy to evaluate structural stability (zeta). Based on physical divergence and liveness, it deterministically issues 'ALLOW' (trusted execution), 'SAFE_MODE' (restricted sandbox), or 'REVOKE_AND_BLOCK' (immediate quarantine), generating a verifiable dynamic PUF receipt (SEAL-PCAM-ENCLAVE-*). All request fields are optional; empty JSON ({}), omitted fields, legacy scalar payloads, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1524,7 +1524,7 @@
                     },
                     "puf_dynamic_seal": {
                       "description": "Real-time PUF cryptographic receipt issued for this transaction.",
-                      "example": "SEAL-PCAM003-COM3-...",
+                      "example": "SEAL-PCAM-ENCLAVE-...",
                       "type": "string"
                     },
                     "status": {
@@ -1548,8 +1548,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.20us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 6.20us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1569,7 +1569,7 @@
                   "homeostatic_gain": 1.052983,
                   "liveness_score": 0.99,
                   "patent_notice": "Protected by Wave-Response Medium Physical Fingerprint Trusted Execution Architecture (Patent Pending)",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-7754077589C135AFEA956AB3B5E9BE88",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-7754077589C135AFEA956AB3B5E9BE88",
                   "session_id": "sess-enclave-001",
                   "session_revoked": false,
                   "spatial_context": "default-enclave-zone",
@@ -1583,7 +1583,7 @@
                     "v_out_measured_v": 0.5607
                   },
                   "zero_point_drift": 0.021193,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 6.20us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 6.20us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             },
@@ -1593,13 +1593,13 @@
             "description": "Empty body, missing required fields, or parameter out of bounds"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -1701,7 +1701,7 @@
                     },
                     "puf_dynamic_seal": {
                       "description": "Real-time PUF cryptographic receipt.",
-                      "example": "SEAL-PCAM003-COM3-...",
+                      "example": "SEAL-PCAM-ENCLAVE-...",
                       "type": "string"
                     },
                     "zeta": {
@@ -1711,8 +1711,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 7.90us measured silicon reflex -> Brain: Universal-Equilibrium equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 7.90us measured silicon reflex -> Brain: Universal-Equilibrium equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
                   "type": "object"
@@ -1742,7 +1742,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0079,
                   "hardware_seal_id": "SEAL-0051003C-BBF6D107BC0E99DF0C97985DEC59239F5F385579E897D924D41E380CA3606D6B",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-F1FC3785F71A2D74793CD6174E0651E6",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-F1FC3785F71A2D74793CD6174E0651E6",
                   "state_mode": 3,
                   "status": "hardware_active",
                   "telemetry": {
@@ -1764,13 +1764,13 @@
             "description": "Physical Boundary or Schema Violation"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -1873,8 +1873,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 18.40us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
                 },
@@ -1891,7 +1891,7 @@
                   ],
                   "estimated_gpu_power_saved_pct": 83.17,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-7757D8B1919F4DCD9626DDCE6BA05D14",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-7757D8B1919F4DCD9626DDCE6BA05D14",
                   "seal_popw": "SEAL-POPW-0051003C-9302E4B786BA9FBA484BF48CD456DF79",
                   "silicon_reflex_ms": 0.0079,
                   "state_scalars": [
@@ -1912,7 +1912,7 @@
                   },
                   "thermal_stability_index": 0.9875,
                   "track": "PHYSICAL_INFRA",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 18.40us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -1931,13 +1931,13 @@
             "description": "Unauthorized access to Physical Infrastructure Track"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -2036,8 +2036,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 18.40us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
                 },
@@ -2054,7 +2054,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "frequency_damping_ms": 0.0079,
                   "grid_inertia_regime": "ANALOG_SYNCHRONOUS_EQUILIBRIUM",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-21B044D7337971ABC54B2484FC36CFFA",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-21B044D7337971ABC54B2484FC36CFFA",
                   "seal_popw": "SEAL-POPW-0051003C-3744E66E2AEA66E164182104EB47B072",
                   "silicon_reflex_ms": 0.0079,
                   "spin_load_balance_score": 0.9852,
@@ -2075,7 +2075,7 @@
                     "v_out_measured_v": 0.5569
                   },
                   "track": "PHYSICAL_INFRA",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 18.40us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 18.40us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -2094,13 +2094,13 @@
             "description": "Unauthorized access to Physical Infrastructure Track"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -2181,7 +2181,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0073,
                   "hardware_seal_id": "SEAL-0051003C3434510C32333934-5F87B38692CF784246659F5ED06D155951A0E3EA65A780402235E240F306649C",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-0EDD6ECF7753D2ADF647B36FF8D58495",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-0EDD6ECF7753D2ADF647B36FF8D58495",
                   "state_mode": 2,
                   "status": "hardware_active",
                   "telemetry": {
@@ -2212,13 +2212,13 @@
             "description": "Unauthorized direct access"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -2300,7 +2300,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0081,
                   "hardware_seal_id": "SEAL-0051003C-E77FD6B0A3F22A012233C62EA35589308E53D8D2886E0B22411F03BD8C68CD6C",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-9CDEBF7CAD3CA7B826CAC6A54CEFE559",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-9CDEBF7CAD3CA7B826CAC6A54CEFE559",
                   "state_mode": 3,
                   "status": "hardware_active",
                   "telemetry": {
@@ -2331,13 +2331,13 @@
             "description": "Unauthorized direct access"
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -2497,8 +2497,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 7.10us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 7.10us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
                 },
@@ -2516,7 +2516,7 @@
                   "hysteresis_energy_loss_pct": 4.35,
                   "load_ratio": 0.72,
                   "operating_temp_c": 44.5,
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-E82A68D01E24573FC960501C79E03DAF",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-E82A68D01E24573FC960501C79E03DAF",
                   "recommended_damping_gain": 0.48,
                   "seal_popw": "SEAL-POPW-0051003C-2A95E00DFE7ECDB8EB5CDCFD3FD70C0F",
                   "status": "hardware_active",
@@ -2540,19 +2540,19 @@
                   },
                   "zero_prng_deterministic": true,
                   "zeta": 0.983,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 7.10us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 7.10us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -2719,8 +2719,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 28.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 28.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
                 },
@@ -2789,7 +2789,7 @@
                     "damping_zeta_min": 0.6,
                     "stiffness_retention_min_pct": 70.0
                   },
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2992C24A98AC5E67EAC3CCD96C740682",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-2992C24A98AC5E67EAC3CCD96C740682",
                   "recommended_replacement_point": "Month 25.8 (12551 operating hours) — Schedule preventive gearbox/bearing overhaul before stiffness reaches 70% physical limit",
                   "rul_months": 30.32,
                   "seal_popw": "SEAL-POPW-0051003C-CA2B92B8E4E7CE06C6CBCB8BED22F844",
@@ -2811,19 +2811,19 @@
                   },
                   "zero_prng_deterministic": true,
                   "zeta": 0.9832,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 28.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 28.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false
@@ -2959,8 +2959,8 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 23.80us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 23.80us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
                 },
@@ -2971,7 +2971,7 @@
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
                   "hardware_reflex_ms": 0.0238,
                   "hardware_seal_id": "SEAL-0051003C3434510C32333934-DD11823AB47A10BC2BECD8AEC306959E863AC762DFEFA367127AE65590A99311",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-9EAD28144225B8264BB6272C51686740",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-9EAD28144225B8264BB6272C51686740",
                   "scenario_matrix": [
                     {
                       "age_months": 0,
@@ -3064,19 +3064,19 @@
                   },
                   "zero_prng_deterministic": true,
                   "zeta": 0.9788,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x1f) 23.80us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x1f) 23.80us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
           },
           "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
             "content": {
               "application/json": {
                 "example": {
                   "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
                   "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "ok_mask": "0x00",
                   "expected_mask": "0x1f",
                   "hardware_connected": false

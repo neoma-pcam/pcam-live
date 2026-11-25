@@ -49,7 +49,7 @@ The server exposes 5 specialized production MCP tools designed for autonomous ag
 
 ### 1. `solve_nonlinear_equilibrium`
 - **Domains Covered:** All 10 Official Physical Domains (Domain 1: Universal-Equilibrium, Domain 2: Quant-Microstructure, Domain 3: Battery-Energetics, Domain 4: Pharma-Bioreactor, Domain 5: Robotic-Compliance, Domain 6: Mobility-Dynamics, Domain 7: Precision-Chemistry, Domain 8: Ising-64Spin-Hamiltonian, Domain 9: Physical-Trust-Security, Domain 10: AI-Governance-Compliance)
-- **Description:** Solves stiff non-linear physical equilibrium in `<0.02 ms` on analog silicon, returning damping ratio ($\zeta$), control intensity, hardware reflex latency, and cryptographic PUF dynamic receipt (`SEAL-PCAM003-COM3-*`).
+- **Description:** Solves stiff non-linear physical equilibrium in `<0.02 ms` on analog silicon, returning damping ratio ($\zeta$), control intensity, hardware reflex latency, and cryptographic PUF dynamic receipt (`SEAL-PCAM-ENCLAVE-*`).
 - **Billing Event:** `pcam-equilibrium-solve` ($0.02 / call)
 - **Input Parameters:**
   - `flux_potential_v` (`float`, required): Driving field potential or disturbance magnitude (e.g. `0.55`).
@@ -87,14 +87,14 @@ The server exposes 5 specialized production MCP tools designed for autonomous ag
 
 ### 3. `verify_silicon_seal`
 - **Type:** Free Provenance Audit Tool (Zero Cost)
-- **Description:** Verifies whether an execution receipt carries a genuine NEOMA P-CAM Silicon Root-of-Trust PUF seal (`SEAL-PCAM003-COM3-*`, Hardware UID `0051003C3434510C32333934`).
+- **Description:** Verifies whether an execution receipt carries a genuine NEOMA P-CAM Silicon Root-of-Trust PUF seal (`SEAL-PCAM-ENCLAVE-*`, Hardware UID `0051003C3434510C32333934`).
 - **Billing Event:** None (Free)
 - **Input Parameters:**
   - `puf_dynamic_seal` (`string`, required): PUF dynamic seal string returned by any P-CAM tool call.
 - **Example Call:**
   ```json
   {
-    "puf_dynamic_seal": "SEAL-PCAM003-COM3-02A25B2424B5A10E3D4EE84C2483A1E0"
+    "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-02A25B2424B5A10E3D4EE84C2483A1E0"
   }
   ```
 
@@ -151,7 +151,7 @@ This Actor uses the [Apify Pay Per Event (PPE)](https://docs.apify.com/platform/
 
 | Event Name | Title | Unit Price (USD) | Verification Guarantee |
 |---|---|:---:|---|
-| `pcam-equilibrium-solve` | P-CAM 10-Domain Physical Equilibrium Solve | **$0.02** | Hardware PUF `SEAL-PCAM003-COM3-*` receipt |
+| `pcam-equilibrium-solve` | P-CAM 10-Domain Physical Equilibrium Solve | **$0.02** | Hardware PUF `SEAL-PCAM-ENCLAVE-*` receipt |
 | `pcam-ising-solve` | P-CAM 64-Spin Ising Optimization Solve | **$0.05** | Native 64-spin silicon ground-state relaxation |
 | `pcam-trust-gate-evaluate` | P-CAM Wave Fingerprint Physical Trust Gate | **$0.03** | Wave physical medium gate & dynamic signature |
 | `pcam-governance-audit` | P-CAM AI Governance & EU AI Act Audit Gate | **$0.04** | Hardware-anchored `SEAL-GOV-CH17-*` certificate |

@@ -12,7 +12,7 @@ jobs:
   verify-silicon-enclave:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe NEOMA P-CAM 003 Live Enclave
+      - name: Probe NEOMA P-CAM Live Enclave
         env:
           NEOMA_UPTIME_KEY: ${{ secrets.NEOMA_UPTIME_KEY }}
         run: |

@@ -13,11 +13,11 @@
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-475569?style=for-the-badge)](https://doi.org/10.5281/zenodo.23644655)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE) [![Enclave Health](https://github.com/neoma-pcam/pcam-live/actions/workflows/pcam_uptime_status.yml/badge.svg)](https://github.com/neoma-pcam/pcam-live/actions/workflows/pcam_uptime_status.yml) [![NASA B0005 Verified](https://img.shields.io/badge/NASA_PCoE_B0005-168_Cycles_Verified-00C853?style=for-the-badge)](benchmarks/nasa_b0005_live_silicon_report.csv) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/neoma-pcam/pcam-live/blob/main/notebooks/NEOMA_PCAM_Live_Silicon_Quickstart.ipynb)
 
-> **⚡ 100% Zero-PRNG Hardware Reflex Solver:** We have permanently eradicated pseudo-random number generators (PRNG, `random`, `np.random`) from our entire system. P-CAM relies exclusively on **Deterministic Modular Algebra** and pure silicon telemetry from the P-CAM 003 hardware accelerator.
+> **⚡ 100% Zero-PRNG Hardware Reflex Solver:** We have permanently eradicated pseudo-random number generators (PRNG, `random`, `np.random`) from our entire system. P-CAM relies exclusively on **Deterministic Modular Algebra** and pure silicon telemetry from the P-CAM hardware accelerator.
 
 ```text
 ================================================================================
-[P-CAM 003 SILICON TELEMETRY] BAUD: 921600 | LINK: ACTIVE | 50Hz STREAM
+[P-CAM SILICON TELEMETRY] BAUD: 921600 | LINK: ACTIVE | 50Hz STREAM
 ================================================================================
  V_OUT   : 0.5504 V                  CYCLE (GEN) : 82920115
  ENTROPY : 0.0013 ENT                LATENCY     : 0.0162 ms (16.2 µs)
@@ -97,7 +97,7 @@ For cloud LLM inference clusters and HPC workloads, NEOMA P-CAM operates as an i
 <!-- PCAM-NASA-BENCH-START -->
 ## 🔋 Public Ground-Truth Benchmark: NASA PCoE Li-Ion Cell B0005 (All 168 Cycles)
 
-With **zero hardcoded arrays, zero PRNGs, and zero simulation equations**, we streamed all **168 consecutive discharge cycles** from the unmodified NASA Ames Prognostics Data Repository (`B0005.mat`, SHA-256: `0eae4585...`) directly through the live P-CAM 003 analog silicon enclave (`/v1/battery-energetics`) from healthy baseline (`Cycle 1`, `1.8565 Ah`, `92.82%` SOH) past the 30% EOL fade threshold (`Cycle 168`, `1.3251 Ah`, `66.25%` SOH):
+With **zero hardcoded arrays, zero PRNGs, and zero simulation equations**, we streamed all **168 consecutive discharge cycles** from the unmodified NASA Ames Prognostics Data Repository (`B0005.mat`, SHA-256: `0eae4585...`) directly through the live P-CAM analog silicon enclave (`/v1/battery-energetics`) from healthy baseline (`Cycle 1`, `1.8565 Ah`, `92.82%` SOH) past the 30% EOL fade threshold (`Cycle 168`, `1.3251 Ah`, `66.25%` SOH):
 
 | Empirical Audit Metric (NASA PCoE Cell B0005) | Measured Value Across All 168 Cycles | Verification & Provenance |
 | :--- | :--- | :--- |
@@ -135,7 +135,7 @@ NEOMA P-CAM is delivered strictly as a **cloud-server-supported physical co-proc
                                        │ Internal Serial Bus (Isolated)
                                        ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ NEOMA CLOUD SILICON ENCLAVE (Multi-Board P-CAM 003 USB Cluster)             │
+│ NEOMA CLOUD SILICON ENCLAVE (Multi-Board P-CAM USB Cluster)             │
 │  • NO Flash / SSD / Non-Volatile Memory on the analog silicon substrate     │
 │  • Charge dissipates in < 0.02 ms -> physical state resets immediately      │
 │  • Scales linearly via industrial powered USB hubs (< 5% host CPU, mW-class)│
@@ -148,8 +148,8 @@ NEOMA P-CAM is delivered strictly as a **cloud-server-supported physical co-proc
 1. **Frictionless Drop-In Connection (Zero Client Hardware):** Clients never buy, wire, or maintain physical boards in their server racks. Existing GPU clusters, cloud backends, and control loops connect via standard HTTPS REST calls or a 10-line middleware wrapper.
 2. **Client-Side Boundary De-Identification & 0ms Fail-Safe Bypass:** Raw business logic, model weights, and sensitive telemetry never leave client premises—only **4 dimensionless boundary scalars** (`flux_potential_v`, `gradient_velocity`, `gradient_acceleration`, `active_strain`) cross the network. If connectivity degrades, the client middleware bypasses immediately (`0 ms`) to local control without downtime.
 3. **End-to-End Stateless Pass-Through (Zero Data Accumulation):** Neither the client middleware wrapper nor the NEOMA cloud gateway logs, stores, aggregates, or retains request payloads. Client traffic is never accumulated into a data lake or used to train models.
-4. **Hardware-Level Root Blocking of Information Leakage:** The room-temperature P-CAM 003 analog silicon substrate contains **no non-volatile storage or persistent memory bus**—physical charge dissipates immediately into equilibrium (`zeta`, `control_intensity`) and resets, making cross-tenant leakage or data extraction physically impossible. A single-use SHA-256 receipt (`SEAL-PoPW`) is returned so clients keep full compliance auditability on their own side.
-5. **Demand-Driven Multi-Board Scale-Out:** Within NEOMA's central cloud enclave, multi-board P-CAM 003 clusters expand horizontally via externally powered industrial USB hubs behind a single load-balanced gateway—scaling throughput linearly on demand without megawatt-scale power or liquid-cooling infrastructure.
+4. **Hardware-Level Root Blocking of Information Leakage:** The room-temperature P-CAM analog silicon substrate contains **no non-volatile storage or persistent memory bus**—physical charge dissipates immediately into equilibrium (`zeta`, `control_intensity`) and resets, making cross-tenant leakage or data extraction physically impossible. A single-use SHA-256 receipt (`SEAL-PoPW`) is returned so clients keep full compliance auditability on their own side.
+5. **Demand-Driven Multi-Board Scale-Out:** Within NEOMA's central cloud enclave, multi-board P-CAM clusters expand horizontally via externally powered industrial USB hubs behind a single load-balanced gateway—scaling throughput linearly on demand without megawatt-scale power or liquid-cooling infrastructure.
 6. **Client-Side Packet Verifiability & Volatile-Only State:** Engineers can inspect our open-source client wrappers (`examples/llm_middleware_offload.py`, `pcam_objective_audit.py`) or run a local packet sniffer (`tcpdump` / Wireshark) at their firewall boundary to independently verify that zero raw tensors, prompts, or PII ever leave their network. Any transient `Temporal Buffer` referenced in telemetry exists solely as an ephemeral, volatile analog derivative window that resets immediately without disk persistence.
 
 - 🛡️ **Official Security Policy & Self-Audit Tools:** See [`SECURITY.md`](SECURITY.md) and run [`examples/verify_zero_leak_packet.py`](examples/verify_zero_leak_packet.py) inside your firewall to verify **0-byte proprietary data egress**.
@@ -160,7 +160,7 @@ NEOMA P-CAM is delivered strictly as a **cloud-server-supported physical co-proc
 <!-- PCAM-BOUNDARY-START -->
 ## 🧭 1.2. Operational Boundaries: Shared Cloud-Only Platform & Zero-Retention Security
 
-All P-CAM 003 analog silicon nodes remain **permanently inside NEOMA's central cloud enclave as a shared, open-access platform for everyone**—never shipped on-premise and never locked to a single exclusive tenant. Security and cross-tenant isolation are enforced at the physical boundary (4 dimensionless scalars + zero non-volatile memory + `< 0.02 ms` analog charge reset), allowing all users to share the same silicon infrastructure safely:
+All P-CAM analog silicon nodes remain **permanently inside NEOMA's central cloud enclave as a shared, open-access platform for everyone**—never shipped on-premise and never locked to a single exclusive tenant. Security and cross-tenant isolation are enforced at the physical boundary (4 dimensionless scalars + zero non-volatile memory + `< 0.02 ms` analog charge reset), allowing all users to share the same silicon infrastructure safely:
 
 | Cloud Platform Tier | Typical Control / Compute Cadence | Recommended Use Cases | Not Intended For |
 | :--- | :--- | :--- | :--- |
@@ -256,7 +256,7 @@ for sc in scenarios:
 4. **Silicon Root-of-Trust Cryptographic Proof:** Live hardware UID (`0051003C`), cumulative silicon clock cycles (`1,610,551`), physical entropy (`0.0015 ENT`), and substrate voltage (`0.5518 V`) are immutably signed into a single-use SHA-256 seal (`SEAL-0051003C-7DFB...`).
 ## 🛡️ 3. Zero-Trust Client-Side Hardware Attestation Protocol
 
-**Do not trust server logs or promotional benchmarks.** This client-side verification protocol connects directly to the P-CAM 003 silicon enclave, executing independent verification of the Round-Trip Time (RTT), physical damping ratio ($0.1 \le \zeta \le 2.0$), and immutable SEAL tokens.
+**Do not trust server logs or promotional benchmarks.** This client-side verification protocol connects directly to the P-CAM silicon enclave, executing independent verification of the Round-Trip Time (RTT), physical damping ratio ($0.1 \le \zeta \le 2.0$), and immutable SEAL tokens.
 
 <details open>
 <summary><b>📄 [View Source] pcam_objective_audit.py (Client-side verifier implementation)</b></summary>
@@ -280,7 +280,7 @@ EXPECTED_SILICON_UID = "0051003C3434510C32333934"
 
 def run_hardware_attestation(seed: int, iterations: int = 10):
     print("=" * 72)
-    print(f"[*] Initiating NEOMA P-CAM 003 Objective Client-Side Audit")
+    print(f"[*] Initiating NEOMA P-CAM Objective Client-Side Audit")
     print(f"[*] Target Enclave : {API_GATEWAY}")
     print(f"[*] Expected UID    : {EXPECTED_SILICON_UID}")
     print(f"[*] Audit Seed      : {seed}")

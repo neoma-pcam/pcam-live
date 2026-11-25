@@ -3,7 +3,7 @@
   "info": {
     "title": "NEOMA Bio-Life Science v7.0.0 — 23-Domain 5-Node Parallel Analog HIL API",
     "version": "7.0.0",
-    "description": "NEOMA Bio-Life Science v7.0.0 — 23 Non-Clinical R&D Domains running on the 5-Node Parallel Analog HIL Cluster (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid, PA8 300kHz PWM -> PA1 16-bit ADC1_INP17, DWT->CYCCNT measured_us, ZERO CPU substitution, ZERO PRNG, Fail-Closed HTTP 503). Strictly ZERO_PII_SCALAR_ONLY. Each domain request is measured by exactly one node, chosen round-robin among the nodes alive in the last cluster ping (`routed_node`, `target_channel`, `telemetry.active_nodes = 1`).\n\n### Language-Model (LLM) Grounding & 12Q\nP-CAM is not a language model. It gives LLMs and AI agents a source of physically measured facts.\n\n- **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP, tools `solve_nonlinear_equilibrium`, `solve_ising_optimization`) or the REST domain routes. Every answer is a live hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`) bound to a hardware seal, so a model can cite measured values instead of generating them.\n- **Hallucination control:** physical statements are taken from these measured, sealed fields. When the hardware cannot measure, the gateway returns HTTP 503 instead of a fabricated value, so an agent never receives invented physics. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.\n- **12Q (Q12 fixed-point embodiment encoding):** measured values are encoded as four 16-bit Q12 registers (value x 4096): `VOUT` (measured PA1 voltage from `adc_raw_16bit`), `CTRL` (`control_intensity`), `SETTLE` (`measured_us` / 2000 us excitation window) and `ENT` (`entropy_ent`). The register vector is injected into the LLM context as the model's embodied state. Reference client: `pcam_live_q12.py` in the pcam-live repository. Resolution: 1 Q12 count = 244 uV for VOUT. 12Q runs on the client; it has no separate REST route.",
+    "description": "NEOMA Bio-Life Science v7.0.0 — 23 Non-Clinical R&D Domains running on the 5-Node Parallel Analog HIL Cluster (5 parallel analog HIL substrates). Strictly ZERO_PII_SCALAR_ONLY. Each domain request is measured by exactly one node, chosen round-robin among the nodes alive in the last cluster ping (`routed_node`, `target_channel`, `telemetry.active_nodes = 1`).\n\n### Language-Model (LLM) Grounding\nP-CAM is not a language model. It gives LLMs and AI agents a source of physically measured facts.\n- **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP) or the REST domain routes; every answer is a live, sealed hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`), so a model can cite measured values instead of generating them.\n- **Hallucination control:** when the hardware cannot measure, the gateway returns `HTTP 503` instead of a fabricated value. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.\n- **Embodied state (Brain-Spine):** every successful `/v1/*` POST response carries `cognitive_synthesis`, a one-line log of the measured Spine state handed to the client-side embodied language model (Brain). The gateway itself runs no language model.",
     "contact": {
       "name": "NEOMA Bio-Life Science R&D Team",
       "email": "engineering@neoma-pcam.com",
@@ -53,7 +53,7 @@
           "Clinical, Rehab & Cryo"
         ],
         "summary": "B1 | Neuromuscular Rehabilitation",
-        "description": "hardware-measured DWT->CYCCNT settling time (measured_us) neuromuscular tremor damping & involuntary mechanical compliance stabilizer for robotic prosthetics and rehabilitation exoskeletons. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "description": "hardware-measured on-chip cycle-counter settling time (measured_us) neuromuscular tremor damping & involuntary mechanical compliance stabilizer for robotic prosthetics and rehabilitation exoskeletons. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "rehab_homeostasis",
         "requestBody": {
           "required": false,
@@ -114,14 +114,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Rehab-Homeostasis",
@@ -134,7 +134,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -145,7 +145,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -156,7 +156,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -167,7 +167,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -178,7 +178,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -189,7 +189,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -209,7 +209,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Rehab-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Rehab-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -310,14 +310,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Physiological-Twin",
@@ -330,7 +330,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -341,7 +341,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -352,7 +352,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -363,7 +363,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -374,7 +374,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -385,7 +385,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -405,7 +405,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Physiological-Twin equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Physiological-Twin equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -506,14 +506,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Prognostic-Synthesis",
@@ -526,7 +526,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -537,7 +537,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -548,7 +548,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -559,7 +559,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -570,7 +570,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -581,7 +581,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -601,7 +601,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Prognostic-Synthesis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Prognostic-Synthesis equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -684,14 +684,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Pharma-Bioreactor",
@@ -704,7 +704,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -715,7 +715,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -726,7 +726,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -737,7 +737,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -748,7 +748,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -759,7 +759,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -777,7 +777,7 @@
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -871,14 +871,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Precision-Chemistry",
@@ -891,7 +891,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -902,7 +902,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -913,7 +913,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -924,7 +924,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -935,7 +935,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -946,7 +946,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -964,7 +964,7 @@
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
                   "zeta": 0.05,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -1076,14 +1076,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "StemCell-Isothermal",
@@ -1096,7 +1096,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -1107,7 +1107,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -1118,7 +1118,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -1129,7 +1129,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -1140,7 +1140,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -1151,7 +1151,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -1171,7 +1171,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: StemCell-Isothermal equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: StemCell-Isothermal equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -1272,14 +1272,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Cryo-Homeostasis",
@@ -1292,7 +1292,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -1303,7 +1303,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -1314,7 +1314,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -1325,7 +1325,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -1336,7 +1336,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -1347,7 +1347,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -1367,7 +1367,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Cryo-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Cryo-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -1468,14 +1468,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "AgTech-Seed-Thermal",
@@ -1488,7 +1488,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -1499,7 +1499,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -1510,7 +1510,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -1521,7 +1521,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -1532,7 +1532,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -1543,7 +1543,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -1563,7 +1563,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: AgTech-Seed-Thermal equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: AgTech-Seed-Thermal equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -1652,14 +1652,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Molecular-Docking-Ising",
@@ -1672,7 +1672,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -1683,7 +1683,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -1694,7 +1694,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -1705,7 +1705,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -1716,7 +1716,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -1727,7 +1727,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -1747,7 +1747,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Molecular-Docking-Ising equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Molecular-Docking-Ising equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -1836,14 +1836,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "LNP-Formulation-Homeostasis",
@@ -1856,7 +1856,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -1867,7 +1867,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -1878,7 +1878,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -1889,7 +1889,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -1900,7 +1900,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -1911,7 +1911,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -1931,7 +1931,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: LNP-Formulation-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: LNP-Formulation-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -2020,14 +2020,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Microfluidic-PKPD-Twin",
@@ -2040,7 +2040,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -2051,7 +2051,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -2062,7 +2062,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -2073,7 +2073,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -2084,7 +2084,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -2095,7 +2095,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -2115,7 +2115,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Microfluidic-PKPD-Twin equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Microfluidic-PKPD-Twin equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -2204,14 +2204,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Lyophilization-Stability",
@@ -2224,7 +2224,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -2235,7 +2235,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -2246,7 +2246,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -2257,7 +2257,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -2268,7 +2268,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -2279,7 +2279,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -2299,7 +2299,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Lyophilization-Stability equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Lyophilization-Stability equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -2388,14 +2388,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Neuro-Modulation-Sync",
@@ -2408,7 +2408,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -2419,7 +2419,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -2430,7 +2430,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -2441,7 +2441,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -2452,7 +2452,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -2463,7 +2463,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -2483,7 +2483,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Neuro-Modulation-Sync equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Neuro-Modulation-Sync equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -2572,14 +2572,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Genomic-CRISPR-Ising",
@@ -2592,7 +2592,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -2603,7 +2603,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -2614,7 +2614,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -2625,7 +2625,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -2636,7 +2636,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -2647,7 +2647,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -2667,7 +2667,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Genomic-CRISPR-Ising equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Genomic-CRISPR-Ising equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -2756,14 +2756,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Downstream-TFF-Filtration",
@@ -2776,7 +2776,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -2787,7 +2787,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -2798,7 +2798,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -2809,7 +2809,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -2820,7 +2820,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -2831,7 +2831,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -2851,7 +2851,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Downstream-TFF-Filtration equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Downstream-TFF-Filtration equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -2940,14 +2940,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Bioprinting-Scaffold-Rheology",
@@ -2960,7 +2960,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -2971,7 +2971,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -2982,7 +2982,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -2993,7 +2993,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -3004,7 +3004,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -3015,7 +3015,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -3035,7 +3035,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Bioprinting-Scaffold-Rheology equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Bioprinting-Scaffold-Rheology equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -3124,14 +3124,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Cosmetic-Emulsion-Stability",
@@ -3144,7 +3144,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -3155,7 +3155,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -3166,7 +3166,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -3177,7 +3177,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -3188,7 +3188,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -3199,7 +3199,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -3219,7 +3219,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Cosmetic-Emulsion-Stability equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Cosmetic-Emulsion-Stability equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -3308,14 +3308,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Transdermal-Delivery-Twin",
@@ -3328,7 +3328,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -3339,7 +3339,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -3350,7 +3350,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -3361,7 +3361,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -3372,7 +3372,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -3383,7 +3383,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -3403,7 +3403,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Transdermal-Delivery-Twin equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Transdermal-Delivery-Twin equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -3492,14 +3492,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Fermentation-Yeast-Homeostasis",
@@ -3512,7 +3512,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -3523,7 +3523,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -3534,7 +3534,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -3545,7 +3545,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -3556,7 +3556,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -3567,7 +3567,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -3587,7 +3587,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Fermentation-Yeast-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Fermentation-Yeast-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -3676,14 +3676,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Enzyme-Kinetics-Ising",
@@ -3696,7 +3696,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -3707,7 +3707,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -3718,7 +3718,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -3729,7 +3729,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -3740,7 +3740,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -3751,7 +3751,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -3771,7 +3771,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Enzyme-Kinetics-Ising equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Enzyme-Kinetics-Ising equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -3860,14 +3860,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Food-Rheology-Encapsulation",
@@ -3880,7 +3880,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -3891,7 +3891,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -3902,7 +3902,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -3913,7 +3913,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -3924,7 +3924,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -3935,7 +3935,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -3955,7 +3955,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Food-Rheology-Encapsulation equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Food-Rheology-Encapsulation equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -4044,14 +4044,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Sports-Biomechanics-Prognostics",
@@ -4064,7 +4064,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -4075,7 +4075,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -4086,7 +4086,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -4097,7 +4097,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -4108,7 +4108,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -4119,7 +4119,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -4139,7 +4139,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Sports-Biomechanics-Prognostics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Sports-Biomechanics-Prognostics equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -4228,14 +4228,14 @@
         },
         "responses": {
           "200": {
-            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
+            "description": "Live hardware measurement (example captured from the live board).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
                   "control_intensity": 0.0,
                   "damping_regime": "Underdamped",
                   "domain": "Equine-Lameness-Diagnostics",
@@ -4248,7 +4248,7 @@
                   "nodes": [
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "bus_slot": "HIL_NODE_1",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 0,
@@ -4259,7 +4259,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "bus_slot": "HIL_NODE_2",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 1,
@@ -4270,7 +4270,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "bus_slot": "HIL_NODE_3",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 2,
@@ -4281,7 +4281,7 @@
                     },
                     {
                       "adc_raw_16bit": 0,
-                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "bus_slot": "HIL_NODE_4",
                       "entropy_ent": 0.0,
                       "measured_us": 0.0,
                       "node_index": 3,
@@ -4292,7 +4292,7 @@
                     },
                     {
                       "adc_raw_16bit": 1,
-                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
                       "measured_us": 200.2,
                       "node_index": 4,
@@ -4303,7 +4303,7 @@
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
                   "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
                   "status": "hardware_measured_5node_hil",
                   "telemetry": {
@@ -4323,7 +4323,7 @@
                   "zeta": 0.05,
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Equine-Lameness-Diagnostics equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Equine-Lameness-Diagnostics equilibrium state handed to embodied LM (Zero-PRNG)"
                 }
               }
             }
@@ -4376,7 +4376,7 @@
                 },
                 "example": {
                   "hardware_connected": true,
-                  "port": "COM3",
+                  "port": "HIL_LINK",
                   "last_ok_mask": 16,
                   "hardware_uid": "3c0051000c51343434393332",
                   "last_mean_v_out_v": 0.0,
@@ -4506,7 +4506,7 @@
       },
       "HilDomainResponse": {
         "type": "object",
-        "description": "Response of every scalar/domain endpoint (one gateway handler, execute_hil_domain). All values come from the live MR003 measurement; nothing is simulated.",
+        "description": "Response of every scalar/domain endpoint (one gateway domain handler). All values come from the live hardware measurement; nothing is simulated.",
         "required": [
           "status",
           "domain",
@@ -4571,7 +4571,7 @@
           },
           "ok_mask": {
             "type": "string",
-            "description": "hex bitmask of nodes that measured (bit0..3 workers #1..#4, bit4 MR003 worker #5)"
+            "description": "hex bitmask of nodes that measured (bit0..3 workers #1..#4, bit4 node #5)"
           },
           "nodes": {
             "type": "array",
@@ -4604,8 +4604,8 @@
           },
           "cognitive_synthesis": {
             "type": "string",
-            "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM 003 analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state (e.g. pcam_live_q12.py -> Q12 registers). The gateway itself runs no language model. Existing keys are unchanged.",
-            "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM 003 (mask 0x10) 200.20us measured silicon reflex -> Brain: Rehab-Homeostasis equilibrium state handed to embodied LM (Q12, Zero-PRNG)"
+            "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+            "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Rehab-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
           }
         }
       },

@@ -9,7 +9,7 @@ Methodology:
   2. Iterates chronologically over ALL 168 actual discharge cycles (no cherry-picking).
   3. Computes pure SI finite-difference boundary derivatives from the final 3 measured
      sensor ticks prior to the 2.7V discharge cutoff (zero arbitrary scaling constants).
-  4. Streams each cycle's 4 dimensionless scalars to the live P-CAM 003 analog silicon
+  4. Streams each cycle's 4 dimensionless scalars to the live P-CAM analog silicon
      enclave and logs raw hardware telemetry + SEAL-PoPW receipts to CSV.
 """
 
@@ -130,7 +130,7 @@ def extract_all_discharge_cycles(mat_path: str) -> list[dict]:
 
 
 def select_enclave_endpoint() -> tuple[str, dict]:
-    """Resolves active P-CAM 003 hardware endpoint (RapidAPI key or direct enclave)."""
+    """Resolves active P-CAM hardware endpoint (RapidAPI key or direct enclave)."""
     rapidapi_key = os.getenv("PCAM_RAPIDAPI_KEY", "").strip()
     probe_payload = {
         "flux_potential_v": 1.50,
@@ -168,7 +168,7 @@ def select_enclave_endpoint() -> tuple[str, dict]:
         except Exception:
             continue
 
-    raise RuntimeError("No reachable P-CAM 003 silicon enclave endpoint found.")
+    raise RuntimeError("No reachable P-CAM silicon enclave endpoint found.")
 
 
 def run_benchmark(mat_path: str | None, out_csv: str, cache_dir: str):
@@ -177,7 +177,7 @@ def run_benchmark(mat_path: str | None, out_csv: str, cache_dir: str):
     url, headers = select_enclave_endpoint()
 
     print("=" * 112)
-    print("[*] NEOMA P-CAM 003 LIVE SILICON BENCHMARK — NASA AMES PCoE CELL B0005 (ALL DISCHARGE CYCLES)")
+    print("[*] NEOMA P-CAM LIVE SILICON BENCHMARK — NASA AMES PCoE CELL B0005 (ALL DISCHARGE CYCLES)")
     print(f"[*] Source File   : {resolved_mat}")
     print(f"[*] Source SHA256 : {mat_sha256}")
     print(f"[*] Total Cycles  : {len(records)} actual discharge cycles (100% Zero-PRNG, zero hardcoded arrays)")

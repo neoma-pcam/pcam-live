@@ -2,7 +2,7 @@
   "mcpServers": {
     "neoma-pcam": {
       "url": "https://api.neoma-pcam.com/mcp",
-      "description": "NEOMA P-CAM v7.0.0 — 5-Node Parallel Analog HIL Cluster (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid, PA8 300kHz PWM -> PA1 16-bit ADC, Fail-Closed HTTP 503)",
+      "description": "NEOMA P-CAM v7.0.0 — 5-Node Parallel Analog HIL Cluster (5 parallel analog HIL substrates)",
       "headers": {
         "x-neoma-api-key": "<YOUR_NEOMA_API_KEY>"
       }

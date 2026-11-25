@@ -5,7 +5,7 @@
 ## 1. Executive Summary
 Traditional computational biology software packages (ViennaRNA `RNAfold`, RNAstructure) compute minimum free energy (MFE) secondary structures via dynamic programming ($O(N^3)$ algorithmic loop), requiring 10 to 50 milliseconds of CPU execution time for moderate sequences.
 
-NEOMA P-CAM reformulates Turner thermodynamic base-pairing and nearest-neighbor stacking rules into an interacting 64-Spin Ising Hamiltonian. By injecting the interaction potential into the P-CAM 003 silicon enclave, the system resolves ground-state thermodynamic equilibrium ($\Delta G = -118.70\text{ kcal/mol}$) within **0.0061 ms (6.1 µs)** via room-temperature analog charge dissipation.
+NEOMA P-CAM reformulates Turner thermodynamic base-pairing and nearest-neighbor stacking rules into an interacting 64-Spin Ising Hamiltonian. By injecting the interaction potential into the P-CAM silicon enclave, the system resolves ground-state thermodynamic equilibrium ($\Delta G = -118.70\text{ kcal/mol}$) within **0.0061 ms (6.1 µs)** via room-temperature analog charge dissipation.
 
 ---
 
@@ -15,7 +15,7 @@ NEOMA P-CAM reformulates Turner thermodynamic base-pairing and nearest-neighbor 
 * **Sequence (5' -> 3'):**
   `GCGGAUUUAGCUCAGUUGGGAGAGCGCCAGACUGAAGAUCUGGAGGUCCUGUGUUCGAUCCACA`
 * **Coupling Edges ($J_{ij}$):** 739 active interaction edges (Watson-Crick, G-U Wobble, Stacking Bonuses, Steric Clash)
-* **Hardware Target:** NEOMA P-CAM 003 Silicon Enclave (Hardware UID: `0051003C3434510C32333934`)
+* **Hardware Target:** NEOMA P-CAM Silicon Enclave (Hardware UID: `0051003C3434510C32333934`)
 
 ---
 

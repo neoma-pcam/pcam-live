@@ -1,6 +1,6 @@
 # NEOMA P-CAM: 5-Node Parallel Analog HIL Cluster & Ising MCP Server (v7.0.0)
 
-> Hardware-in-the-Loop (HIL) 5-Node Parallel Analog Silicon Cluster (`4x STM32H743 SPI1 CH0~CH3` + `1x STM32H743 SPI2 CH17 Hybrid Interface/Worker` behind an `STM32G070 MR004` Hub & `ESP32-S3` COM3 Bridge) exposed via Model Context Protocol (MCP) over `Streamable HTTP`. Every API call injects physical 300 kHz PWM excitation on `PA8` (`0.165 V – 2.805 V`, `>= 3.10 V` OVP cutoff), directly samples equilibrium voltage and fluctuation entropy on `PA1` (`ADC1 16-bit`), and reports genuine hardware-timed `DWT->CYCCNT` (480 MHz, 2.083 ns/tick) settling time (`measured_us`) separately from serial round-trip time (`uart_rtt_ms`). Strictly Fail-Closed (`HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`) whenever hardware measurement is unavailable—zero CPU substitution and zero latency floor clamping.
+> Hardware-in-the-Loop (HIL) 5-Node Parallel Analog Silicon Cluster (5 parallel analog HIL substrates behind a deterministic hardware router) exposed via Model Context Protocol (MCP) over `Streamable HTTP`. Every API call applies bounded physical excitation (`0.165 V – 2.805 V`, over-voltage cutoff), samples the equilibrium voltage and fluctuation entropy with a 16-bit analog measurement, and reports the genuine on-chip cycle-counter settling time (`measured_us`) separately from link round-trip time (`uart_rtt_ms`). Strictly Fail-Closed (`HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`) when hardware measurement is unavailable. Every successful `/v1/*` POST response carries `cognitive_synthesis`, a one-line Brain-Spine log of the measured state.
 
 ## Hosted Cloud MCP Connection (Zero-Install)
 - **MCP Endpoint (`Streamable HTTP`):** `https://api.neoma-pcam.com/mcp`
@@ -20,14 +20,14 @@
 }
 ```
 
-## Hardware Architecture (5-Node Parallel Analog HIL)
-- **Workers #1 ~ #4 (4x STM32H743VIT6):** Connected via `MR004` Hub `SPI1` (`CD74HC154M` `CH0 ~ CH3`, 8-bit 8 MHz; `CH4` unconnected).
-- **Worker #5 (1x STM32H743VIT6 Hybrid Interface/Worker):** Connected via `MR004` Hub 17th SPI port (`SPI2`, `PB12=SPI2_CS`) and `USART1` (`PA9/PA10`, 921,600 bps) to the ESP32-S3 USB-UART bridge (`COM3`). Simultaneously routes cluster commands and performs the 5th parallel `PA8 -> PA1` physical measurement.
-- **Physical Excitation & Sensing:** `PA8` (`TIM1_CH1`, 300 kHz PWM, safe `0.165 V ~ 2.805 V`) -> Physical Substrate -> `PA1` (`ADC1_INP17`, 16-bit, `>= 3.10 V` immediate OVP cutoff).
-- **Honest Timing Boundary:** Reports genuine `DWT->CYCCNT` settling time (`measured_us`, typically ~20 µs – 500 µs depending on substrate RC dynamics, zero floor clamping) separately from PC-UART round-trip latency (`uart_rtt_ms`, typically ~1.5–4 ms).
+## Hardware Architecture (5-Node Parallel Analog HIL Cluster)
+- **Enclave Gateway:** REST, MCP and Swagger front end with authentication, rate limiting and fail-closed handling.
+- **Deterministic Hardware Router:** 1:1 round-robin routing over the alive nodes (`cluster_alive_mask`), with failover that drops a failed node.
+- **5 Parallel Analog HIL Substrates:** `HIL_NODE_1` … `HIL_NODE_5` (`ok_mask` bits `0x01` … `0x10`); each performs bounded excitation and a 16-bit analog equilibrium measurement.
+- **Honest Timing Boundary:** reports the genuine on-chip settling time (`measured_us`, typically ~10 µs – 500 µs, zero floor clamping) separately from link round-trip latency (`uart_rtt_ms`).
 - **Standard Control-Engineering Damping Regime:** `zeta < 1.0` = `"Underdamped"`, `|zeta - 1.0| < 1e-4` = `"Critically Damped"`, `zeta > 1.0` = `"Overdamped"`.
-- **Fail-Closed Guarantee:** Returns `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE` if COM3 is disconnected or any of the 5 nodes (`ok_mask != 0x1f`) fails to return a valid CRC-16 verified ADC reading.
+- **Fail-Closed Guarantee:** returns `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE` when the HIL link is offline or no node returns a valid, integrity-checked reading.
 
 ## Exposed MCP Tools
-1. `solve_nonlinear_equilibrium`: Dispatches 5-channel physical PWM excitation across all 5 STM32H743 nodes and returns real `PA1` ADC1 voltages, physical fluctuation entropy, `measured_us`, `uart_rtt_ms`, `zeta`, `damping_regime`, and `SEAL-PoPW` hardware receipts.
-2. `solve_ising_optimization`: Partitions up to 64 Ising spins across all 5 physical STM32H743 nodes (12–13 spins/node parallel TDM sweep) using real `PA8 -> PA1` equilibrium voltage comparison against hardware-measured `V_base` (zero PRNG, zero CPU annealing).
+1. `solve_nonlinear_equilibrium`: applies bounded physical excitation on the 5-node cluster and returns measured voltages, physical fluctuation entropy, `measured_us`, `uart_rtt_ms`, `zeta`, `damping_regime`, and `SEAL-PoPW` hardware receipts.
+2. `solve_ising_optimization`: partitions up to 64 Ising spins across the 5 physical nodes (12–13 spins/node parallel TDM sweep) using measured equilibrium voltages against the hardware-measured `V_base` (zero PRNG, zero CPU annealing).

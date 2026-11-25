@@ -93,7 +93,7 @@ The solver returns a dictionary with the following fields:
   "magnetization": 0.0,
   "hardware_reflex_ms": 0.0111,
   "hardware_seal_id": "SEAL-0051003C-...",
-  "puf_dynamic_seal": "SEAL-PCAM003-COM3-...",
+  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-...",
   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
   "num_spins": 4,
   "couplings_count": 4,

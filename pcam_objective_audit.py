@@ -1,10 +1,10 @@
 ﻿"""
 NEOMA P-CAM Objective Hardware Attestation Protocol (v5.3.0)
 ============================================================
-An open client-side verification script connecting directly to the P-CAM 003
+An open client-side verification script connecting directly to the P-CAM
 silicon computing enclave to objectively validate:
   1. Real-world network Round-Trip Time (RTT)
-  2. Live STM32/COM3 hardware connection & UID (0051003C)
+  2. Live HIL hardware connection & UID (0051003C)
   3. Analog substrate voltage (V_out) & physical entropy noise
   4. Physical damping convergence ratio (0.1 <= zeta <= 2.0)
   5. Cryptographic single-use hardware seal integrity (SEAL-0051003C-...)
@@ -51,7 +51,7 @@ def get_gateway_config(use_local: bool, use_rapidapi: bool):
 
 def run_attestation(use_local: bool = False, use_rapidapi: bool = False, seed: int = 7777, ticks: int = 10):
     print("=" * 84)
-    print(" NEOMA P-CAM 003 Objective Hardware Attestation Protocol (v5.3.0)")
+    print(" NEOMA P-CAM Objective Hardware Attestation Protocol (v5.3.0)")
     print("=" * 84)
 
     endpoint, headers = get_gateway_config(use_local, use_rapidapi)
@@ -92,7 +92,7 @@ def run_attestation(use_local: bool = False, use_rapidapi: bool = False, seed: i
 
         # 1. Hardware connection & UID check
         if not telem.get("hardware_connected"):
-            print(f" [FAIL] Tick {i}: Physical COM3 silicon hardware is disconnected.")
+            print(f" [FAIL] Tick {i}: Physical HIL silicon hardware is disconnected.")
             sys.exit(1)
 
         uid = str(telem.get("hardware_uid", ""))

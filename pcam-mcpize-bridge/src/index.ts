@@ -115,12 +115,12 @@ function createServer(): McpServer {
 
   server.tool(
     "verify_silicon_seal",
-    "Free audit tool: Verify authenticity of a NEOMA P-CAM dynamic silicon PUF receipt (SEAL-PCAM003-COM3-*).",
+    "Free audit tool: Verify authenticity of a NEOMA P-CAM dynamic silicon PUF receipt (SEAL-PCAM-ENCLAVE-*).",
     {
       puf_dynamic_seal: z.string().describe("PUF dynamic seal string returned by any P-CAM tool call")
     },
     async ({ puf_dynamic_seal }) => {
-      const SEAL_PREFIX = "SEAL-PCAM003-COM3-";
+      const SEAL_PREFIX = "SEAL-PCAM-ENCLAVE-";
       const ok = puf_dynamic_seal.startsWith(SEAL_PREFIX) && puf_dynamic_seal.length === SEAL_PREFIX.length + 32;
       return {
         content: [{

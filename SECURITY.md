@@ -9,7 +9,7 @@ NEOMA P-CAM is designed as a **stateless, hardware-isolated physical co-processo
 2. **End-to-End Stateless Pass-Through (Zero Data Accumulation):**
    Neither the client middleware wrapper nor the NEOMA API gateway (`api.neoma-pcam.com` / RapidAPI) logs, stores, aggregates, or retains customer request payloads. Client traffic is never written to persistent storage or used to train models.
 3. **Hardware-Level Air-Gapped Silicon Isolation:**
-   The P-CAM 003 room-temperature analog silicon substrate possesses **no Flash, SSD, or addressable non-volatile memory**. Physical charge dissipates into equilibrium (`zeta`, `control_intensity`) in under `0.02 ms` and resets immediately, making cross-tenant data persistence or extraction physically impossible.
+   The P-CAM room-temperature analog silicon substrate possesses **no Flash, SSD, or addressable non-volatile memory**. Physical charge dissipates into equilibrium (`zeta`, `control_intensity`) in under `0.02 ms` and resets immediately, making cross-tenant data persistence or extraction physically impossible.
 4. **0ms Fail-Safe Circuit Breaker:**
    Client middleware wrappers enforce strict sub-second timeouts and immediately bypass (`0 ms`) to local fallback control if network connectivity degrades, ensuring uninterrupted availability.
 5. **Cryptographic Auditability Without Data Retention (`SEAL-PoPW`):**

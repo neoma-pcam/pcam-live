@@ -15,7 +15,7 @@ if APIFY_API_KEY:
 
 PCAM_BASE_URL = os.getenv("PCAM_BASE_URL", "https://api.neoma-pcam.com")
 PCAM_API_KEY = os.getenv("PCAM_API_KEY", "")
-SEAL_PREFIX = "SEAL-PCAM003-COM3-"
+SEAL_PREFIX = "SEAL-PCAM-ENCLAVE-"
 DOMAIN_ENDPOINTS = {
     "universal": "/v1/solve-universal-equilibrium",
     "quant": "/v1/quant/predict",
