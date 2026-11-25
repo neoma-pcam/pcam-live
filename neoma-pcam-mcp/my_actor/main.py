@@ -69,7 +69,7 @@ async def _call_pcam_gateway(endpoint: str, payload: dict[str, Any]) -> dict[str
         resp.raise_for_status()
         data = resp.json()
         seal = data.get("puf_dynamic_seal", "")
-        if data.get("firewall_guard") != "ACTIVE_RUST_CH17_PUF" or not seal.startswith(SEAL_PREFIX):
+        if data.get("firewall_guard") != "ACTIVE_HW_PUF_GUARD" or not seal.startswith(SEAL_PREFIX):
             raise RuntimeError("Unverified PUF gateway signature; billing aborted.")
         return data
 
@@ -129,7 +129,7 @@ async def solve_ising_optimization(
 async def verify_silicon_seal(puf_dynamic_seal: str) -> dict[str, Any]:
     """Free audit tool: Verify authenticity of a NEOMA P-CAM dynamic silicon PUF receipt."""
     ok = puf_dynamic_seal.startswith(SEAL_PREFIX) and len(puf_dynamic_seal) == len(SEAL_PREFIX) + 32
-    return {"verified": ok, "firewall_guard": "ACTIVE_RUST_CH17_PUF" if ok else "INVALID_SEAL"}
+    return {"verified": ok, "firewall_guard": "ACTIVE_HW_PUF_GUARD" if ok else "INVALID_SEAL"}
 
 
 @server.tool()

@@ -303,6 +303,49 @@
             "type": "string",
             "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
             "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)"
+          },
+          "routing": {
+            "type": "string",
+            "enum": [
+              "round_robin_1to1"
+            ],
+            "description": "Routing policy: each domain call is measured by exactly one alive node, chosen round-robin.",
+            "example": "round_robin_1to1"
+          },
+          "routed_node": {
+            "type": "string",
+            "enum": [
+              "HIL_NODE_1",
+              "HIL_NODE_2",
+              "HIL_NODE_3",
+              "HIL_NODE_4",
+              "HIL_NODE_5"
+            ],
+            "description": "Node that performed this measurement.",
+            "example": "HIL_NODE_1"
+          },
+          "target_channel": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "Zero-based index of routed_node (0 = HIL_NODE_1 ... 4 = HIL_NODE_5); equals the ok_mask bit position.",
+            "example": 0
+          },
+          "cluster_alive_mask": {
+            "type": "string",
+            "pattern": "^0x[0-9a-f]{2}$",
+            "description": "Hex bitmask of nodes alive in the last cluster ping (bit0..3 = HIL_NODE_1..4, bit4 = HIL_NODE_5; 0x1f = all five). ok_mask carries only the routed node's bit.",
+            "example": "0x1f"
+          },
+          "failover_skipped_nodes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "description": "target_channel indexes of nodes that failed for this call and were skipped before a node measured (empty when the first routed node succeeded).",
+            "example": []
           }
         },
         "required": [
@@ -372,6 +415,25 @@
           },
           "v_out_measured_v": {
             "type": "number"
+          },
+          "routed_node": {
+            "type": "string",
+            "enum": [
+              "HIL_NODE_1",
+              "HIL_NODE_2",
+              "HIL_NODE_3",
+              "HIL_NODE_4",
+              "HIL_NODE_5"
+            ],
+            "description": "Node that performed this measurement.",
+            "example": "HIL_NODE_1"
+          },
+          "target_channel": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "Zero-based index of routed_node (0 = HIL_NODE_1 ... 4 = HIL_NODE_5); equals the ok_mask bit position.",
+            "example": 0
           }
         },
         "type": "object"
@@ -495,72 +557,6 @@
             "type": "array"
           }
         },
-        "type": "object"
-      },
-      "ReflexSolutionResponse": {
-        "properties": {
-          "cognitive_synthesis": {
-            "example": "[Physical AI Core] Domain: Universal-Equilibrium | Regime: Overdamped Stability | Equilibrium Converged",
-            "type": "string"
-          },
-          "control_intensity": {
-            "example": 0.705,
-            "format": "double",
-            "type": "number"
-          },
-          "domain": {
-            "example": "Universal-Equilibrium",
-            "type": "string"
-          },
-          "equilibrium_converged": {
-            "example": true,
-            "type": "boolean"
-          },
-          "hardware_reflex_ms": {
-            "example": 0.0066,
-            "format": "double",
-            "type": "number"
-          },
-          "hardware_seal_id": {
-            "example": "SEAL-0051003C3434510C32333934-3FF34CA2B8E68BEBB2265E24C03F79AF43612046715AAAA436B8919C94423124",
-            "type": "string"
-          },
-          "state_mode": {
-            "example": 3,
-            "format": "int32",
-            "minimum": 0,
-            "type": "integer"
-          },
-          "status": {
-            "example": "hardware_active",
-            "type": "string"
-          },
-          "telemetry": {
-            "$ref": "#/components/schemas/HardwareTelemetryResponse"
-          },
-          "trajectory_summary": {
-            "example": "Temporal Buffer Active: Secure frames retained.",
-            "type": "string"
-          },
-          "zeta": {
-            "example": 1.0293,
-            "format": "double",
-            "type": "number"
-          }
-        },
-        "required": [
-          "status",
-          "domain",
-          "zeta",
-          "control_intensity",
-          "state_mode",
-          "hardware_seal_id",
-          "equilibrium_converged",
-          "hardware_reflex_ms",
-          "cognitive_synthesis",
-          "trajectory_summary",
-          "telemetry"
-        ],
         "type": "object"
       },
       "SubstrateScalarsRequest": {
@@ -740,7 +736,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Battery-Energetics",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -925,7 +921,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Battery-Energetics",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -1110,7 +1106,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Pharma-Bioreactor",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -1295,7 +1291,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Precision-Chemistry",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -1506,7 +1502,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Actuator-Health-Diagnostics",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -1719,7 +1715,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "AI-Governance-Compliance",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2085,7 +2081,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "ColdChain-Phase",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2270,7 +2266,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Mobility-Dynamics",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2455,7 +2451,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Mobility-Dynamics",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2640,7 +2636,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Pharma-Bioreactor",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2812,7 +2808,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Datacenter-Thermal",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -2984,7 +2980,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Grid-Stability",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3169,7 +3165,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Precision-Chemistry",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3384,7 +3380,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Actuator-3Yr-Lifecycle",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3569,7 +3565,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Quant-Microstructure",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3754,7 +3750,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Robotic-Compliance",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -3939,7 +3935,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Robotic-Compliance",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -4152,7 +4148,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Physical-Trust-Security",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -4316,7 +4312,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Semicon-Thermal-Twin",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -4531,7 +4527,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Actuator-Stress-Matrix",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,
@@ -4725,7 +4721,7 @@
                   "damping_regime": "Underdamped",
                   "domain": "Universal-Equilibrium",
                   "entropy_ent": 0.0007,
-                  "firewall_guard": "ACTIVE_RUST_CH17_PUF",
+                  "firewall_guard": "ACTIVE_HW_PUF_GUARD",
                   "hardware_reflex_ms": 0.2002,
                   "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
                   "mean_node_measured_us": 200.2,

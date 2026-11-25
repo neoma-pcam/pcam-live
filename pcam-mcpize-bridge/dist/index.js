@@ -101,7 +101,7 @@ function createServer() {
                     type: "text",
                     text: JSON.stringify({
                         verified: ok,
-                        firewall_guard: ok ? "ACTIVE_RUST_CH17_PUF" : "INVALID_SEAL"
+                        firewall_guard: ok ? "ACTIVE_HW_PUF_GUARD" : "INVALID_SEAL"
                     })
                 }]
         };
