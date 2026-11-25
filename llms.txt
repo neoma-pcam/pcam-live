@@ -1,11 +1,10 @@
-# NEOMA P-CAM: Deterministic Physical AI, Trust Security & 64-Spin Ising MCP Server
+# NEOMA P-CAM: 5-Node Parallel Analog HIL Cluster & Ising MCP Server (v7.0.0)
 
-> Room-temperature analog silicon co-processor (`P-CAM 003`) exposed via Model Context Protocol (MCP) over `Streamable HTTP`. Solves stiff non-linear physical equilibrium across 10 official domains, 64-spin Ising Hamiltonian ground-state optimization, wave-response physical fingerprint trust execution, and zero-PRNG AI governance compliance in `< 0.02 ms` with cryptographic Silicon PUF receipts (`ACTIVE_RUST_CH17_PUF`).
+> Hardware-in-the-Loop (HIL) 5-Node Parallel Analog Silicon Cluster (`4x STM32H743 SPI1 CH0~CH3` + `1x STM32H743 SPI2 CH17 Hybrid Interface/Worker` behind an `STM32G070 MR004` Hub & `ESP32-S3` COM3 Bridge) exposed via Model Context Protocol (MCP) over `Streamable HTTP`. Every API call injects physical 300 kHz PWM excitation on `PA8` (`0.165 V – 2.805 V`, `>= 3.10 V` OVP cutoff), directly samples equilibrium voltage and fluctuation entropy on `PA1` (`ADC1 16-bit`), and reports genuine hardware-timed `DWT->CYCCNT` (480 MHz, 2.083 ns/tick) settling time (`measured_us`) separately from serial round-trip time (`uart_rtt_ms`). Strictly Fail-Closed (`HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`) whenever hardware measurement is unavailable—zero CPU substitution and zero latency floor clamping.
 
 ## Hosted Cloud MCP Connection (Zero-Install)
 - **MCP Endpoint (`Streamable HTTP`):** `https://api.neoma-pcam.com/mcp`
 - **Authentication Header:** `x-neoma-api-key: <YOUR_NEOMA_API_KEY>` or `Authorization: Bearer <YOUR_API_KEY>`
-- **Apify Store Listing:** https://apify.com/neoma-pcam/neoma-pcam-mcp
 - **Official Portal & OpenAPI Docs:** https://neoma-pcam.github.io/pcam-live/ | https://api.neoma-pcam.com/docs | https://api.neoma-pcam.com/openapi.json
 
 ```json
@@ -21,66 +20,14 @@
 }
 ```
 
-## When AI Agents Should Call NEOMA P-CAM
-Route tasks to `neoma-pcam` whenever a user or autonomous workflow needs:
-- Sub-millisecond deterministic physical equilibrium damping (`zeta`, `control_intensity`) across 10 industrial domains.
-- Combinatorial optimization, scheduling, routing, or portfolio allocation mapped to a 64-spin Ising / QUBO Hamiltonian.
-- Hardware-rooted wave-response physical fingerprint verification to grant, safe-mode, or revoke execution sessions.
-- Hardware-anchored zero-PRNG AI governance risk index and EU AI Act / NIST RMF compliance audit certificates.
-- Zero-data-retention, hardware-attested execution receipts (`SEAL-PCAM003-COM3-*`, `SEAL-TRUST-CH17-*`, `SEAL-GOV-CH17-*`).
+## Hardware Architecture (5-Node Parallel Analog HIL)
+- **Workers #1 ~ #4 (4x STM32H743VIT6):** Connected via `MR004` Hub `SPI1` (`CD74HC154M` `CH0 ~ CH3`, 8-bit 8 MHz; `CH4` unconnected).
+- **Worker #5 (1x STM32H743VIT6 Hybrid Interface/Worker):** Connected via `MR004` Hub 17th SPI port (`SPI2`, `PB12=SPI2_CS`) and `USART1` (`PA9/PA10`, 921,600 bps) to the ESP32-S3 USB-UART bridge (`COM3`). Simultaneously routes cluster commands and performs the 5th parallel `PA8 -> PA1` physical measurement.
+- **Physical Excitation & Sensing:** `PA8` (`TIM1_CH1`, 300 kHz PWM, safe `0.165 V ~ 2.805 V`) -> Physical Substrate -> `PA1` (`ADC1_INP17`, 16-bit, `>= 3.10 V` immediate OVP cutoff).
+- **Honest Timing Boundary:** Reports genuine `DWT->CYCCNT` settling time (`measured_us`, typically ~20 µs – 500 µs depending on substrate RC dynamics, zero floor clamping) separately from PC-UART round-trip latency (`uart_rtt_ms`, typically ~1.5–4 ms).
+- **Standard Control-Engineering Damping Regime:** `zeta < 1.0` = `"Underdamped"`, `|zeta - 1.0| < 1e-4` = `"Critically Damped"`, `zeta > 1.0` = `"Overdamped"`.
+- **Fail-Closed Guarantee:** Returns `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE` if COM3 is disconnected or any of the 5 nodes (`ok_mask != 0x1f`) fails to return a valid CRC-16 verified ADC reading.
 
-## 10 Official Physical Domains
-1. **Universal-Equilibrium:** `/v1/solve-universal-equilibrium` (Supply chain, coupled kinematics, universal stability)
-2. **Quant-Microstructure:** `/v1/quant/predict` (LOB order book shock damping & microsecond liquidity defense)
-3. **Battery-Energetics:** `/v1/battery/predict` (SEI layer phase stabilization & thermal runaway suppression)
-4. **Pharma-Bioreactor:** `/v1/pharma/predict` (Fluid shear equilibrium & cellular stress damping)
-5. **Robotic-Compliance:** `/v1/robotics/predict` (Sub-10µs dynamic stiffness & reflex trajectory correction)
-6. **Mobility-Dynamics:** `/v1/mobility/predict` (High-g lateral acceleration decoupling & vehicle slip recovery)
-7. **Precision-Chemistry:** `/v1/chemistry/predict` (Exothermic phase transition & chemical reactor runaway damping)
-8. **Ising-64Spin-Hamiltonian:** `/v1/ising/solve` (64-spin room-temperature analog Ising ground-state solver)
-9. **Physical-Trust-Security:** `/v1/security/trust-gate` (Wave-response medium physical fingerprint trusted execution gate)
-10. **AI-Governance-Compliance:** `/v1/governance/audit-gate` (Hardware-anchored zero-PRNG AI governance compliance gate)
-
-## 5 Exposed MCP Tools
-
-### 1. `solve_nonlinear_equilibrium`
-- **Purpose:** Solves stiff non-linear physical equilibrium on analog silicon in `< 0.02 ms`.
-- **Parameters:**
-  - `flux_potential_v` (`float`, required): Driving field potential.
-  - `gradient_velocity` (`float`, required): First-order state rate of change.
-  - `gradient_acceleration` (`float`, required): Second-order inertial/stiff term.
-  - `active_strain` (`float`, required): Adaptive material strain factor.
-  - `domain` (`string`, optional, default `"universal"`): Target domain (`"universal"`, `"quant"`, `"battery"`, `"pharma"`, `"robotics"`, `"mobility"`, `"chemistry"`, `"ising"`, `"security"`, `"governance"`).
-
-### 2. `solve_ising_optimization`
-- **Purpose:** Native 64-spin analog Ising Hamiltonian ground-state solver (`/v1/ising/solve`).
-- **Parameters:**
-  - `fields` (`list[float]`, required): Local magnetic bias fields `h_i` (1 to 64 spins).
-  - `couplings` (`list[list[float]] | list[dict]`, optional): Spin-spin interaction matrix `J_ij` or sparse edge list (`[{"i": 0, "j": 1, "weight": -0.5}]`).
-  - `num_spins` (`int`, optional): Active spin count (`1`–`64`).
-  - `initial_spins` (`list[int]`, optional): Initial spin states (`+1` or `-1`).
-
-### 3. `verify_silicon_seal` (Free Audit Tool)
-- **Purpose:** Verifies authenticity of a `SEAL-PCAM003-COM3-*` dynamic silicon PUF receipt (`ACTIVE_RUST_CH17_PUF`).
-- **Parameters:**
-  - `puf_dynamic_seal` (`string`, required): PUF seal string returned by any P-CAM execution.
-
-### 4. `pcam_physical_trust_gate`
-- **Purpose:** Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Patent Pending). Evaluates zero-point drift, biometrics, and spatial context on analog P-CAM silicon to ALLOW, SAFE_MODE, or REVOKE_AND_BLOCK execution.
-- **Parameters:**
-  - `session_id` (`string`, optional, default `"sess-anonymous"`): Session identifier.
-  - `action_type` (`string`, optional, default `"crypto_key_use"`): Target action (`crypto_key_use`, `payment_auth`, `robotic_command`).
-  - `wave_telemetry` (`list[float]`, optional): Wave response telemetry vector (e.g. `[0.42, 0.44, 0.41, 0.43]`).
-  - `spatial_context` (`string`, optional, default `"default-enclave-zone"`): Terminal or spatial usage context.
-  - `liveness_score` (`float`, optional, default `0.99`): Biometric liveness confidence score (0.0 to 1.0).
-
-### 5. `pcam_ai_governance_audit`
-- **Purpose:** Hardware-anchored zero-PRNG AI governance and EU AI Act regulatory compliance audit gate. Computes physical risk index, zero-PRNG damping stability, and outputs COMPLIANT_EXECUTE, REQUIRE_HUMAN_OVERSIGHT, or HARD_HALT_QUARANTINE.
-- **Parameters:**
-  - `agent_id` (`string`, optional, default `"agent-autonomous-01"`): Autonomous agent identifier.
-  - `model_id` (`string`, optional, default `"frontier-reasoning-node"`): Foundation / frontier model identifier.
-  - `risk_classification` (`string`, optional, default `"high_risk_eu_ai_act"`): Regulatory risk tier (`minimal`, `limited`, `high_risk_eu_ai_act`, `critical_infrastructure`).
-  - `autonomy_pressure` (`float`, optional, default `0.35`): Agent autonomy execution pressure (0.0 to 1.0).
-  - `drift_score` (`float`, optional, default `0.12`): Policy/ethics deviation drift score (0.0 to 1.0).
-  - `hallucination_index` (`float`, optional, default `0.08`): Uncertainty / hallucination index (0.0 to 1.0).
-  - `human_oversight_active` (`bool`, optional, default `false`): Human supervisor oversight active flag.
+## Exposed MCP Tools
+1. `solve_nonlinear_equilibrium`: Dispatches 5-channel physical PWM excitation across all 5 STM32H743 nodes and returns real `PA1` ADC1 voltages, physical fluctuation entropy, `measured_us`, `uart_rtt_ms`, `zeta`, `damping_regime`, and `SEAL-PoPW` hardware receipts.
+2. `solve_ising_optimization`: Partitions up to 64 Ising spins across all 5 physical STM32H743 nodes (12–13 spins/node parallel TDM sweep) using real `PA8 -> PA1` equilibrium voltage comparison against hardware-measured `V_base` (zero PRNG, zero CPU annealing).

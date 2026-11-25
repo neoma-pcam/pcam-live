@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "NEOMA P-CAM v6.0.0: 17-Domain Physical AI & Actuator SaaS Gateway (40 Live Domains with Track B)",
-    "version": "6.0.0",
-    "description": "Sub-0.02ms Room-Temperature Analog Silicon 17-Domain Track A Physical Equilibrium, 64-Spin Ising, Datacenter Thermal, Grid Stability, Cold-Chain, Semicon Digital Twin, Physical-Trust Security, AI Governance & Robotics Actuator Real-Time Diagnostics / 3-Year Lifecycle Prognostics / Multi-State Stress Matrix Simulation SaaS Co-Processor. Paired with Track B (23 Bio-Life Science Domains: Drug Discovery, Genomics/CGT, Cosmetics, FoodTech, Elite Sports/Equine at https://bio.neoma-pcam.com/bio/docs & /openapi-bio.json) for 40 total Zero-PRNG live endpoints."
+    "title": "NEOMA P-CAM v7.0.0 — 17-Domain 5-Node Parallel Analog HIL API",
+    "version": "7.0.0",
+    "description": "NEOMA P-CAM v7.0.0 — 5-Node Parallel Analog HIL Cluster (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid Interface/Worker behind STM32G070 MR004 Hub & ESP32-S3 COM3). Every request applies physical 300 kHz PWM excitation on PA8 (0.165V-2.805V), samples PA1 16-bit ADC1 with >=3.10V OVP cutoff, reports genuine DWT->CYCCNT measured_us (zero latency clamping) separately from uart_rtt_ms, uses standard control damping classification (zeta < 1.0 = Underdamped), and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever hardware is offline or incomplete. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json)."
   },
   "paths": {
     "/v1/battery/predict": {
@@ -137,6 +137,21 @@
           },
           "400": {
             "description": "Physical Boundary or Schema Violation"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "Battery Energetics & Thermal Runaway Suppression",
@@ -276,6 +291,21 @@
           },
           "400": {
             "description": "Physical Boundary or Schema Violation"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "Precision Continuous Chemistry & Exothermic Quenching",
@@ -449,6 +479,21 @@
           },
           "400": {
             "description": "Empty body, missing required fields, or parameter out of bounds"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "Hardware-Anchored AI Governance & EU AI Act Compliance Audit Gate",
@@ -692,6 +737,21 @@
           },
           "400": {
             "description": "Physical Boundary or Schema Violation"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "64-Spin Physical Ising Hamiltonian Ground-State Solver",
@@ -831,6 +891,21 @@
           },
           "400": {
             "description": "Physical Boundary or Schema Violation"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "Vehicle Dynamics & Active Chassis Stabilization",
@@ -970,6 +1045,21 @@
           },
           "400": {
             "description": "Physical Boundary or Schema Violation"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "Bioreactor Hydrodynamic Kinematics & Shear Stress Damping",
@@ -1109,6 +1199,21 @@
           },
           "400": {
             "description": "Physical Boundary or Schema Violation"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "Quantitative Microstructure & Order Book Slippage Damping",
@@ -1119,7 +1224,7 @@
     },
     "/v1/robotics/predict": {
       "post": {
-        "description": "Sub-10µs robotic dynamic compliance and kinematic singularity damping co-processor (Domain 5). Damps impact shocks upon unexpected rigid contact and mitigates kinematic singularity instability by tuning impedance stiffness.",
+        "description": "hardware-measured DWT->CYCCNT settling time (measured_us) robotic dynamic compliance and kinematic singularity damping co-processor (Domain 5). Damps impact shocks upon unexpected rigid contact and mitigates kinematic singularity instability by tuning impedance stiffness.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1248,6 +1353,21 @@
           },
           "400": {
             "description": "Physical Boundary or Schema Violation"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "Robotic Dynamic Compliance & Singularity Damping",
@@ -1423,6 +1543,21 @@
           },
           "400": {
             "description": "Empty body, missing required fields, or parameter out of bounds"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "Wave-Response Medium Physical Fingerprint Trust Gate",
@@ -1574,6 +1709,21 @@
           },
           "400": {
             "description": "Physical Boundary or Schema Violation"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         },
         "summary": "Universal Thermodynamic Equilibrium Solver",
@@ -1720,6 +1870,21 @@
           },
           "401": {
             "description": "Unauthorized access to Physical Infrastructure Track"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         }
       }
@@ -1862,6 +2027,21 @@
           },
           "401": {
             "description": "Unauthorized access to Physical Infrastructure Track"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         }
       }
@@ -1965,6 +2145,21 @@
           },
           "401": {
             "description": "Unauthorized direct access"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         }
       }
@@ -2069,6 +2264,21 @@
           },
           "401": {
             "description": "Unauthorized direct access"
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         }
       }
@@ -2260,6 +2470,21 @@
                   },
                   "zero_prng_deterministic": true,
                   "zeta": 0.983
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
                 }
               }
             }
@@ -2513,6 +2738,21 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
+                }
+              }
+            }
           }
         }
       }
@@ -2742,6 +2982,21 @@
                   },
                   "zero_prng_deterministic": true,
                   "zeta": 0.9788
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (COM3 offline, CRC error, OVP cutoff, or incomplete 5-node ok_mask != 0x1f)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
+                  "code": 503,
+                  "architecture": "5-Node Parallel Analog HIL (4x SPI1 CH0-CH3 + 1x SPI2 CH17 Hybrid)",
+                  "ok_mask": "0x00",
+                  "expected_mask": "0x1f",
+                  "hardware_connected": false
                 }
               }
             }

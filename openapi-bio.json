@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "NEOMA Bio-Homeostasis & Life Science: 23-Domain R&D, Drug Discovery, Cosmetics, FoodTech & Sports/Equine API",
-    "version": "6.0.0",
-    "description": "Sub-0.02ms Room-Temperature Analog Silicon 23-Domain Bio-Homeostasis & Life Science Co-Processor (B1-B23). Strictly non-clinical in silico R&D and digital twin simulation only (Zero-PHI / Zero-PII, 100% Zero-PRNG, Hardware SEAL-PoPW). All request fields are optional and deterministically normalized to HTTP 200 OK.",
+    "title": "NEOMA Bio-Life Science v7.0.0 — 23-Domain 5-Node Parallel Analog HIL API",
+    "version": "7.0.0",
+    "description": "NEOMA Bio-Life Science v7.0.0 — 23 Non-Clinical R&D Domains running on the 5-Node Parallel Analog HIL Cluster (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid, PA8 300kHz PWM -> PA1 16-bit ADC1_INP17, DWT->CYCCNT measured_us, ZERO CPU substitution, ZERO PRNG, Fail-Closed HTTP 503). Strictly ZERO_PII_SCALAR_ONLY. Each domain request is measured by exactly one node, chosen round-robin among the nodes alive in the last cluster ping (`routed_node`, `target_channel`, `telemetry.active_nodes = 1`).\n\n### Language-Model (LLM) Grounding & 12Q\nP-CAM is not a language model. It gives LLMs and AI agents a source of physically measured facts.\n\n- **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP, tools `solve_nonlinear_equilibrium`, `solve_ising_optimization`) or the REST domain routes. Every answer is a live hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`) bound to a hardware seal, so a model can cite measured values instead of generating them.\n- **Hallucination control:** physical statements are taken from these measured, sealed fields. When the hardware cannot measure, the gateway returns HTTP 503 instead of a fabricated value, so an agent never receives invented physics. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.\n- **12Q (Q12 fixed-point embodiment encoding):** measured values are encoded as four 16-bit Q12 registers (value x 4096): `VOUT` (measured PA1 voltage from `adc_raw_16bit`), `CTRL` (`control_intensity`), `SETTLE` (`measured_us` / 2000 us excitation window) and `ENT` (`entropy_ent`). The register vector is injected into the LLM context as the model's embodied state. Reference client: `pcam_live_q12.py` in the pcam-live repository. Resolution: 1 Q12 count = 244 uV for VOUT. 12Q runs on the client; it has no separate REST route.",
     "contact": {
       "name": "NEOMA Bio-Life Science R&D Team",
       "email": "engineering@neoma-pcam.com",
@@ -13,11 +13,11 @@
   "servers": [
     {
       "url": "https://bio.neoma-pcam.com",
-      "description": "Production Bio Enclave Gateway"
+      "description": "Public (Cloudflare tunnel)"
     },
     {
-      "url": "http://localhost:8000",
-      "description": "Local Enclave"
+      "url": "http://127.0.0.1:8000",
+      "description": "Local gateway"
     }
   ],
   "tags": [
@@ -53,7 +53,7 @@
           "Clinical, Rehab & Cryo"
         ],
         "summary": "B1 | Neuromuscular Rehabilitation",
-        "description": "Sub-0.02ms neuromuscular tremor damping & involuntary mechanical compliance stabilizer for robotic prosthetics and rehabilitation exoskeletons. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "description": "hardware-measured DWT->CYCCNT settling time (measured_us) neuromuscular tremor damping & involuntary mechanical compliance stabilizer for robotic prosthetics and rehabilitation exoskeletons. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "rehab_homeostasis",
         "requestBody": {
           "required": false,
@@ -114,53 +114,130 @@
         },
         "responses": {
           "200": {
-            "description": "B1 | Neuromuscular Rehabilitation converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "context_id": "exo-emg-tremor-sim-01",
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Rehab-Homeostasis",
-                  "effective_damping_zeta": 1.078,
-                  "emg_shock_damping_ratio": 0.8979,
-                  "equilibrium_vector": [
-                    0.441,
-                    0.1933,
-                    -0.2402,
-                    0.4964
-                  ],
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-3C270F1B652832206B97579E7771EB9D",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-112778C3D2F7B9FC80CE41B71905D315",
-                  "silicon_reflex_ms": 0.0079,
-                  "state_scalars": [
-                    0.64,
-                    0.28,
-                    -0.35,
-                    0.72
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
                   ],
-                  "status": "CONVERGED",
-                  "target_damping": 1.05,
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0011,
-                    "gen_cycle": 30446609,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5596
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "track": "BIO_MEDICAL",
-                  "tremor_phase_stabilization_coeff": 0.9422
+                  "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Rehab-Homeostasis",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -232,53 +309,130 @@
         },
         "responses": {
           "200": {
-            "description": "B2 | Physiological Digital Twin converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "cardiac_neural_phase_convergence": 0.9886,
-                  "context_id": "cardiac-neural-twin-01",
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Physiological-Twin",
-                  "effective_damping_zeta": 1.1079,
-                  "equilibrium_vector": [
-                    0.3962,
-                    -0.1496,
-                    0.2805,
-                    0.458
-                  ],
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-BDE8BB1F6E4FC7B6D483EB46234BE57C",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-4E88702B23F0724F50395D52AAB215B2",
-                  "silicon_reflex_ms": 0.0079,
-                  "state_scalars": [
-                    0.58,
-                    -0.22,
-                    0.41,
-                    0.67
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
                   ],
-                  "status": "CONVERGED",
-                  "target_damping": 1.08,
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0018,
-                    "gen_cycle": 30446611,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5581
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "track": "BIO_MEDICAL",
-                  "twin_homeostasis_index": 0.9925
+                  "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Physiological-Twin",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -350,58 +504,130 @@
         },
         "responses": {
           "200": {
-            "description": "B3 | Prognostic Bio-Trajectory converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "context_id": "zero-phi-trajectory-sim-01",
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Prognostic-Synthesis",
-                  "effective_damping_zeta": 1.0878,
-                  "equilibrium_vector": [
-                    0.4878,
-                    0.2339,
-                    -0.1297,
-                    0.5705
-                  ],
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "physical_boundary_conformance": 0.9838,
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-374B05F7DAE5D1586E9F9FF83187757C",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-2C828F8478FDC5BC16F12AFA8A68A774",
-                  "silicon_reflex_ms": 0.0079,
-                  "state_scalars": [
-                    0.71,
-                    0.34,
-                    -0.19,
-                    0.83
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
                   ],
-                  "status": "CONVERGED",
-                  "synthetic_biotarget_trajectory": [
-                    0.5222,
-                    0.2556,
-                    -0.1262,
-                    0.609
-                  ],
-                  "target_damping": 1.06,
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0012,
-                    "gen_cycle": 30446613,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5553
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "track": "BIO_MEDICAL"
+                  "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Prognostic-Synthesis",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -412,7 +638,7 @@
           "Clinical, Rehab & Cryo"
         ],
         "summary": "B4 | Bioreactor Kinematics",
-        "description": "Cellular culture bioreactor hydrodynamic shear stress damping and dissolved oxygen phase stabilization. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "description": "Shared with the general API (track PHYSICAL_INDUSTRIAL); x-neoma-bio-api-key is not accepted here.\n\nCellular culture bioreactor hydrodynamic shear stress damping and dissolved oxygen phase stabilization. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "bioreactor_kinematics",
         "requestBody": {
           "required": false,
@@ -455,58 +681,141 @@
         },
         "responses": {
           "200": {
-            "description": "B4 | Bioreactor Kinematics converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "cognitive_synthesis": "[Physical AI Core] Domain: Pharma-Bioreactor | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
-                  "control_intensity": 0.384,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Pharma-Bioreactor",
-                  "domain_metrics": {
-                    "agitation_shear_reduction_pa": 4.239,
-                    "cellular_viability_protection_pct": 95.03,
-                    "units": {
-                      "agitation_shear_reduction_pa": "Pascals (Pa)",
-                      "cellular_viability_protection_pct": "percent (%)"
-                    }
-                  },
-                  "equilibrium_converged": true,
-                  "field_units": {
-                    "control_intensity": "dimensionless gain (0-1)",
-                    "entropy_ent": "physical entropy (ENT)",
-                    "gen_cycle": "clock cycles (count)",
-                    "hardware_reflex_ms": "milliseconds (ms)",
-                    "shock_rate_pct": "percent (%)",
-                    "v_out_measured_v": "Volts (V)",
-                    "zeta": "dimensionless damping ratio"
-                  },
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0072,
-                  "hardware_seal_id": "SEAL-0051003C-3885E6295E5D95D0ADCEB32B814C772C7C0D9FD132B3CF80013B0A600E6638EA",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-9BD19C0BCCA444F4A85E053E849451D9",
-                  "state_mode": 1,
-                  "status": "hardware_active",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0012,
-                    "gen_cycle": 30446614,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5599
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.866
+                  "track": "PHYSICAL_INDUSTRIAL",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.05
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Pharma-Bioreactor",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          },
+          {
+            "NeomaApiKey": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ]
       }
     },
     "/v1/chemistry/predict": {
@@ -515,7 +824,7 @@
           "Clinical, Rehab & Cryo"
         ],
         "summary": "B5 | Precision Synthesis",
-        "description": "Continuous flow chemical reactor exothermic phase runaway damping and catalyst activation stabilization. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "description": "Shared with the general API (track PHYSICAL_INDUSTRIAL); x-neoma-bio-api-key is not accepted here.\n\nContinuous flow chemical reactor exothermic phase runaway damping and catalyst activation stabilization. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "precision_synthesis",
         "requestBody": {
           "required": false,
@@ -558,58 +867,141 @@
         },
         "responses": {
           "200": {
-            "description": "B5 | Precision Synthesis converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "cognitive_synthesis": "[Physical AI Core] Domain: Precision-Chemistry | Regime: Overdamped Stability | Equilibrium Converged (Sub-ms Deterministic)",
-                  "control_intensity": 0.522,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Precision-Chemistry",
-                  "domain_metrics": {
-                    "exothermic_quenching_efficiency_pct": 100.0,
-                    "thermal_runaway_margin_k": 67.12,
-                    "units": {
-                      "exothermic_quenching_efficiency_pct": "percent (%)",
-                      "thermal_runaway_margin_k": "Kelvin (K)"
-                    }
-                  },
-                  "equilibrium_converged": true,
-                  "field_units": {
-                    "control_intensity": "dimensionless gain (0-1)",
-                    "entropy_ent": "physical entropy (ENT)",
-                    "gen_cycle": "clock cycles (count)",
-                    "hardware_reflex_ms": "milliseconds (ms)",
-                    "shock_rate_pct": "percent (%)",
-                    "v_out_measured_v": "Volts (V)",
-                    "zeta": "dimensionless damping ratio"
-                  },
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0063,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-A94503033B994C6E6BE6A715F3D835C67ADFF778F67B14603008F1FCF50ACF4A",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2F2469DA95541759299395EC4F910F75",
-                  "state_mode": 3,
-                  "status": "hardware_active",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0019,
-                    "gen_cycle": 30446616,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5536
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "trajectory_summary": "Temporal Buffer Active: Secure frames retained.",
-                  "zeta": 0.843
+                  "track": "PHYSICAL_INDUSTRIAL",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.05
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Precision-Chemistry",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
-        }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          },
+          {
+            "NeomaApiKey": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ]
       }
     },
     "/v1/bio/stemcell-thermal": {
@@ -679,54 +1071,130 @@
         },
         "responses": {
           "200": {
-            "description": "B6 | Stem Cell Isothermal Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "context_id": "ipsc-incubator-isothermal-01",
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "StemCell-Isothermal",
-                  "effective_damping_zeta": 1.0681,
-                  "equilibrium_vector": [
-                    0.4284,
-                    0.1248,
-                    -0.0959,
-                    0.5186
-                  ],
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "isothermal_drift_milli_kelvin": 16.39,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-1E8F4C793FE3D1515CB789E448A8F3B1",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-D28411FFAD0F589719F32904F9E09B13",
-                  "silicon_reflex_ms": 0.0079,
-                  "state_scalars": [
-                    0.62,
-                    0.18,
-                    -0.14,
-                    0.75
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
                   ],
-                  "status": "CONVERGED",
-                  "stemcell_viability_protection_pct": 99.6,
-                  "target_damping": 1.04,
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0014,
-                    "gen_cycle": 30446617,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5614
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "temperature_stability_tolerance_c": "37.0°C ±0.02°C",
-                  "track": "BIO_MEDICAL"
+                  "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "StemCell-Isothermal",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -798,54 +1266,130 @@
         },
         "responses": {
           "200": {
-            "description": "B7 | Cryopreservation & Thawing Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "context_id": "crf-latent-heat-quench-01",
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Cryo-Homeostasis",
-                  "effective_damping_zeta": 1.118,
-                  "equilibrium_vector": [
-                    0.538,
-                    -0.2785,
-                    0.2456,
-                    0.5996
-                  ],
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "ice_crystal_damage_arrest_score": 0.9842,
-                  "latent_heat_spike_quench_pct": 98.81,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-8D19284A6780F36096866A684B713129",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-36A8EC3D6469ED915506D69724222677",
-                  "silicon_reflex_ms": 0.0079,
-                  "state_scalars": [
-                    0.79,
-                    -0.41,
-                    0.36,
-                    0.88
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
                   ],
-                  "status": "CONVERGED",
-                  "target_damping": 1.09,
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0019,
-                    "gen_cycle": 30446619,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5585
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "thawing_phase_stability_index": 0.991,
-                  "track": "BIO_MEDICAL"
+                  "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Cryo-Homeostasis",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -917,54 +1461,130 @@
         },
         "responses": {
           "200": {
-            "description": "B8 | AgTech & Seed Thermal Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "context_id": "f1-seed-priming-chamber-01",
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "AgTech-Seed-Thermal",
-                  "effective_damping_zeta": 1.058,
-                  "equilibrium_vector": [
-                    0.3812,
-                    0.146,
-                    -0.117,
-                    0.4786
-                  ],
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "germination_preservation_rate_pct": 99.11,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-BD3718B810685645C0E74AB298EA11E0",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-AF43975097BD2073D94924681FB53C25",
-                  "silicon_reflex_ms": 0.0079,
-                  "state_scalars": [
-                    0.55,
-                    0.21,
-                    -0.17,
-                    0.69
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
                   ],
-                  "status": "CONVERGED",
-                  "target_damping": 1.03,
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0012,
-                    "gen_cycle": 30446621,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5599
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "thermal_overshoot_arrest_milli_c": 22.88,
-                  "track": "BIO_MEDICAL",
-                  "vitrification_suppression_index": 0.9868
+                  "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
+                  "zero_prng_deterministic": true,
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "AgTech-Seed-Thermal",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1024,44 +1644,130 @@
         },
         "responses": {
           "200": {
-            "description": "B9 | Molecular Docking Ising Optimizer converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "binding_free_energy_kcal": -8.797,
-                  "conformational_zeta": 1.092,
-                  "control_intensity": 0.724,
-                  "docking_stability_grade": "MODERATE_STABLE",
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Molecular-Docking-Ising",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0109,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-0C303AB052A4731DA76E394A986C584523D95F6A34DA3F127632CEABFD27E708",
-                  "ising_ground_state_energy": -22.2743,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-6D4ACE27D3778B8BDCB746DB345B92F9",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-0BDD7786DCEEE5CCC5E3637A32955F81",
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0015,
-                    "gen_cycle": 30446623,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5564
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.092
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Molecular-Docking-Ising",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1121,44 +1827,130 @@
         },
         "responses": {
           "200": {
-            "description": "B10 | LNP Formulation Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "control_intensity": 0.56,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "LNP-Formulation-Homeostasis",
-                  "encapsulation_efficiency_pct": 98.31,
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0348,
-                  "hardware_seal_id": "SEAL-0051003C-B7CC27F958FA6173F96B2745CF596649356842BA08160C23C7091ED82DD4D59E",
-                  "particle_polydispersity_pdi": 0.045,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "polymorphism_risk": "LOW",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-5385D213637722AF1307B78E161F9D5B",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-7E1FD1B6128A8E8D0D366F7DF662C2C4",
-                  "shear_damping_zeta": 1.1327,
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0014,
-                    "gen_cycle": 30446624,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.556
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.1327
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "LNP-Formulation-Homeostasis",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1218,44 +2010,130 @@
         },
         "responses": {
           "200": {
-            "description": "B11 | Microfluidic Organoid PK/PD Digital Twin converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "cellular_clearance_zeta": 1.0558,
-                  "control_intensity": 0.441,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Microfluidic-PKPD-Twin",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0239,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-81424C7C3674F686EC86686EE2C0BCCF0ECE37967A65610AB49080520AA39D94",
-                  "hepatotoxicity_margin": 98.18,
-                  "organoid_uptake_equilibrium": 0.7054,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "pkpd_convergence_ms": 0.01,
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-89BFF03759AE90BAC8FBF13CFF3B7986",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-CB9E7CCAC92FF60EB258EBBE44C1D054",
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.001,
-                    "gen_cycle": 30446626,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5543
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.0558
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Microfluidic-PKPD-Twin",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1315,44 +2193,130 @@
         },
         "responses": {
           "200": {
-            "description": "B12 | Lyophilization Sublimation Stability converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "aggregation_suppression_pct": 92.68,
-                  "batch_integrity_grade": "PHARMACOPEIA_OPTIMAL",
-                  "control_intensity": 0.565,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Lyophilization-Stability",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "glass_transition_margin_c": 12.94,
-                  "hardware_reflex_ms": 0.0079,
-                  "hardware_seal_id": "SEAL-0051003C-FCC4BF00DD2282641DF8D498F64B9D6EDBCB2908D075621536A13E3F8A1456B5",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-32133E6B03581FCD6CCB2CA6735B8271",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-F1586579249F72ADAAE4790A24477683",
-                  "status": "CONVERGED",
-                  "sublimation_heat_damping_zeta": 1.0277,
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.001,
-                    "gen_cycle": 30446627,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.559
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.0277
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Lyophilization-Stability",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1412,44 +2376,130 @@
         },
         "responses": {
           "200": {
-            "description": "B13 | Neuro-Modulation Phase Sync converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "anti_phase_gain": 0.499,
-                  "control_intensity": 0.499,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Neuro-Modulation-Sync",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0066,
-                  "hardware_seal_id": "SEAL-0051003C-538F139697C0B0EA82683FE96D61A83A9757DD409E552A1D1BFF5D1B226D22B5",
-                  "phase_cancellation_zeta": 1.0539,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2B9E61B2624CB3ACECFD722DFEFFAE97",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-10364E442B1D221A5824CAB88D4E1606",
-                  "status": "CONVERGED",
-                  "stimulation_safety_status": "SAFE_THERMAL_ENVELOPE",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0018,
-                    "gen_cycle": 30446629,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5582
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "thermal_drift_suppression_pct": 92.49,
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.0539
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Neuro-Modulation-Sync",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1509,44 +2559,130 @@
         },
         "responses": {
           "200": {
-            "description": "B14 | Genomic CRISPR Ising Optimizer converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "circuit_stability_grade": "HIGH_SPECIFICITY_CRISPR",
-                  "cleavage_specificity_zeta": 1.1156,
-                  "control_intensity": 0.459,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Genomic-CRISPR-Ising",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0239,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-ABDBDEBD62FB2AEDB20B00FD41BDDFE544053F61B6F1F9F41AF18FE8E291A9A4",
-                  "off_target_suppression_ratio": 0.9664,
-                  "optimal_grna_ising_energy": -17.5583,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-6BFA8D812860608753DFFFDB8313EC67",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-4E93BBAD091AF7C184D861D1A3C00611",
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0018,
-                    "gen_cycle": 30446631,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5579
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.1156
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Genomic-CRISPR-Ising",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1606,44 +2742,130 @@
         },
         "responses": {
           "200": {
-            "description": "B15 | Downstream TFF Filtration converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "capsid_integrity_retention_pct": 94.23,
-                  "control_intensity": 0.542,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Downstream-TFF-Filtration",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "fouling_damping_zeta": 1.0256,
-                  "hardware_reflex_ms": 0.0129,
-                  "hardware_seal_id": "SEAL-0051003C-DD8DE3C483C9946088FDC38401F1ED79DD2B2381AF5C79A714B6FC25F7F7738C",
-                  "optimal_flux_lmh": 27.33,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-59474A8155864605710F282ADA93464B",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-3B1F996E7264CF61416B7F3E09632E37",
-                  "shear_denaturation_risk": "LOW",
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.001,
-                    "gen_cycle": 30446632,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5539
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.0256
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Downstream-TFF-Filtration",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1703,44 +2925,130 @@
         },
         "responses": {
           "200": {
-            "description": "B16 | Bioprinting Scaffold Rheology converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "cell_viability_retention_pct": 97.59,
-                  "control_intensity": 0.512,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Bioprinting-Scaffold-Rheology",
-                  "extrusion_fidelity_grade": "CLINICAL_GRADE_FIDELITY",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0244,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-BF222CCBB7A811F512A67310DB31F9C742F896A7C63BEB113251F6FA75DE0C5E",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-16A8670191BF580E615C2CC7D66F0B1A",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-029E2301DEE1A1BFE399415F40E8C257",
-                  "shear_thinning_zeta": 1.0227,
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0016,
-                    "gen_cycle": 30446634,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.557
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "thermal_nutrient_uniformity": 0.9808,
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.0227
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Bioprinting-Scaffold-Rheology",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1800,44 +3108,130 @@
         },
         "responses": {
           "200": {
-            "description": "B17 | Cosmetic Emulsion Stability converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "control_intensity": 0.529,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Cosmetic-Emulsion-Stability",
-                  "droplet_coalescence_resistance": 0.8918,
-                  "emulsion_damping_zeta": 0.9877,
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.023,
-                  "hardware_seal_id": "SEAL-0051003C-B31F7FEC9449FC9A8F69D4B2E57D509707011B588820A97C9644A336C94AF558",
-                  "phase_separation_3yr_risk_pct": 10.92,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-A716A5C4975714EED7AD29D212A4D7DD",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-D02B2466A081D57B15DB1103BA871DD3",
-                  "shelf_stability_grade": "ACCELERATED_WATCH",
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0014,
-                    "gen_cycle": 30446635,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5559
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.9877
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Cosmetic-Emulsion-Stability",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1897,44 +3291,130 @@
         },
         "responses": {
           "200": {
-            "description": "B18 | Transdermal Delivery Twin converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "control_intensity": 0.5,
-                  "dermal_diffusion_equilibrium": 0.7458,
-                  "dermal_penetration_index": 68.63,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Transdermal-Delivery-Twin",
-                  "encapsulation_shear_zeta": 1.0524,
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0234,
-                  "hardware_seal_id": "SEAL-0051003C-EB25A7B73C3191FDC43EBB214BE0AA063C0ABC39208EC73B6D65C0B5F41A5B4F",
-                  "irritation_margin_grade": "DERMAL_SAFE_OPTIMAL",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-2E6936415338C2394E034A1837B79F92",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-83D9E490684376D1063CB449EE76387B",
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0018,
-                    "gen_cycle": 30446637,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.558
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.0524
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Transdermal-Delivery-Twin",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -1994,44 +3474,130 @@
         },
         "responses": {
           "200": {
-            "description": "B19 | Precision Fermentation & Yeast Homeostasis converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "control_intensity": 0.647,
-                  "crabtree_overflow_suppression_pct": 97.23,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Fermentation-Yeast-Homeostasis",
-                  "fermenter_regime": "RESPIRATORY_OPTIMAL",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0342,
-                  "hardware_seal_id": "SEAL-0051003C-145BF68823C688DDC60E5BE8E76AC87D9316775EFC0D4D14E1D5ED672232395C",
-                  "metabolic_flux_zeta": 1.0825,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-F9C52681A8B971EEAC36B5255889C9DA",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-F5B97699DD50BCFC2871E6B8A4BA8F85",
-                  "status": "CONVERGED",
-                  "target_protein_yield_gain_pct": 22.31,
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0019,
-                    "gen_cycle": 30446639,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5587
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.0825
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Fermentation-Yeast-Homeostasis",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -2091,44 +3657,130 @@
         },
         "responses": {
           "200": {
-            "description": "B20 | Enzyme Kinetics & Probiotic Ising converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "activity_retention_pct": 98.81,
-                  "catalytic_stability_zeta": 1.0726,
-                  "control_intensity": 0.475,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Enzyme-Kinetics-Ising",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0195,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-9DB738B0BE82A4725270E735A71BC738F66E32E2D693844F78AF43DEFC4879BB",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "probiotic_symbiosis_ising_energy": -12.8181,
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-F54D44F8DB2F87E6F5C70184807C2470",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-5DB48D0A8CE97896E4F63156E27ADEF1",
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.001,
-                    "gen_cycle": 30446641,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.559
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "thermal_denaturation_margin_c": 28.68,
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.0726
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Enzyme-Kinetics-Ising",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -2188,44 +3840,130 @@
         },
         "responses": {
           "200": {
-            "description": "B21 | Food Rheology & Probiotic Encapsulation converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "control_intensity": 0.518,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Food-Rheology-Encapsulation",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0189,
-                  "hardware_seal_id": "SEAL-0051003C-438DCD4C754E9AD79F686365432FDDFE04B549E974FA8A1969E496FE81F635D9",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "probiotic_viability_pct": 93.17,
-                  "process_stability_grade": "FIBROUS_TEXTURE_OPTIMAL",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-FFDFF015160E47108BD0A060725B0649",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-0C3A8176808C0CDA6FCC34E88D96A71E",
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0013,
-                    "gen_cycle": 30446643,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5558
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "texture_uniformity_index": 0.9611,
                   "track": "BIO_LIFE_SCIENCE",
-                  "viscoelastic_fibrous_zeta": 1.1154,
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.1154
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Food-Rheology-Encapsulation",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -2285,44 +4023,130 @@
         },
         "responses": {
           "200": {
-            "description": "B22 | Elite Sports Biomechanics Prognostics converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "control_intensity": 0.257,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Sports-Biomechanics-Prognostics",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0081,
-                  "hardware_seal_id": "SEAL-0051003C3434510C32333934-4C23B478A856054588AC0AF5AEDED098AC891D7C7C02CD092AF03A0C1EA389EC",
-                  "musculoskeletal_damping_zeta": 1.1019,
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-75B3EB1B90E9B7CEBD470D60450F2763",
-                  "readiness_status": "OPTIMAL",
-                  "recovery_tapering_gain": 0.2568,
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-83F3DE48B6628E89E59A2290CE62C8E9",
-                  "soft_tissue_fatigue_margin_pct": 80.13,
-                  "status": "CONVERGED",
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0014,
-                    "gen_cycle": 30446645,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C3434510C32333934",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5561
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.1019
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Sports-Biomechanics-Prognostics",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -2382,44 +4206,175 @@
         },
         "responses": {
           "200": {
-            "description": "B23 | Equine Subclinical Lameness Diagnostics converged (Zero-PRNG + SEAL-PoPW)",
+            "description": "Live hardware measurement (example captured from the board, MR003 only: ok_mask 0x10).",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "control_intensity": 0.36,
+                  "architecture": "5-Node Parallel Analog HIL (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid)",
+                  "control_intensity": 0.0,
+                  "damping_regime": "Underdamped",
                   "domain": "Equine-Lameness-Diagnostics",
+                  "entropy_ent": 0.0007,
                   "firewall_guard": "ACTIVE_RUST_CH17_PUF",
-                  "hardware_reflex_ms": 0.0227,
-                  "hardware_seal_id": "SEAL-0051003C-DAFC617DD3CC2853708D6E8D0B8C2DA1502AD0E2E9C8CB0B9EA3C94ABA7CC534",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-67368431B37B8E2A924EBA870C7F7452",
-                  "race_readiness_verdict": "RACE_READY",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "seal_popw": "SEAL-POPW-0051003C-46AE45E518358353D450699795BEF381",
-                  "sprint_shock_safety_margin": 80.46,
-                  "status": "CONVERGED",
-                  "subclinical_lameness_index": 22.21,
+                  "hardware_reflex_ms": 0.2002,
+                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
+                  "mean_node_measured_us": 200.2,
+                  "measured_us": 200.2,
+                  "nodes": [
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH0_WORKER1",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 0,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH1_WORKER2",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 1,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.215,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH2_WORKER3",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 2,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.1,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 0,
+                      "bus_slot": "SPI1_CH3_WORKER4",
+                      "entropy_ent": 0.0,
+                      "measured_us": 0.0,
+                      "node_index": 3,
+                      "ovp_tripped": false,
+                      "status_code": 3,
+                      "target_excitation_v": 2.5705,
+                      "v_out_measured_v": 0.0
+                    },
+                    {
+                      "adc_raw_16bit": 1,
+                      "bus_slot": "SPI2_CH17_HYBRID_WORKER5",
+                      "entropy_ent": 0.0007,
+                      "measured_us": 200.2,
+                      "node_index": 4,
+                      "ovp_tripped": false,
+                      "status_code": 0,
+                      "target_excitation_v": 1.525,
+                      "v_out_measured_v": 0.0001
+                    }
+                  ],
+                  "ok_mask": "0x10",
+                  "puf_dynamic_seal": "SEAL-PCAM003-COM3-D2426AB1C34C0FB59A9C1649CEBF2045",
+                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "status": "hardware_measured_5node_hil",
                   "telemetry": {
-                    "entropy_ent": 0.0018,
-                    "gen_cycle": 30446646,
+                    "active_nodes": 1,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "0051003C",
-                    "shock_rate_pct": 200.0,
-                    "v_out_measured_v": 0.5579
+                    "hardware_uid": "3c0051000c51343434393332",
+                    "measured_us": 200.2,
+                    "uart_rtt_ms": 52.058,
+                    "v_out_measured_v": 0.0001
                   },
-                  "tendon_fracture_damping_zeta": 1.034,
                   "track": "BIO_LIFE_SCIENCE",
+                  "uart_rtt_ms": 52.058,
+                  "v_out_measured_v": 0.0001,
+                  "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 1.034
+                  "zeta": 0.05,
+                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
+                  "phi_retention": "ZERO_PII_SCALAR_ONLY"
                 }
               }
             }
           },
           "401": {
-            "description": "Unauthorized direct access to Bio-Life Science Track"
+            "description": "Missing / invalid API key (requests through the public tunnel).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedResponse"
+                },
+                "example": {
+                  "error": "UNAUTHORIZED",
+                  "code": 401,
+                  "domain": "Equine-Lameness-Diagnostics",
+                  "message": "Valid API key or RapidAPI proxy secret required."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/telemetry": {
+      "get": {
+        "tags": [
+          "Hardware Telemetry"
+        ],
+        "operationId": "getTelemetry",
+        "summary": "Live hardware telemetry (public, no key)",
+        "description": "Runs one live cluster ping on the board and returns the gateway snapshot. No authentication.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Snapshot after a live ping (example captured 2026-11-25).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardwareTelemetryResponse"
+                },
+                "example": {
+                  "hardware_connected": true,
+                  "port": "COM3",
+                  "last_ok_mask": 16,
+                  "hardware_uid": "3c0051000c51343434393332",
+                  "last_mean_v_out_v": 0.0,
+                  "last_mean_entropy_ent": 0.0005,
+                  "last_measured_us": 160.4,
+                  "last_uart_rtt_ms": 16.5088,
+                  "total_measurements": 376,
+                  "last_error": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ping failed; body carries the last snapshot.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         }
       }
@@ -2429,33 +4384,370 @@
     "schemas": {
       "HardwareTelemetryResponse": {
         "type": "object",
+        "description": "GET /v1/telemetry: runs one live cluster ping (!p) and returns the gateway snapshot.",
         "properties": {
+          "hardware_connected": {
+            "type": "boolean"
+          },
+          "port": {
+            "type": "string"
+          },
+          "last_ok_mask": {
+            "type": "integer"
+          },
           "hardware_uid": {
-            "type": "string",
-            "example": "0051003C3434510C32333934"
+            "type": "string"
+          },
+          "last_mean_v_out_v": {
+            "type": "number"
+          },
+          "last_mean_entropy_ent": {
+            "type": "number"
+          },
+          "last_measured_us": {
+            "type": "number"
+          },
+          "last_uart_rtt_ms": {
+            "type": "number"
+          },
+          "total_measurements": {
+            "type": "integer"
+          },
+          "last_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "HilNode": {
+        "type": "object",
+        "description": "One cluster node. status_code: 0 OK, 1 OVP cutoff, 2 timeout, 3 offline, 4 busy, 5 error.",
+        "properties": {
+          "node_index": {
+            "type": "integer"
+          },
+          "bus_slot": {
+            "type": "string"
+          },
+          "status_code": {
+            "type": "integer"
+          },
+          "ovp_tripped": {
+            "type": "boolean"
+          },
+          "target_excitation_v": {
+            "type": "number"
           },
           "v_out_measured_v": {
-            "type": "number",
-            "example": 0.5504
+            "type": "number"
+          },
+          "adc_raw_16bit": {
+            "type": "integer"
           },
           "entropy_ent": {
-            "type": "number",
-            "example": 0.0013
+            "type": "number"
           },
-          "shock_rate_pct": {
-            "type": "number",
-            "example": 200.0
+          "measured_us": {
+            "type": "number"
+          }
+        }
+      },
+      "HilTelemetryBlock": {
+        "type": "object",
+        "properties": {
+          "hardware_uid": {
+            "type": "string"
           },
-          "gen_cycle": {
+          "v_out_measured_v": {
+            "type": "number"
+          },
+          "entropy_ent": {
+            "type": "number"
+          },
+          "measured_us": {
+            "type": "number"
+          },
+          "uart_rtt_ms": {
+            "type": "number"
+          },
+          "active_nodes": {
             "type": "integer",
-            "example": 82920115
+            "description": "popcount(ok_mask & 0x1F)"
           },
           "hardware_connected": {
-            "type": "boolean",
-            "example": true
+            "type": "boolean"
+          }
+        }
+      },
+      "HilDomainResponse": {
+        "type": "object",
+        "description": "Response of every scalar/domain endpoint (one gateway handler, execute_hil_domain). All values come from the live MR003 measurement; nothing is simulated.",
+        "required": [
+          "status",
+          "domain",
+          "track",
+          "zeta",
+          "ok_mask",
+          "v_out_measured_v",
+          "telemetry"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "hardware_measured_5node_hil"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string",
+            "enum": [
+              "PHYSICAL_INDUSTRIAL",
+              "BIO_LIFE_SCIENCE"
+            ]
+          },
+          "architecture": {
+            "type": "string"
+          },
+          "zero_cpu_substitution": {
+            "type": "boolean"
+          },
+          "zero_prng_deterministic": {
+            "type": "boolean"
+          },
+          "zeta": {
+            "type": "number",
+            "description": "measured V_out / mean applied target V, clamped 0.05..3.0"
+          },
+          "damping_regime": {
+            "type": "string"
+          },
+          "control_intensity": {
+            "type": "number",
+            "description": "measured V_out / 3.3 V, 0..1"
+          },
+          "measured_us": {
+            "type": "number"
+          },
+          "mean_node_measured_us": {
+            "type": "number"
+          },
+          "hardware_reflex_ms": {
+            "type": "number"
+          },
+          "uart_rtt_ms": {
+            "type": "number"
+          },
+          "v_out_measured_v": {
+            "type": "number"
+          },
+          "entropy_ent": {
+            "type": "number"
+          },
+          "ok_mask": {
+            "type": "string",
+            "description": "hex bitmask of nodes that measured (bit0..3 workers #1..#4, bit4 MR003 worker #5)"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HilNode"
+            }
+          },
+          "seal_popw": {
+            "type": "string"
+          },
+          "hardware_seal_id": {
+            "type": "string"
+          },
+          "puf_dynamic_seal": {
+            "type": "string"
+          },
+          "firewall_guard": {
+            "type": "string"
+          },
+          "telemetry": {
+            "$ref": "#/components/schemas/HilTelemetryBlock"
+          },
+          "regulatory_scope": {
+            "type": "string",
+            "description": "BIO_LIFE_SCIENCE track only"
+          },
+          "phi_retention": {
+            "type": "string",
+            "description": "BIO_LIFE_SCIENCE track only"
+          }
+        }
+      },
+      "IsingResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "hardware_measured_5node_tdm_ising"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "architecture": {
+            "type": "string"
+          },
+          "zero_cpu_substitution": {
+            "type": "boolean"
+          },
+          "zero_prng_deterministic": {
+            "type": "boolean"
+          },
+          "num_spins": {
+            "type": "integer"
+          },
+          "couplings_count": {
+            "type": "integer"
+          },
+          "tdm_sweeps": {
+            "type": "integer"
+          },
+          "spins": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "enum": [
+                -1,
+                1
+              ]
+            }
+          },
+          "ground_state_energy": {
+            "type": "number"
+          },
+          "magnetization": {
+            "type": "number"
+          },
+          "measured_us": {
+            "type": "number"
+          },
+          "hardware_reflex_ms": {
+            "type": "number"
+          },
+          "uart_rtt_ms": {
+            "type": "number"
+          },
+          "v_out_measured_v": {
+            "type": "number"
+          },
+          "entropy_ent": {
+            "type": "number"
+          },
+          "ok_mask": {
+            "type": "string"
+          },
+          "seal_popw": {
+            "type": "string"
+          },
+          "hardware_seal_id": {
+            "type": "string"
+          },
+          "puf_dynamic_seal": {
+            "type": "string"
+          },
+          "firewall_guard": {
+            "type": "string"
+          },
+          "telemetry": {
+            "$ref": "#/components/schemas/HilTelemetryBlock"
+          }
+        }
+      },
+      "UnauthorizedResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "UNAUTHORIZED"
+          },
+          "code": {
+            "type": "integer",
+            "example": 401
+          },
+          "domain": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "HardwareUnavailableResponse": {
+        "type": "object",
+        "description": "Fail-closed: returned instead of any simulated value when the hardware cannot measure.",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "HARDWARE_MEASUREMENT_UNAVAILABLE"
+          },
+          "code": {
+            "type": "integer",
+            "example": 503
+          },
+          "domain": {
+            "type": "string"
+          },
+          "architecture": {
+            "type": "string"
+          },
+          "ok_mask": {
+            "type": "string"
+          },
+          "expected_mask": {
+            "type": "string"
+          },
+          "hardware_connected": {
+            "type": "boolean"
+          },
+          "detail": {
+            "type": "string"
           }
         }
       }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "NEOMA direct API key (NEOMA_DIRECT_API_KEYS). Also accepted as x-neoma-api-key or Authorization: Bearer."
+      },
+      "NeomaApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-neoma-api-key"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "BioApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-neoma-bio-api-key",
+        "description": "Bio track key (NEOMA_BIO_API_KEYS). Accepted only on /v1/bio/* routes."
+      }
     }
-  }
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    },
+    {
+      "NeomaApiKey": []
+    },
+    {
+      "BearerAuth": []
+    },
+    {
+      "BioApiKey": []
+    }
+  ]
 }

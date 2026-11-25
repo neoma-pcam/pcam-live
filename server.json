@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.neoma-pcam/neoma-pcam-mcp",
-  "title": "NEOMA P-CAM Physical AI, Trust Security & Ising MCP Server",
-  "description": "Sub-ms analog silicon co-processor for 10-domain physical equilibrium, 64-spin Ising, wave physical trust security, and zero-PRNG AI governance compliance.",
+  "title": "NEOMA P-CAM 5-Node Parallel Analog HIL & Ising MCP Server",
+  "description": "5-Node Parallel Analog Hardware-in-the-Loop (HIL) cluster (4x STM32H743 SPI1 CH0-CH3 + 1x STM32H743 SPI2 CH17 Hybrid Interface/Worker, PA8 300kHz PWM -> PA1 16-bit ADC, DWT->CYCCNT measured_us, Fail-Closed HTTP 503).",
   "websiteUrl": "https://neoma-pcam.github.io/pcam-live/",
   "icons": [
     {
@@ -15,7 +15,7 @@
     "url": "https://github.com/neoma-pcam/pcam-live",
     "source": "github"
   },
-  "version": "1.1.0",
+  "version": "7.0.0",
   "remotes": [
     {
       "type": "streamable-http",

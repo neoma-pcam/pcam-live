@@ -55,3 +55,17 @@ benchmarks/.cache/
 # Environment and Secrets
 .env
 *.env
+.env.*
+!.env.example
+
+# Local backups, logs and runtime state (may contain secrets / subscriber data)
+*.bak
+*.bak_*
+*.log
+pcam-gateway/aws_subscribers.json
+pcam_firewall.py
+pcam_watchdog.ps1
+check_errs.py
+
+# Published benchmark results (exception to *.csv above)
+!benchmarks/nasa_b0005_public_run.csv

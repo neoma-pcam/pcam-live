@@ -5,7 +5,7 @@ import { z } from "zod";
 
 const PORT = Number(process.env.PORT || "8080");
 const PCAM_API_URL = (process.env.PCAM_API_URL || "https://api.neoma-pcam.com").replace(/\/+$/, "");
-const PCAM_MCP_API_KEY = process.env.PCAM_MCP_API_KEY || "NEOMA-MCPIZE-8462D2DDF488411496A02262EADDE1D1";
+const PCAM_MCP_API_KEY = process.env.PCAM_MCP_API_KEY || "";
 
 // Log key loaded status without exposing sensitive credentials
 console.log(`[NEOMA] API key loaded: ${Boolean(process.env.NEOMA_API_KEY?.trim())}`);

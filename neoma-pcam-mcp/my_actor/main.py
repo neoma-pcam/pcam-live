@@ -14,7 +14,7 @@ if APIFY_API_KEY:
     os.environ["APIFY_API_KEY"] = APIFY_API_KEY
 
 PCAM_BASE_URL = os.getenv("PCAM_BASE_URL", "https://api.neoma-pcam.com")
-PCAM_API_KEY = os.getenv("PCAM_API_KEY", "neoma_apify_actor_57087cb54637c7f01ef1089e11320c67")
+PCAM_API_KEY = os.getenv("PCAM_API_KEY", "")
 SEAL_PREFIX = "SEAL-PCAM003-COM3-"
 DOMAIN_ENDPOINTS = {
     "universal": "/v1/solve-universal-equilibrium",
