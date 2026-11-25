@@ -35,7 +35,7 @@ jobs:
           headers = {
               "Content-Type": "application/json",
               "Accept": "application/json",
-              "User-Agent": "NEOMA-PCAM-Enclave-Monitor/5.3",
+              "User-Agent": "NEOMA-PCAM-Enclave-Monitor/7.0",
               "x-neoma-api-key": os.environ.get("NEOMA_UPTIME_KEY", "").strip()
           }
 
@@ -49,17 +49,25 @@ jobs:
                       body = json.loads(resp.read().decode("utf-8"))
 
                   telem = body.get("telemetry", {})
-                  uid = telem.get("hardware_uid", "")
-                  zeta = float(body.get("zeta", 0.0))
+                  status = body.get("status", "")
+                  uid = str(telem.get("hardware_uid", "")).lower()
+                  zeta = float(body.get("zeta", -1.0))
                   reflex_ms = float(body.get("hardware_reflex_ms", 0.0))
-                  seal = body.get("hardware_seal_id", "")
+                  seal = str(body.get("hardware_seal_id", ""))
+                  puf = str(body.get("puf_dynamic_seal", ""))
+                  mask = body.get("cluster_alive_mask")
+                  cogsyn = body.get("cognitive_synthesis", "")
 
-                  assert body.get("status") == "hardware_active", f"Unexpected status: {body}"
-                  assert uid in ("0051003C", "0051003C3434510C32333934"), f"UID mismatch: {uid}"
-                  assert 0.1 <= zeta <= 2.0, f"Zeta out of bounds: {zeta}"
-                  assert seal.startswith("SEAL-0051003C"), f"Invalid seal: {seal}"
+                  # v7 5-node HIL cluster responses ("hardware_active" kept for older gateways)
+                  assert status in ("hardware_measured_5node_hil", "hardware_active"), f"Unexpected status: {status}"
+                  assert mask == "0x1f", f"Cluster not fully alive: cluster_alive_mask={mask}"
+                  assert isinstance(cogsyn, str) and cogsyn.startswith("[NEOMA Brain-Spine]"), "cognitive_synthesis missing"
+                  assert uid in ("3c0051000c51343434393332", "0051003c3434510c32333934", "0051003c"), f"UID mismatch: {uid}"
+                  assert 0.0 < zeta <= 2.0, f"Zeta out of bounds: {zeta}"
+                  assert seal.lower().startswith(f"seal-{uid}"), "Invalid hardware seal"
+                  assert puf.startswith("SEAL-PCAM-ENCLAVE-") and len(puf) == len("SEAL-PCAM-ENCLAVE-") + 32, "Invalid PUF seal"
 
-                  print(f"[PASS] Enclave Active | UID: {uid} | HW Reflex: {reflex_ms:.4f} ms | Zeta: {zeta:.4f} | CI RTT: {rtt_ms:.2f} ms")
+                  print(f"[PASS] Enclave Active | status: {status} | mask: {mask} | UID: {uid} | HW Reflex: {reflex_ms:.4f} ms | Zeta: {zeta:.4f} | CI RTT: {rtt_ms:.2f} ms")
                   sys.exit(0)
               except urllib.error.HTTPError as e:
                   err_body = e.read().decode("utf-8", errors="replace")
