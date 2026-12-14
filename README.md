@@ -1,10 +1,5 @@
 # NEOMA P-CAM v7.0.0 — Analog HIL Cluster Gateway (3 Active Nodes)
 
-> **[PAUSED — Hardware Sensor Revision (Rev.B)]** Public access to NEOMA P-CAM (/mcp and REST API) is voluntarily paused while we complete a physical analog front-end revision (Rev.B) to ensure genuine medium-coupled picosecond sensing before public release.
->
-> **[일시중지 — 하드웨어 센서 보완 (Rev.B)]** NEOMA P-CAM 공개 MCP 및 API는 물리 매질을 통과한 피코초 파동이 온전히 검출되도록 수신 아날로그 프론트엔드(Rev.B)를 보완할 때까지 자발적으로 임시 중단됩니다.
-
-
 [![Glama MCP Server](https://glama.ai/mcp/servers/@neoma-pcam/pcam-live/badges/card.svg)](https://glama.ai/mcp/servers/@neoma-pcam/pcam-live)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/neoma-pcam/pcam-live)
 [![neoma-pcam/pcam-live MCP server](https://glama.ai/mcp/servers/neoma-pcam/pcam-live/badges/score.svg)](https://glama.ai/mcp/servers/neoma-pcam/pcam-live)

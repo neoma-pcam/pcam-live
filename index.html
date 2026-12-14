@@ -922,7 +922,7 @@
 
             if (!res.ok) {
                 if (res.status === 429) {
-                    alert('[Rate Limit Exceeded (429)] 분당 최대 10회 체험 제한이 적용되었습니다. 잠시 후 다시 시도해 주세요.');
+                    alert('[Rate Limit Exceeded (429)] Too many requests. Please wait a moment and try again.');
                     return;
                 }
                 const errData = await res.json().catch(() => ({}));
