@@ -219,7 +219,7 @@ def run(input_data: dict, solver_params: dict, extra_arguments: dict) -> dict:
         "hardware_seal_id": resp_data.get("hardware_seal_id"),
         "puf_dynamic_seal": resp_data.get("puf_dynamic_seal"),
         "firewall_guard": resp_data.get("firewall_guard"),
-        "status": resp_data.get("status", "hardware_active"),
+        "status": resp_data.get("status", ""),
         "num_spins": num_spins,
         "couplings_count": resp_data.get("couplings_count", len(couplings)),
         "relaxation_sweeps": resp_data.get("relaxation_sweeps"),

@@ -76,7 +76,7 @@ def run_live_battery_hardware_audit():
     seal = str(result.get("hardware_seal_id", ""))
     zeta = float(result.get("zeta", 0.0))
 
-    assert result.get("status") == "hardware_active", f"Unexpected status: {result}"
+    assert result.get("status") in ("hardware_measured_5node_hil", "hardware_active"), f"Unexpected status: {result}"
     assert uid.startswith(EXPECTED_UID_PREFIX), f"Hardware UID mismatch: {uid}"
     assert seal.startswith(f"SEAL-{EXPECTED_UID_PREFIX}"), f"Invalid SEAL-PoPW: {seal}"
 

@@ -19,7 +19,7 @@ class ReflexSignal:
     est_slippage_saved_usd: float
 
 class PCAMShockShield:
-    def __init__(self, api_key: Optional[str] = None, base_url: str = "https://neoma-p-cam-quant-reflex-hft.p.rapidapi.com"):
+    def __init__(self, api_key: Optional[str] = None, base_url: str = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com"):
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
         self.tick_count = 0
@@ -68,7 +68,7 @@ class PCAMShockShield:
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["X-RapidAPI-Key"] = self.api_key
-            headers["X-RapidAPI-Host"] = "neoma-p-cam-quant-reflex-hft.p.rapidapi.com"
+            headers["X-RapidAPI-Host"] = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 
         try:
             res = requests.post(f"{self.base_url}/v1/quant/predict", json=payload, headers=headers, timeout=5.0)
@@ -113,6 +113,6 @@ class PCAMShockShield:
         print(f" ✔ Estimated Slippage Saved (USD) : ~${self.total_saved_usd:,.2f} USD (1 BTC depth)")
         print("-" * 78)
         print(" Protect your 24/7 production market-making bots with zero slippage:")
-        print(" 👉 PRO Tier ($499/mo)   : https://rapidapi.com/neoma-physical-ai/api/neoma-p-cam-quant-reflex-hft")
+        print(" 👉 PRO Tier ($499/mo)   : https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1")
         print(" 👉 ULTRA Tier ($2,499/mo): Full 10,000 req/sec colocation bandwidth")
         print("=" * 78 + "\n")

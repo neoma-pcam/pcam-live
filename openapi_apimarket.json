@@ -495,7 +495,7 @@
                       "type": "number"
                     },
                     "status": {
-                      "example": "hardware_active",
+                      "example": "hardware_measured_5node_hil",
                       "type": "string"
                     },
                     "zero_prng_damping_stability": {
@@ -789,7 +789,7 @@
                       "type": "array"
                     },
                     "status": {
-                      "example": "hardware_active",
+                      "example": "hardware_measured_5node_tdm_ising",
                       "type": "string"
                     },
                     "zeta": {
@@ -1772,7 +1772,7 @@
                       "type": "string"
                     },
                     "status": {
-                      "example": "hardware_active",
+                      "example": "hardware_measured_5node_hil",
                       "type": "string"
                     },
                     "trust_score": {
@@ -2861,7 +2861,7 @@
                   "properties": {
                     "status": {
                       "type": "string",
-                      "example": "hardware_active"
+                      "example": "hardware_measured_5node_hil"
                     },
                     "domain": {
                       "type": "string",
@@ -3107,7 +3107,7 @@
                   "properties": {
                     "status": {
                       "type": "string",
-                      "example": "hardware_active"
+                      "example": "hardware_measured_5node_hil"
                     },
                     "domain": {
                       "type": "string",
@@ -3356,7 +3356,7 @@
                   "properties": {
                     "status": {
                       "type": "string",
-                      "example": "hardware_active"
+                      "example": "hardware_measured_5node_hil"
                     },
                     "domain": {
                       "type": "string",
@@ -3768,7 +3768,7 @@
             "type": "integer"
           },
           "status": {
-            "example": "hardware_active",
+            "example": "hardware_measured_5node_hil",
             "type": "string"
           },
           "telemetry": {

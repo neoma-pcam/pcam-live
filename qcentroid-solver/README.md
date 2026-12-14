@@ -2,7 +2,7 @@
 
 Official QCentroid platform solver adapter for the **NEOMA P-CAM 64-Spin Room-Temperature Physical Ising Co-Processor**.
 
-This adapter connects QCentroid Workbench users directly to live physical analog silicon to solve combinatorial optimization problems (Max-Cut, QUBO, and native Ising Hamiltonians) with sub-0.02ms hardware reflex latencies and cryptographic Silicon Root-of-Trust receipts.
+This adapter connects QCentroid Workbench users directly to live physical analog silicon to solve combinatorial optimization problems (Max-Cut, QUBO, and native Ising Hamiltonians) and returns the measured hardware readout with cryptographic Silicon Root-of-Trust receipts. On the current 3-node cluster a 4-spin solve takes about 10 ms of measured hardware time; the returned assignment is the hardware readout and is not guaranteed to be the optimum, so check `ground_state_energy` against your own bound.
 
 ---
 
@@ -84,28 +84,30 @@ The solver returns a dictionary with the following fields:
 
 ```json
 {
-  "status": "hardware_active",
   "problem_type": "max_cut",
-  "spins": [1, -1, 1, -1],
-  "binary_solution": [1, 0, 1, 0],
-  "partitions": [1, 0, 1, 0],
-  "ground_state_energy": -2.0,
-  "magnetization": 0.0,
-  "hardware_reflex_ms": 0.0111,
-  "hardware_seal_id": "SEAL-450034001751333332343933-...",
-  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-...",
+  "spins": [-1, 1, 1, 1],
+  "binary_solution": [0, 1, 1, 1],
+  "partitions": [0, 1, 1, 1],
+  "ground_state_energy": 0.0,
+  "magnetization": 0.5,
+  "hardware_reflex_ms": 10.2019,
+  "hardware_seal_id": "SEAL-450034001751333332343933-D6B38C72...",
+  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-DE097703...",
   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
+  "status": "hardware_measured_5node_tdm_ising",
   "num_spins": 4,
   "couplings_count": 4,
-  "relaxation_sweeps": 1,
+  "relaxation_sweeps": null,
   "equilibrium_converged": true,
   "domain": "Ising-64Spin-Hamiltonian",
-  "zeta": 1.05
+  "zeta": null
 }
 ```
 
+The example above is a real response captured on 2026-12-15 for the 4-node ring (C_4) in `app.py`. In that run the readout cut 2 of the 4 edges (the optimum cuts all 4); repeated runs return different assignments.
+
 - `partitions`: For Max-Cut problems, an array of `0` and `1` indicating the partition assignment for each vertex.
-- `hardware_reflex_ms`: Pure physical silicon convergence time in milliseconds.
+- `hardware_reflex_ms`: Measured hardware time for the solve in milliseconds, as reported by the gateway.
 - `puf_dynamic_seal`: Live cryptographic attestation derived from physical silicon entropy and substrate state.
 
 ---

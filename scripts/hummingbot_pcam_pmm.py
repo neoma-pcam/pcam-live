@@ -88,7 +88,7 @@ class PcamPmmStrategy(StrategyV2Base):
         headers = {"Content-Type": "application/json"}
         if self.config.rapidapi_key:
             headers["X-RapidAPI-Key"] = self.config.rapidapi_key
-            headers["X-RapidAPI-Host"] = "neoma-p-cam-quant-reflex-hft.p.rapidapi.com"
+            headers["X-RapidAPI-Host"] = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 
         try:
             async with aiohttp.ClientSession() as session:

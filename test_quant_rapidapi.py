@@ -10,7 +10,7 @@ import argparse
 import requests
 
 # RapidAPI 호스트 및 엔드포인트 설정
-RAPIDAPI_HOST = "neoma-p-cam-quant-reflex-hft.p.rapidapi.com"
+RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 ENDPOINT_URL = f"https://{RAPIDAPI_HOST}/v1/quant/predict"
 
 def test_quant_hft(api_key: str):

@@ -46,7 +46,7 @@ class PCAMHummingbotConfig(StrategyV2ConfigBase):
     order_refresh_time: int = Field(default=15, client_data=None)
 
     # P-CAM 설정
-    pcam_host: str = Field(default="https://neoma-p-cam-quant-reflex-hft.p.rapidapi.com", client_data=None)
+    pcam_host: str = Field(default="https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com", client_data=None)
     rapidapi_key: str = Field(default="", client_data=None)
 
 class PCAMHummingbotStrategy(StrategyV2Base):
@@ -139,7 +139,7 @@ class PCAMHummingbotStrategy(StrategyV2Base):
         headers = {"Content-Type": "application/json"}
         if self.config.rapidapi_key:
             headers["X-RapidAPI-Key"] = self.config.rapidapi_key
-            headers["X-RapidAPI-Host"] = "neoma-p-cam-quant-reflex-hft.p.rapidapi.com"
+            headers["X-RapidAPI-Host"] = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 
         try:
             async with aiohttp.ClientSession() as session:

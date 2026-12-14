@@ -26,7 +26,7 @@ def get_gateway_config(use_local: bool, use_rapidapi: bool):
         headers = {"Content-Type": "application/json"}
         print(" * Target Host  : Local Edge Node (127.0.0.1:8000)")
     elif use_rapidapi:
-        endpoint = "https://gp-pcam-universal-physical-solver.p.rapidapi.com/v1/solve-universal-equilibrium"
+        endpoint = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/solve-universal-equilibrium"
         api_key = os.environ.get("RAPIDAPI_KEY")
         print(" * Target Host  : RapidAPI Enterprise Hub")
         if not api_key:
@@ -34,7 +34,7 @@ def get_gateway_config(use_local: bool, use_rapidapi: bool):
             sys.exit(1)
         headers = {
             "Content-Type": "application/json",
-            "x-rapidapi-host": "gp-pcam-universal-physical-solver.p.rapidapi.com",
+            "x-rapidapi-host": "neoma-p-cam-hyper-physical-control1.p.rapidapi.com",
             "x-rapidapi-key": api_key,
         }
     else:

@@ -987,7 +987,7 @@
             endpoint: '/v1/solve-universal-equilibrium',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "flux_potential_v": 0.85, "gradient_velocity": 0.05, "gradient_acceleration": 9.81, "active_strain": 0.002 },
-            response: { "status": "hardware_active", "domain": "Universal-Equilibrium", "zeta": 0.9981, "hardware_reflex_ms": 0.0066, "telemetry": { "v_out_measured_v": 0.5504 } }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Universal-Equilibrium", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_1", "ok_mask": "0x01", "measured_us": 546.6, "hardware_reflex_ms": 0.5466, "zeta": 0.000971, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0112}
         },
         {
             id: 'quant',
@@ -995,7 +995,7 @@
             endpoint: '/v1/quant/predict',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "lob_imbalance": 0.85, "tick_velocity": 125.4, "spread_bps": 1.2 },
-            response: { "status": "hardware_active", "domain": "Quant-HFT", "zeta": 1.052, "hardware_reflex_ms": 0.0066, "telemetry": { "v_out_measured_v": 0.5504 } }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Quant-Microstructure", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_1", "ok_mask": "0x01", "measured_us": 2001.9, "hardware_reflex_ms": 2.0019, "zeta": 0.000265, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0099}
         },
         {
             id: 'battery',
@@ -1003,7 +1003,7 @@
             endpoint: '/v1/battery/predict',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "internal_temp_c": 45.2, "charge_rate_c": 3.5, "impedance_ohm": 0.012 },
-            response: { "status": "hardware_active", "domain": "Battery-Energetics", "zeta": 0.895, "hardware_reflex_ms": 0.0072, "telemetry": { "v_out_measured_v": 0.5504 } }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Battery-Energetics", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_5", "ok_mask": "0x10", "measured_us": 28.3, "hardware_reflex_ms": 0.0283, "zeta": 0.018754, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0034}
         },
         {
             id: 'pharma',
@@ -1011,7 +1011,7 @@
             endpoint: '/v1/pharma/predict',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "impeller_rpm": 250, "fluid_viscosity_cp": 1.5, "shear_stress_pa": 0.45 },
-            response: { "status": "hardware_active", "domain": "Pharma-Fluidics", "zeta": 0.950, "hardware_reflex_ms": 0.0081, "telemetry": { "v_out_measured_v": 0.5504 } }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Pharma-Bioreactor", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_2", "ok_mask": "0x02", "measured_us": 149.3, "hardware_reflex_ms": 0.1493, "zeta": 0.003557, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0155}
         },
         {
             id: 'robotics',
@@ -1019,7 +1019,7 @@
             endpoint: '/v1/robotics/predict',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "joint_torque_nm": 45.5, "angular_velocity_rads": 3.14, "singularity_proximity": 0.92 },
-            response: { "status": "hardware_active", "domain": "Robotics-Compliance", "zeta": 1.120, "hardware_reflex_ms": 0.0068, "telemetry": { "v_out_measured_v": 0.5504 } }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Robotic-Compliance", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_5", "ok_mask": "0x10", "measured_us": 20.3, "hardware_reflex_ms": 0.0203, "zeta": 0.026136, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0004}
         },
         {
             id: 'mobility',
@@ -1027,7 +1027,7 @@
             endpoint: '/v1/mobility/predict',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "wheel_slip_ratio": 0.15, "vertical_accel_g": 1.2, "steering_angle_deg": 5.5 },
-            response: { "status": "hardware_active", "domain": "Mobility-Dynamics", "zeta": 0.980, "hardware_reflex_ms": 0.0075, "telemetry": { "v_out_measured_v": 0.5504 } }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Mobility-Dynamics", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_1", "ok_mask": "0x01", "measured_us": 2003.2, "hardware_reflex_ms": 2.0032, "zeta": 0.000265, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0101}
         },
         {
             id: 'chemistry',
@@ -1035,7 +1035,7 @@
             endpoint: '/v1/chemistry/predict',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "reactor_temp_k": 350.15, "pressure_bar": 5.2, "reactant_concentration": 0.85 },
-            response: { "status": "hardware_active", "domain": "Chemistry-Kinetics", "zeta": 1.015, "hardware_reflex_ms": 0.0079, "telemetry": { "v_out_measured_v": 0.5504 } }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Precision-Chemistry", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_5", "ok_mask": "0x10", "measured_us": 25.7, "hardware_reflex_ms": 0.0257, "zeta": 0.020651, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0027}
         },
         {
             id: 'ising',
@@ -1043,7 +1043,7 @@
             endpoint: '/v1/ising/solve',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "num_spins": 4, "fields": [0.5, -0.3, 0.2, -0.4], "couplings": [[0, 1, 1.0], [1, 2, -0.8], [2, 3, 0.6]] },
-            response: { "status": "hardware_active", "domain": "Ising-64Spin-Hamiltonian", "num_spins": 4, "ground_state_energy": -2.3, "equilibrium_converged": true, "hardware_seal_id": "SEAL-450034001751333332343933-..." }
+            response: {"status": "hardware_measured_5node_tdm_ising", "domain": "Ising-64Spin-Hamiltonian", "ok_mask": "0x13", "measured_us": 8002.1, "hardware_reflex_ms": 8.0021, "v_out_measured_v": 0.0132, "num_spins": 4, "ground_state_energy": -1.0, "hardware_seal_id": "SEAL-450034001751333332343933-310B6C2EC8F905FCCE7F89C96FA3318D6AF7B2F84477B3021DD9FE7412B39280"}
         },
         {
             id: 'security',
@@ -1051,7 +1051,7 @@
             endpoint: '/v1/security/trust-gate',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "session_id": "sess-fintech-001", "action_type": "payment_auth", "wave_telemetry": [0.42, 0.44, 0.41, 0.43], "spatial_context": "seoul-enclave-vault-01", "liveness_score": 0.99 },
-            response: { "status": "hardware_active", "domain": "Physical-Trust-Security", "gate_decision": "ALLOW", "session_revoked": false, "action_permitted": true, "fused_dynamic_signature": "SEAL-TRUST-CH17-45003400-..." }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Physical-Trust-Security", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_1", "ok_mask": "0x01", "measured_us": 1761.8, "hardware_reflex_ms": 1.7618, "zeta": 0.000301, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0121}
         },
         {
             id: 'governance',
@@ -1059,7 +1059,7 @@
             endpoint: '/v1/governance/audit-gate',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "agent_id": "agent-autonomous-01", "model_id": "frontier-reasoning-node", "risk_classification": "high_risk_eu_ai_act", "autonomy_pressure": 0.35, "drift_score": 0.12, "hallucination_index": 0.08, "human_oversight_active": false },
-            response: { "status": "hardware_active", "domain": "AI-Governance-Compliance", "governance_verdict": "COMPLIANT_EXECUTE", "execution_permitted": true, "compliance_certificate_seal": "SEAL-GOV-CH17-45003400-..." }
+            response: {"status": "hardware_measured_5node_hil", "domain": "AI-Governance-Compliance", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_1", "ok_mask": "0x01", "measured_us": 2001.4, "hardware_reflex_ms": 2.0014, "zeta": 0.000265, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0099}
         },
         {
             id: 'datacenter',
@@ -1067,7 +1067,7 @@
             endpoint: '/v1/physical/datacenter-thermal',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "state_scalars": [0.45, 0.52, 0.48, 0.50], "context_id": "dc-cluster-rack-01", "target_damping": 0.98 },
-            response: { "status": "CONVERGED", "track": "PHYSICAL_INFRA", "domain": "Datacenter-Thermal", "estimated_gpu_power_saved_pct": 83.08, "thermal_stability_index": 0.9842, "cooling_regime": "SUB_MS_THERMAL_DISSIPATION", "silicon_reflex_ms": 0.0079 }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Datacenter-Thermal", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_5", "ok_mask": "0x10", "measured_us": 522.8, "hardware_reflex_ms": 0.5228, "zeta": 0.001015, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0131, "track": "PHYSICAL_INDUSTRIAL"}
         },
         {
             id: 'grid',
@@ -1075,7 +1075,7 @@
             endpoint: '/v1/physical/grid-stability',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "state_scalars": [0.49, 0.51, 0.50, 0.50], "context_id": "grid-substation-phase-01", "target_damping": 0.98 },
-            response: { "status": "CONVERGED", "track": "PHYSICAL_INFRA", "domain": "Grid-Stability", "frequency_damping_ms": 0.0079, "spin_load_balance_score": 0.976, "effective_damping_zeta": 0.9842, "silicon_reflex_ms": 0.0079 }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Grid-Stability", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_1", "ok_mask": "0x01", "measured_us": 2001.9, "hardware_reflex_ms": 2.0019, "zeta": 0.000265, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0128, "track": "PHYSICAL_INDUSTRIAL"}
         },
         {
             id: 'coldchain',
@@ -1083,7 +1083,7 @@
             endpoint: '/v1/logistics/coldchain-homeostasis',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "flux_potential_v": 0.52, "gradient_velocity": 480.0, "gradient_acceleration": 14200.0, "active_strain": 1.28 },
-            response: { "status": "hardware_active", "domain": "ColdChain-Phase", "zeta": 0.985, "hardware_reflex_ms": 0.0075, "domain_metrics": { "latent_heat_intrusion_damping_pct": 98.2, "recrystallization_prevention_margin_k": 3.8, "door_open_thermal_recovery_ms": 16.4 } }
+            response: {"status": "hardware_measured_5node_hil", "domain": "ColdChain-Phase", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_2", "ok_mask": "0x02", "measured_us": 283.0, "hardware_reflex_ms": 0.283, "zeta": 0.001876, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0193}
         },
         {
             id: 'semicon',
@@ -1091,7 +1091,7 @@
             endpoint: '/v1/semicon/thermal-twin',
             rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "flux_potential_v": 0.84, "gradient_velocity": 910.0, "gradient_acceleration": 27500.0, "active_strain": 1.85 },
-            response: { "status": "hardware_active", "domain": "Semicon-Thermal-Twin", "zeta": 0.992, "hardware_reflex_ms": 0.0078, "digital_twin_scope": "CLOUD_R2R_DIGITAL_TWIN_ONLY", "domain_metrics": { "plasma_ignition_thermal_flux_arrest_pct": 98.9, "r2r_temperature_recipe_correction_milli_c": 12.4, "esc_isothermal_stability_index": 0.995 } }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Semicon-Thermal-Twin", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_2", "ok_mask": "0x02", "measured_us": 1453.1, "hardware_reflex_ms": 1.4531, "zeta": 0.000365, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0197}
         },
         {
             id: 'actuator-health',
@@ -1099,7 +1099,7 @@
             endpoint: '/v1/diagnostics/actuator-health',
             rapidapi: 'https://api.neoma-pcam.com/aws-marketplace/register',
             payload: { "actuator_id": "robot-arm-j2-harmonic", "flux_potential_v": 0.62, "gradient_velocity": 510.0, "gradient_acceleration": 15200.0, "active_strain": 1.42, "operating_temp_c": 44.5, "load_ratio": 0.72 },
-            response: { "status": "hardware_active", "domain": "Actuator-Health-Diagnostics", "actuator_id": "robot-arm-j2-harmonic", "zeta": 0.9964, "stiffness_retention_pct": 91.52, "hysteresis_energy_loss_j": 2.412, "health_score": 88.95, "health_grade": "OPTIMAL", "recommended_damping_gain": 0.486, "hardware_reflex_ms": 0.0066, "seal_popw": "SEAL-POPW-45003400-..." }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Actuator-Health-Diagnostics", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_5", "ok_mask": "0x10", "measured_us": 337.3, "hardware_reflex_ms": 0.3373, "zeta": 0.001574, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0117, "seal_popw": "SEAL-POPW-45003400-0549E60841B032CF17FE7B5B9FCDA8F7"}
         },
         {
             id: 'actuator-3yr',
@@ -1107,7 +1107,7 @@
             endpoint: '/v1/prognostics/3yr-lifecycle',
             rapidapi: 'https://api.neoma-pcam.com/aws-marketplace/register',
             payload: { "actuator_id": "robot-arm-j2-harmonic", "flux_potential_v": 0.62, "gradient_velocity": 510.0, "gradient_acceleration": 15200.0, "active_strain": 1.42, "daily_operating_hours": 16.0, "duty_load_factor": 0.75, "ambient_temp_c": 35.0 },
-            response: { "status": "hardware_active", "domain": "Actuator-3Yr-Lifecycle", "actuator_id": "robot-arm-j2-harmonic", "rul_months": 28.45, "optimal_replacement_month": 24.18, "degradation_trajectory": [ { "month": 0, "predicted_zeta": 0.994, "stiffness_retention_pct": 91.15, "projected_grade": "OPTIMAL" }, { "month": 12, "predicted_zeta": 0.861, "stiffness_retention_pct": 81.94, "projected_grade": "OPTIMAL" }, { "month": 36, "predicted_zeta": 0.562, "stiffness_retention_pct": 59.82, "projected_grade": "WATCH" } ], "seal_popw": "SEAL-POPW-45003400-..." }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Actuator-3Yr-Lifecycle", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_5", "ok_mask": "0x10", "measured_us": 241.4, "hardware_reflex_ms": 0.2414, "zeta": 0.002199, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.0107, "seal_popw": "SEAL-POPW-45003400-8D3A3759CA99AD0852744CFE6C70B6E8"}
         },
         {
             id: 'actuator-stress',
@@ -1115,7 +1115,7 @@
             endpoint: '/v1/simulation/actuator-stress-matrix',
             rapidapi: 'https://api.neoma-pcam.com/aws-marketplace/register',
             payload: { "actuator_id": "robot-arm-j2-harmonic", "flux_potential_v": 0.62, "gradient_velocity": 510.0, "gradient_acceleration": 15200.0, "active_strain": 1.42, "impulse_overload_pct": 180.0, "emergency_stop_g": 4.5, "thermal_spike_c": 65.0 },
-            response: { "status": "hardware_active", "domain": "Actuator-Stress-Matrix", "actuator_id": "robot-arm-j2-harmonic", "summary_comparison": { "average_overshoot_reduction_vs_pid_pct": 94.82, "average_settling_speedup_vs_pid_x": 28.45, "worst_case_state": "projected_3yr_36m" }, "scenario_matrix": [ { "state_key": "current_0m", "peak_overshoot_pct": 1.15, "settling_time_ms": 14.2, "risk_level": "LOW" }, { "state_key": "projected_1yr_12m", "peak_overshoot_pct": 2.42, "settling_time_ms": 19.6, "risk_level": "LOW" }, { "state_key": "projected_3yr_36m", "peak_overshoot_pct": 5.84, "settling_time_ms": 28.9, "risk_level": "MODERATE" } ], "seal_popw": "SEAL-POPW-45003400-..." }
+            response: {"status": "hardware_measured_5node_hil", "domain": "Actuator-Stress-Matrix", "cluster_alive_mask": "0x13", "routed_node": "HIL_NODE_5", "ok_mask": "0x10", "measured_us": 755.2, "hardware_reflex_ms": 0.7552, "zeta": 0.000703, "damping_regime": "RESONANT_UNDERDAMPED", "v_out_measured_v": 0.008, "seal_popw": "SEAL-POPW-45003400-04D73B1F01946D4F8018E2B854543225"}
         }
     ];
 

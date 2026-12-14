@@ -16,7 +16,7 @@ class PCAMSampler(dimod.Sampler):
 
     properties = {
         "description": "NEOMA P-CAM 64-Spin Room-Temperature Physical Ising Solver",
-        "version": "1.0.3",
+        "version": "1.0.4",
         "max_variables": 64,
         "category": "physical_in_material_ising_solver",
     }

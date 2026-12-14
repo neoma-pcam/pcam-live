@@ -7,7 +7,7 @@ import time
 import requests
 
 # 1. API Configuration
-RAPIDAPI_URL = "https://gp-pcam-universal-physical-solver.p.rapidapi.com/v1/solve-universal-equilibrium"
+RAPIDAPI_URL = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/solve-universal-equilibrium"
 RAPIDAPI_KEY = "YOUR_RAPIDAPI_KEY"  # Replace with your RapidAPI Key
 
 headers = {
