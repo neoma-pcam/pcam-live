@@ -43,6 +43,7 @@ P-CAM is not a language model. It gives LLMs and AI agents a source of **physica
 - **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP, tools `solve_nonlinear_equilibrium` and `solve_ising_optimization`) or the REST domain routes. Every answer is a live hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`) bound to a hardware seal, so a model can cite measured values instead of generating them.
 - **Hallucination control:** physical statements are taken from these measured, sealed fields. When the hardware cannot measure, the gateway returns `HTTP 503` instead of a fabricated value, so an agent never receives invented physics. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.
 - **Embodied state:** a client can place the measured fields into the model context as the model's embodied physical state. The encoding is done on the client side; there is no separate REST route for it.
+- **First-pass diagnosis:** every successful measurement also carries `diagnosis` (derived, unsealed): a rule-based `state` (`HEALTHY` / `ATTENTION` / `DEGRADED`), codes with the measured values they were decided from, a one-line `summary` and allowed `next_steps`. A model can answer in three parts (initial diagnosis, plain explanation, next step) from these fields alone. The MCP server returns the same guidance in `initialize.instructions` and the prompt `pcam_diagnose`; code table in [llms.txt](llms.txt).
 
 ### Authentication
 

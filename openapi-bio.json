@@ -4266,6 +4266,9 @@
             "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
             "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 200.20us measured silicon reflex -> Brain: Rehab-Homeostasis equilibrium state handed to embodied LM (Zero-PRNG)"
           },
+          "diagnosis": {
+            "$ref": "#/components/schemas/Diagnosis"
+          },
           "routing": {
             "type": "string",
             "enum": [
@@ -4545,6 +4548,9 @@
           "cognitive_synthesis": {
             "type": "string",
             "description": "Deterministic one-line template built from domain, measured_us and the mask fields of this response (no language model runs in the gateway)."
+          },
+          "diagnosis": {
+            "$ref": "#/components/schemas/Diagnosis"
           }
         },
         "required": [
@@ -4655,6 +4661,129 @@
           "hardware_connected",
           "detail"
         ]
+      },
+      "Diagnosis": {
+        "type": "object",
+        "description": "Derived, unsealed rule-based reading of the measured fields of this same response (gateway rules, no language model). Never alters measured or sealed fields; absent on HTTP 503. Baseline healthy cluster: 0x13. Settling and signal codes apply to routed domain calls; Ising results carry cluster codes only.",
+        "required": [
+          "version",
+          "derived",
+          "sealed",
+          "state",
+          "codes",
+          "summary",
+          "next_steps"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1"
+          },
+          "derived": {
+            "type": "boolean",
+            "example": true
+          },
+          "sealed": {
+            "type": "boolean",
+            "example": false
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "HEALTHY",
+              "ATTENTION",
+              "DEGRADED"
+            ],
+            "example": "ATTENTION"
+          },
+          "codes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "CLUSTER_HEALTHY",
+                    "CLUSTER_DEGRADED",
+                    "FAILOVER_USED",
+                    "SETTLED_FAST",
+                    "SETTLED_SLOW",
+                    "SETTLE_WINDOW_CAP",
+                    "SIGNAL_NORMAL",
+                    "SIGNAL_LOW",
+                    "SIGNAL_SATURATED"
+                  ]
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "notice",
+                    "warn"
+                  ]
+                },
+                "observed": {
+                  "type": "object",
+                  "description": "Measured values the code was decided from (e.g. measured_us and window_us, adc_raw_16bit and target_excitation_v, cluster_alive_mask and baseline_mask).",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "summary": {
+            "type": "string",
+            "description": "One-line plain explanation for operators.",
+            "example": "Measurement is valid, but HIL_NODE_1 did not settle within the 2 ms window; the reading is the end-of-window value."
+          },
+          "next_steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "repeat_request",
+                    "adjust_parameter",
+                    "operator_check"
+                  ]
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "param": {
+                  "type": "string",
+                  "description": "adjust_parameter only: target_excitation_v (the node drive, set by the request's numeric inputs through a bounded map)."
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "increase",
+                    "decrease"
+                  ]
+                },
+                "current": {
+                  "type": "number"
+                },
+                "allowed_range": {
+                  "type": "object",
+                  "properties": {
+                    "min_v": {
+                      "type": "number",
+                      "example": 0.165
+                    },
+                    "max_v": {
+                      "type": "number",
+                      "example": 2.805
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "securitySchemes": {
