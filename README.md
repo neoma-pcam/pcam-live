@@ -1,4 +1,4 @@
-# NEOMA P-CAM v7.0.0 — 5-Node Parallel Analog HIL Cluster Gateway
+# NEOMA P-CAM v7.0.0 — Analog HIL Cluster Gateway (3 Active Nodes)
 
 > **[PAUSED — Hardware Sensor Revision (Rev.B)]** Public access to NEOMA P-CAM (/mcp and REST API) is voluntarily paused while we complete a physical analog front-end revision (Rev.B) to ensure genuine medium-coupled picosecond sensing before public release.
 >
@@ -16,12 +16,12 @@
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-475569?style=for-the-badge)](https://doi.org/10.5281/zenodo.23644655)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
-> **v7.0.0 Architectural Milestone — 100% Real Hardware-in-the-Loop (5-Node Parallel Analog HIL):**
+> **v7.0.0 Architectural Milestone — 100% Real Hardware-in-the-Loop (3-Node Active Analog HIL Cluster):**
 > NEOMA P-CAM executes **zero CPU physics substitution, zero PRNG/CPU annealing fallbacks, and zero artificial latency clamping**. Every API request drives real physical excitation on the **parallel analog HIL substrates** and a 16-bit analog measurement, reports the genuine on-chip cycle-counter settling time (`measured_us`) separately from link round-trip latency (`uart_rtt_ms`), and enforces strict **Fail-Closed HTTP 503 (`HARDWARE_MEASUREMENT_UNAVAILABLE`)** whenever hardware measurement is unavailable.
 
 > **Embodied Brain ↔ Spine:**
 > **Brain** — embodied language model on the client side that interprets the live physical state and puts it into words.
-> **Spine** — 5-node P-CAM analog silicon cluster (`cluster_alive_mask 0x1f`) that performs the sub-millisecond physical equilibrium measurement (`measured_us`).
+> **Spine** — P-CAM analog silicon cluster with 3 active nodes (`HIL_NODE_1`, `HIL_NODE_2`, `HIL_NODE_5`; `cluster_alive_mask 0x13`) that performs the sub-millisecond physical equilibrium measurement (`measured_us`).
 > Every `/v1/*` POST response carries a one-line `cognitive_synthesis` log of this Spine → Brain hand-off. The gateway itself runs no language model; it supplies the measured state.
 
 ## Quick Index
@@ -62,13 +62,17 @@ curl -X POST https://api.neoma-pcam.com/v1/battery/predict \
 
 Missing or invalid key → `HTTP 401 {"error":"UNAUTHORIZED","code":401,...}`. Any JSON body is accepted: its numeric scalars are mapped onto the hardware excitation channels.
 
-### Live Hardware Status (2026-11-25)
+### Live Hardware Status (2026-12-14)
 
-All 43 POST `/v1/*` routes listed in `openapi.json` and `openapi-bio.json` (domain and alias routes, including `/v1/ising/solve` and `/v1/solve-universal-equilibrium`) return `HTTP 200` with live measurements and a `cognitive_synthesis` line, carrying the board UID `3c0051000c51343434393332`. **All 5 nodes measure: `cluster_alive_mask = 0x1f`** (4 worker substrates behind the hardware router + node #5, the hybrid interface/worker). Domain calls are routed 1:1 round-robin over the alive nodes, so `ok_mask` in a domain reply shows the one node that measured that request (`routed_node`, `target_channel`); `/v1/ising/solve` uses all nodes (`ok_mask 0x1f`). Hardware check on 2026-11-25: `!p` 300/300 with `ok_mask 0x1f`, `/v1/robotics/predict` 20/20 `HTTP 200` rotating #1→#2→#3→#4→#5 with `failover_skipped_nodes: []`.
+The cluster runs **3 active nodes** on a 5-slot node bus: `HIL_NODE_1` and `HIL_NODE_2` (worker substrates behind the hardware router) and `HIL_NODE_5` (the hybrid interface/worker node). `HIL_NODE_3` and `HIL_NODE_4` are inactive, so **`cluster_alive_mask = 0x13`**. All 43 POST `/v1/*` routes listed in `openapi.json` and `openapi-bio.json` return `HTTP 200` with live measurements and a `cognitive_synthesis` line, carrying the board UID `450034001751333332343933`; the response examples in the OpenAPI files are real responses captured on 2026-12-14. Domain calls are routed 1:1 round-robin over the alive nodes, so `ok_mask` in a domain reply shows the one node that measured that request (`routed_node`, `target_channel`); `/v1/ising/solve` uses all alive nodes (`ok_mask 0x13`). Hardware check on 2026-12-14: cluster ping 100/100 with `ok_mask 0x13`, 60/60 routed requests `HTTP 200` rotating `HIL_NODE_1 → HIL_NODE_2 → HIL_NODE_5` with `failover_skipped_nodes: []`, `/v1/ising/solve` 5/5 `HTTP 200`.
+
+Response fields that the gateway emits as fixed labels keep their original wording: `architecture` = `"5-Node Parallel Analog HIL Cluster"`, `status` = `"hardware_measured_5node_hil"` (`"hardware_measured_5node_tdm_ising"` for Ising), the `cognitive_synthesis` prefix `Spine: 5-Node P-CAM HIL`, the `seal_payload` prefix `HIL5-`, and `expected_mask` = `"0x1f"` in `HTTP 503` bodies. They name the 5-slot bus, not the number of active nodes; use `cluster_alive_mask` / `telemetry.active_nodes` for that.
 
 ### NASA B0005 Live Benchmark (168 Discharge Cycles)
 
 All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005.mat`, SHA-256 `0eae4585baf3f200c09fe24c5ab884f1889679fc75206ca1aa19da704104f0b0`) were sent through the public `POST https://api.neoma-pcam.com/v1/battery/predict` (`x-api-key`) on 2026-11-25. Raw per-cycle results: [`benchmarks/nasa_b0005_public_run.csv`](benchmarks/nasa_b0005_public_run.csv).
+
+> **Data provenance note (added 2026-12-14):** this benchmark was measured on the former node-5 board alone (UID `0051003C`, response UID `3c0051000c51343434393332`, `ok_mask 0x10`). That board's receive-path detector diode (D6) was later found to be damaged and the board was retired from the cluster; when the damage occurred is not known, so these readings may not reflect a healthy receive path. The raw data is kept unchanged as a historical record.
 
 | Metric | Result |
 | :--- | :--- |
@@ -81,11 +85,11 @@ All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005
 | `zeta` / `damping_regime` | 0.05 on all cycles / `Underdamped` |
 | Correlation with NASA SOH (92.8 % → 66.3 %) | `control_intensity` r = −0.008, `v_out` r = −0.014 |
 
-**Scope of this benchmark:** it verifies end-to-end connectivity, authentication and latency of live hardware measurements. The endpoint does **not** return SOH or RUL predictions, and in the current single-node state the outputs do not track the NASA degradation trend, so no prediction accuracy is claimed.
+**Scope of this benchmark:** it verifies end-to-end connectivity, authentication and latency of live hardware measurements. The endpoint does **not** return SOH or RUL predictions, and in the single-node state of that run the outputs do not track the NASA degradation trend, so no prediction accuracy is claimed.
 
 ---
 
-## 1. 5-Node Parallel Analog HIL Cluster
+## 1. Analog HIL Cluster (3 Active Nodes)
 
 ```text
 ┌───────────────────────────────────────────────────────────────┐
@@ -99,24 +103,25 @@ All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005
 │     1:1 round-robin routing · alive-mask health · failover    │
 └───────┬───────────┬───────────┬───────────┬───────────┬───────┘
         ▼           ▼           ▼           ▼           ▼
-   ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐
-   │ HIL     │ │ HIL     │ │ HIL     │ │ HIL     │ │ HIL     │
+   ┌─────────┐ ┌─────────┐ ┌ ─ ─ ─ ─ ┐ ┌ ─ ─ ─ ─ ┐ ┌─────────┐
+   │ HIL     │ │ HIL     │   HIL         HIL       │ HIL     │
    │ NODE 1  │ │ NODE 2  │ │ NODE 3  │ │ NODE 4  │ │ NODE 5  │
-   └─────────┘ └─────────┘ └─────────┘ └─────────┘ └─────────┘
-        5 Parallel Analog HIL Substrates  (cluster mask 0x1f)
+   │ active  │ │ active  │   inactive    inactive  │ active  │
+   └─────────┘ └─────────┘ └ ─ ─ ─ ─ ┘ └ ─ ─ ─ ─ ┘ └─────────┘
+     3 active analog HIL nodes on a 5-slot bus  (cluster mask 0x13)
 ```
 
 ### Measurement Properties
 
 | Property | Specification |
 | :--- | :--- |
-| **Active HIL nodes** | 5 parallel analog HIL substrates (`HIL_NODE_1` … `HIL_NODE_5`, `ok_mask` bits `0x01` … `0x10`) |
+| **Active HIL nodes** | 3 of 5 bus slots: `HIL_NODE_1` (`ok_mask` bit `0x01`), `HIL_NODE_2` (`0x02`), `HIL_NODE_5` (`0x10`); `HIL_NODE_3`/`HIL_NODE_4` inactive → `cluster_alive_mask 0x13` |
 | **Excitation** | Bounded physical excitation, software-clamped to `0.165 V – 2.805 V` |
 | **Equilibrium sensing** | 16-bit single-ended analog measurement (`0..65535`), equilibrium detected at 4 consecutive reads within `<= 1.5 mV` |
 | **Over-voltage protection** | Immediate excitation cutoff when the measured node voltage approaches the supply rail |
-| **Hardware settling timer** | On-chip cycle counter, reported verbatim as `measured_us` (typical settling ~10 µs – 500 µs, zero minimum clamping) |
+| **Hardware settling timer** | On-chip cycle counter, reported verbatim as `measured_us` (typical settling ~10 µs – 500 µs, zero minimum clamping); a reading that does not settle ends at the 2,000 µs settling window and is reported as measured |
 | **Link round-trip (`uart_rtt_ms`)** | Reported separately from `measured_us` (typically ~5 ms – 55 ms including the router round) |
-| **64-spin Ising execution** | 5-node parallel time-division multiplexed analog sweep (12–13 spins per node; spin state set by measured `V_OUT` vs. the node baseline, zero PRNG / zero CPU annealing) |
+| **64-spin Ising execution** | Parallel time-division multiplexed analog sweep over the active nodes: of 64 spins, `HIL_NODE_5` measures 38 (its own 12 + the 26 assigned to the inactive `HIL_NODE_3`/`HIL_NODE_4` slots), `HIL_NODE_1` 13 and `HIL_NODE_2` 13 (spin state set by measured `V_OUT` vs. the node baseline, zero PRNG / zero CPU annealing) |
 | **Damping regime classification** | `zeta < 1.0` = `"Underdamped"`, `\|zeta - 1.0\| < 1e-4` = `"Critically Damped"`, `zeta > 1.0` = `"Overdamped"` |
 | **Failure mode** | Strict **Fail-Closed `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`** when the HIL link is offline or no node measures |
 
@@ -146,15 +151,15 @@ All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005
 | Layer | Role | Where it runs |
 | :--- | :--- | :--- |
 | **Brain** (embodied language model) | Interprets the live physical state and puts it into words (the measured fields are placed in the model context) | Client side — any local LM or MCP agent |
-| **Spine** (5-node P-CAM analog silicon) | Sub-millisecond physical equilibrium measurement with on-chip settling time (`measured_us`) | 5 parallel analog HIL substrates behind this gateway |
+| **Spine** (P-CAM analog silicon cluster) | Sub-millisecond physical equilibrium measurement with on-chip settling time (`measured_us`) | 3 active analog HIL nodes (`HIL_NODE_1`, `HIL_NODE_2`, `HIL_NODE_5`) behind this gateway |
 
 Each successful `/v1/*` POST response adds one field, `cognitive_synthesis`, built only from that response's measured values, for example:
 
 ```text
-[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x1f) 18.40us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)
+[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 18.40us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)
 ```
 
-The gateway also prints one line per request: `[BRAIN-SPINE] Spine->Brain synced | mask=0x1f | reflex=18.40us | domain=Battery-Energetics`. All other response keys are unchanged.
+The gateway also prints one line per request: `[BRAIN-SPINE] Spine->Brain synced | mask=0x13 | reflex=18.40us | domain=Battery-Energetics`. All other response keys are unchanged. (`5-Node P-CAM HIL` is the gateway's fixed label for the 5-slot bus; the mask shows the active nodes.)
 
 ---
 
@@ -163,14 +168,14 @@ The gateway also prints one line per request: `[BRAIN-SPINE] Spine->Brain synced
 ### Track A — 17 Physical, Industrial, Ising & Actuator Domains
 | # | Endpoint | Focus |
 | :---: | :--- | :--- |
-| 01 | `POST /v1/solve-universal-equilibrium` | Universal 5-node physical equilibrium excitation & damping audit |
+| 01 | `POST /v1/solve-universal-equilibrium` | Universal physical equilibrium excitation & damping audit (routed over the active nodes) |
 | 02 | `POST /v1/quant/predict` | Order-book shock scalar mapping & hardware equilibrium damping |
 | 03 | `POST /v1/battery/predict` | Battery thermal/C-rate scalar excitation & hardware damping |
 | 04 | `POST /v1/pharma/predict` | Bioreactor shear/DO scalar excitation & hardware damping |
 | 05 | `POST /v1/robotics/predict` | Joint compliance/stiffness scalar excitation |
 | 06 | `POST /v1/mobility/predict` | Chassis friction/slip scalar excitation |
 | 07 | `POST /v1/chemistry/predict` | Continuous reactor thermal scalar excitation |
-| 08 | `POST /v1/ising/solve` | **5-Node Parallel TDM 64-Spin Analog Ising Solver** |
+| 08 | `POST /v1/ising/solve` | **Parallel TDM 64-Spin Analog Ising Solver (3 active nodes)** |
 | 09 | `POST /v1/security/trust-gate` | Physical substrate wave-response trust attestation |
 | 10 | `POST /v1/governance/audit-gate` | Hardware-signed zero-PRNG AI governance audit |
 | 11 | `POST /v1/physical/datacenter-thermal` | Datacenter thermal load equilibrium |
@@ -226,60 +231,75 @@ Track B `/v1/bio/*` responses add `"regulatory_scope": "NON_CLINICAL_RND_AND_DIG
 
 ## 4. Example Live HIL JSON Response
 
-Real response captured from `POST /v1/battery/predict` on 2026-11-25 with all 5 nodes alive (`cluster_alive_mask 0x1f`; this request was routed 1:1 to worker #2, so `ok_mask` is `0x02` and only that node is in `nodes`). Every domain route returns this same structure with its own `domain` / `track`.
+Real response captured from `POST /v1/battery/predict` on 2026-12-14 with the 3 active nodes alive (`cluster_alive_mask 0x13`; this request was routed 1:1 to `HIL_NODE_1`, so `ok_mask` is `0x01`). Every domain route returns this same structure with its own `domain` / `track`.
 
 ```json
 {
   "architecture": "5-Node Parallel Analog HIL Cluster",
-  "cluster_alive_mask": "0x1f",
-  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x1f) 310.40us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)",
-  "control_intensity": 0.0002,
-  "damping_regime": "Underdamped",
+  "cluster_alive_mask": "0x13",
+  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 1785.60us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)",
+  "control_intensity": 0.0025,
+  "coupling_regime": "WAVE_RESONANCE_COUPLED",
+  "damping_regime": "RESONANT_UNDERDAMPED",
+  "dielectric_charge_uv": 8308.54,
   "domain": "Battery-Energetics",
-  "entropy_ent": 0.0004,
+  "ed25519_signature": "7cb1dfd2038a7a4bccb5e6a00250090d525ddefde88b1264cee627f34ed49629acba596bb37103e0c98994202a48f8d9dca4d4e085843eb0f9fd26ce750d4d0e",
+  "effective_capacitance_pf": 282.4319,
+  "effective_resistance_kohm": 0.0011,
+  "effective_resonant_freq_hz": 299999.987,
+  "entropy_ent": 0.0007,
+  "f_carrier_hz": 300000.0,
   "failover_skipped_nodes": [],
   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-  "hardware_reflex_ms": 0.3104,
-  "hardware_seal_id": "SEAL-3c0051000c51343434393332-40D3ABBFDC7DEEB474F98007F42E1C9C2E061CB9BA35BFC1BE71D1269F022F3B",
-  "mean_node_measured_us": 310.4,
-  "measured_us": 310.4,
+  "freq_shift_hz": -0.013,
+  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-96FB1268CD476AD27CAB28A78447364B",
+  "hardware_reflex_ms": 1.7856,
+  "hardware_seal_id": "SEAL-450034001751333332343933-11188C6A735A45F3636E1997DF2B6AFE9E62F597BF91A80840B032CDF1ADCA3A",
+  "mean_node_measured_us": 1785.6,
+  "measured_us": 1785.6,
+  "measurement_excluded_nodes": [],
   "nodes": [
     {
-      "adc_raw_16bit": 15,
-      "bus_slot": "HIL_NODE_2",
-      "entropy_ent": 0.0004,
-      "measured_us": 310.4,
-      "node_index": 1,
+      "adc_raw_16bit": 165,
+      "bus_slot": "HIL_NODE_1",
+      "entropy_ent": 0.0007,
+      "measured_us": 1785.6,
+      "node_index": 0,
       "ovp_tripped": false,
       "status_code": 0,
-      "target_excitation_v": 2.6483,
-      "v_out_measured_v": 0.0008
+      "target_excitation_v": 2.376,
+      "v_out_measured_v": 0.0083
     }
   ],
-  "ok_mask": "0x02",
-  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-2A674341DA658E66BA02D0AD4E077E16",
-  "routed_node": "HIL_NODE_2",
+  "ok_mask": "0x01",
+  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-96FB1268CD476AD27CAB28A78447364B",
+  "resonance_q_index": 1681.7112,
+  "routed_node": "HIL_NODE_1",
   "routing": "round_robin_1to1",
-  "seal_popw": "SEAL-POPW-3c005100-40D3ABBFDC7DEEB474F98007F42E1C9C",
+  "seal_payload": "HIL5-Battery-Energetics-450034001751333332343933-120-1797247007792774200-0.0083-0.0007-1785.60-165-HIL_NODE_1-2.3760",
+  "seal_popw": "SEAL-POPW-45003400-11188C6A735A45F3636E1997DF2B6AFE",
+  "seal_seq": 120,
+  "seal_unix_ns": "1797247007792774200",
+  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
   "status": "hardware_measured_5node_hil",
-  "target_channel": 1,
+  "target_channel": 0,
   "telemetry": {
     "active_nodes": 1,
-    "entropy_ent": 0.0004,
+    "entropy_ent": 0.0007,
     "hardware_connected": true,
-    "hardware_uid": "3c0051000c51343434393332",
-    "measured_us": 310.4,
-    "routed_node": "HIL_NODE_2",
-    "target_channel": 1,
-    "uart_rtt_ms": 28.403,
-    "v_out_measured_v": 0.0008
+    "hardware_uid": "450034001751333332343933",
+    "measured_us": 1785.6,
+    "routed_node": "HIL_NODE_1",
+    "target_channel": 0,
+    "uart_rtt_ms": 32.544,
+    "v_out_measured_v": 0.0083
   },
   "track": "PHYSICAL_INDUSTRIAL",
-  "uart_rtt_ms": 28.403,
-  "v_out_measured_v": 0.0008,
+  "uart_rtt_ms": 32.544,
+  "v_out_measured_v": 0.0083,
   "zero_cpu_substitution": true,
   "zero_prng_deterministic": true,
-  "zeta": 0.05
+  "zeta": 0.000297
 }
 ```
 
@@ -296,6 +316,8 @@ When the board is disconnected or no node can measure, the gateway strictly retu
   "detail": "..."
 }
 ```
+
+`expected_mask` is the gateway's fixed 5-slot value; in the current deployment a healthy cluster reports `cluster_alive_mask 0x13`.
 
 ---
 

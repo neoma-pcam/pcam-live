@@ -168,9 +168,9 @@
           },
           "last_ok_mask": {
             "type": "string",
-            "pattern": "^0x[0-9a-f]{2}$",
-            "description": "Hex bitmask of nodes that answered the last cluster ping, e.g. \"0x1f\" = all five (same form as ok_mask).",
-            "example": "0x1f"
+            "pattern": "^0x[0-9a-fA-F]{2}$",
+            "description": "Hex bitmask of nodes that answered the last cluster ping (same form as ok_mask), e.g. \"0x13\" = HIL_NODE_1, HIL_NODE_2, HIL_NODE_5 (current 3-node deployment; HIL_NODE_3/4 slots inactive). \"0x1f\" would mean all five slots.",
+            "example": "0x13"
           },
           "last_uart_rtt_ms": {
             "type": "number"
@@ -180,6 +180,18 @@
           },
           "total_measurements": {
             "type": "integer"
+          },
+          "signing_public_key_ed25519": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Gateway Ed25519 public key (32 bytes, lowercase hex). Persistent across restarts; same value as GET /v1/telemetry."
+          },
+          "signature_algorithm": {
+            "type": "string",
+            "enum": [
+              "Ed25519 over UTF-8 seal_payload"
+            ],
+            "description": "How ed25519_signature in domain / Ising responses is produced."
           }
         },
         "type": "object",
@@ -192,7 +204,9 @@
           "last_ok_mask",
           "last_uart_rtt_ms",
           "port",
-          "total_measurements"
+          "total_measurements",
+          "signing_public_key_ed25519",
+          "signature_algorithm"
         ]
       },
       "HardwareUnavailableResponse": {
@@ -216,26 +230,22 @@
             "type": "string"
           },
           "expected_mask": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{2}$"
           },
           "hardware_connected": {
             "type": "boolean"
           },
           "ok_mask": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{2}$"
           },
           "status_code": {
             "type": "integer",
             "enum": [
-              0,
-              1,
-              2,
-              3,
-              4,
-              5,
               6
             ],
-            "description": "Present (= 6) when the gateway wave-coupling plausibility gate rejected the measurement: adc_raw_16bit == 0 and fluctuation == 0, measured_us outside 5..5000 us, or 5 identical consecutive probes on the node (stuck-at). detail is then \"Hardware wave-coupling plausibility check failed\"."
+            "description": "Present (= 6) when the wave-coupling plausibility gate rejected the request: every node tried failed (adc_raw_16bit == 0 and zero fluctuation, measured_us outside 5..5000 us, or 5 identical consecutive probes), or 3 nodes failed on the same request (cluster quorum: the gateway stops retrying). Implausible nodes are first skipped (failover) and remain in cluster_alive_mask. detail = \"Hardware wave-coupling plausibility check failed\"."
           }
         },
         "type": "object",
@@ -267,7 +277,7 @@
               "CRITICALLY_DAMPED_EQUILIBRIUM",
               "CAPACITIVE_OVERDAMPED"
             ],
-            "description": "zeta < 1 RESONANT_UNDERDAMPED; |zeta - 1| < 1e-4 CRITICALLY_DAMPED_EQUILIBRIUM; zeta > 1 CAPACITIVE_OVERDAMPED."
+            "description": "zeta < 1 RESONANT_UNDERDAMPED; |zeta - 1| < 1e-4 CRITICALLY_DAMPED_EQUILIBRIUM; zeta > 1 CAPACITIVE_OVERDAMPED. Under the active plausibility gate (measured_us 5..5000 us, entropy_ent <= 6.5535) Q >= ~0.62, and in practice every accepted measurement is RESONANT_UNDERDAMPED; the other two values are defined but currently not reached."
           },
           "domain": {
             "type": "string"
@@ -303,8 +313,9 @@
             "type": "array"
           },
           "ok_mask": {
-            "description": "hex bitmask of nodes that measured (bit0..3 workers #1..#4, bit4 node #5)",
-            "type": "string"
+            "description": "hex bitmask of nodes that measured (bit0..3 = HIL_NODE_1..4, bit4 = HIL_NODE_5). In the current 3-node deployment only bits 0, 1 and 4 can be set.",
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{2}$"
           },
           "phi_retention": {
             "description": "BIO_LIFE_SCIENCE track only",
@@ -312,7 +323,8 @@
           },
           "puf_dynamic_seal": {
             "type": "string",
-            "description": "Gateway-level integrity seal: 'SEAL-PCAM-ENCLAVE-' + first 32 hex of HMAC-SHA256(server secret, measurement message). Computed by the gateway, not by an on-chip PUF or enclave; the prefix is kept for backward compatibility."
+            "deprecated": true,
+            "description": "Deprecated alias of gw_hmac_seal (identical value), kept for backward compatibility. Not an on-chip PUF or enclave output."
           },
           "regulatory_scope": {
             "description": "BIO_LIFE_SCIENCE track only",
@@ -361,37 +373,37 @@
           },
           "effective_resonant_freq_hz": {
             "type": "number",
-            "description": "Effective resonant frequency f_eff = f_carrier * sqrt(1 - zeta^2) in Hz. Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+            "description": "f_eff = f_carrier * sqrt(1 - zeta^2), 3 decimals. Computed from the unrounded Q / zeta; rounding is applied only for display. Gateway model metric derived from (measured_us, entropy_ent, adc_raw_16bit) of the routed node (C also uses that node's target_excitation_v); the nodes do not measure frequency, capacitance or resistance directly. "
           },
           "freq_shift_hz": {
             "type": "number",
-            "description": "f_eff - f_carrier in Hz (<= 0). Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+            "description": "f_eff - f_carrier, 3 decimals (<= 0). Computed from the unrounded Q / zeta; rounding is applied only for display. Gateway model metric derived from (measured_us, entropy_ent, adc_raw_16bit) of the routed node (C also uses that node's target_excitation_v); the nodes do not measure frequency, capacitance or resistance directly. "
           },
           "resonance_q_index": {
             "type": "number",
-            "description": "Resonance quality index Q = pi * f_carrier * tau / (1 + entropy_ent), tau = measured_us. Higher = sharper resonance / longer energy retention. Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+            "description": "Q = pi * f_carrier * measured_us[s] / (1 + entropy_ent), 4 decimals. Gateway model metric derived from (measured_us, entropy_ent, adc_raw_16bit) of the routed node (C also uses that node's target_excitation_v); the nodes do not measure frequency, capacitance or resistance directly. "
           },
           "effective_capacitance_pf": {
             "type": "number",
-            "description": "Coupled equivalent capacitance in pF: C = 1 / ((2*pi*f_eff)^2 * L_ref) * (1 + dielectric_charge_uv / drive_uv), L_ref = 1 mH nominal model constant. Its magnitude is set by L_ref; only relative changes are informative. Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+            "description": "C = 1 / ((2*pi*f_eff)^2 * L_ref) * (1 + dielectric_charge_uv / (target_excitation_v*1e6)), L_ref = 1 mH nominal model constant; its absolute scale is set by L_ref, only relative changes are informative. 4 decimals. Computed from the unrounded Q / zeta; rounding is applied only for display. Gateway model metric derived from (measured_us, entropy_ent, adc_raw_16bit) of the routed node (C also uses that node's target_excitation_v); the nodes do not measure frequency, capacitance or resistance directly. "
           },
           "effective_resistance_kohm": {
             "type": "number",
-            "description": "Coupled equivalent series loss in kOhm: R = 2*pi*f_eff*L_ref / Q, L_ref = 1 mH nominal model constant. Model-derived by the gateway from the on-node settling time and fluctuation index; the nodes do not measure frequency, capacitance or resistance directly."
+            "description": "R = 2*pi*f_eff*L_ref / Q, L_ref = 1 mH nominal model constant, 4 decimals. Computed from the unrounded Q / zeta; rounding is applied only for display. Gateway model metric derived from (measured_us, entropy_ent, adc_raw_16bit) of the routed node (C also uses that node's target_excitation_v); the nodes do not measure frequency, capacitance or resistance directly. "
           },
           "dielectric_charge_uv": {
             "type": "number",
-            "description": "Sensed charge-coupling signal in microvolts: adc_raw_16bit * 3,300,000 / 65535, 2 decimals (measured)."
+            "description": "adc_raw_16bit * 3,300,000 / 65535 in microvolts, 2 decimals. Gateway model metric derived from (measured_us, entropy_ent, adc_raw_16bit) of the routed node (C also uses that node's target_excitation_v); the nodes do not measure frequency, capacitance or resistance directly. It is a direct rescaling of the measured ADC code."
           },
           "zeta": {
-            "description": "Dynamic wave-settling damping ratio zeta = 1 / (2 * resonance_q_index), 4 decimals. Replaces the former static V_out / V_target ratio.",
+            "description": "Dynamic wave-settling damping ratio zeta = 1 / (2 * Q), output to 6 decimals so that third-party recomputation from measured_us and entropy_ent matches to the last digit. Gateway model metric derived from (measured_us, entropy_ent, adc_raw_16bit) of the routed node (C also uses that node's target_excitation_v); the nodes do not measure frequency, capacitance or resistance directly. ",
             "type": "number",
             "exclusiveMinimum": 0
           },
           "cognitive_synthesis": {
             "type": "string",
-            "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
-            "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)"
+            "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+            "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 200.20us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)"
           },
           "routing": {
             "type": "string",
@@ -422,9 +434,9 @@
           },
           "cluster_alive_mask": {
             "type": "string",
-            "pattern": "^0x[0-9a-f]{2}$",
-            "description": "Hex bitmask of nodes alive in the last cluster ping (bit0..3 = HIL_NODE_1..4, bit4 = HIL_NODE_5; 0x1f = all five). ok_mask carries only the routed node's bit.",
-            "example": "0x1f"
+            "pattern": "^0x[0-9a-fA-F]{2}$",
+            "description": "Hex bitmask of nodes alive in the last cluster ping (bit0..3 = HIL_NODE_1..4, bit4 = HIL_NODE_5; current 3-node deployment = 0x13: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; 0x1f would mean all five slots). ok_mask carries only the routed node's bit.",
+            "example": "0x13"
           },
           "failover_skipped_nodes": {
             "type": "array",
@@ -434,6 +446,46 @@
               "maximum": 4
             },
             "description": "target_channel indexes of nodes that failed for this call and were skipped before a node measured (empty when the first routed node succeeded).",
+            "example": []
+          },
+          "gw_hmac_seal": {
+            "type": "string",
+            "pattern": "^SEAL-PCAM-ENCLAVE-[0-9A-F]{32}$",
+            "description": "Gateway-level integrity seal: 'SEAL-PCAM-ENCLAVE-' + first 32 hex (uppercase) of HMAC-SHA256(server secret, seal_payload). Verifiable only by the operator (needs the server secret); use ed25519_signature for third-party verification."
+          },
+          "seal_seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "Link sequence number of the measurement (also inside seal_payload)."
+          },
+          "seal_unix_ns": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "Gateway UNIX timestamp in nanoseconds at sealing (decimal string; also inside seal_payload)."
+          },
+          "seal_payload": {
+            "type": "string",
+            "description": "Exact UTF-8 message that is signed and hashed. Domain calls: 'HIL5-{domain}-{hardware_uid}-{seal_seq}-{seal_unix_ns}-{v_out_measured_v:.4f}-{entropy_ent:.4f}-{measured_us:.2f}-{adc_raw_16bit}-{routed_node}-{target_excitation_v:.4f}'. Ising: '...-{measured_us:.2f}-{spins as +/-}-{measured_state_energy:.4f}'. hardware_seal_id = 'SEAL-' + hardware_uid + '-' + SHA256(seal_payload) (uppercase hex); seal_popw = 'SEAL-POPW-' + hardware_uid[:8] + '-' + first 32 of that hash."
+          },
+          "ed25519_signature": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{128}$",
+            "description": "Ed25519 signature (64 bytes, lowercase hex) over the UTF-8 bytes of seal_payload. Verify with signing_public_key_ed25519 (also published by GET /v1/telemetry); no secret is needed."
+          },
+          "signing_public_key_ed25519": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Gateway Ed25519 public key (32 bytes, lowercase hex). Persistent across restarts; same value as GET /v1/telemetry."
+          },
+          "measurement_excluded_nodes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "description": "target_channel indexes of nodes configured as transport-only (never routed for measurement). Empty in the current deployment.",
             "example": []
           }
         },
@@ -473,7 +525,13 @@
           "routed_node",
           "target_channel",
           "cluster_alive_mask",
-          "failover_skipped_nodes"
+          "failover_skipped_nodes",
+          "gw_hmac_seal",
+          "seal_seq",
+          "seal_unix_ns",
+          "seal_payload",
+          "ed25519_signature",
+          "signing_public_key_ed25519"
         ],
         "type": "object"
       },
@@ -507,10 +565,9 @@
               2,
               3,
               4,
-              5,
-              6
+              5
             ],
-            "description": "0 = measured OK; 1 = over-voltage cutoff; 2..5 = node-side non-OK states (timeout / offline / invalid); 6 = gateway wave-coupling plausibility check failed (only in HTTP 503 bodies). Any non-zero value is never returned as a 200 measurement."
+            "description": "Per-node status from the node: 0 = measured OK; 1 = over-voltage cutoff; 2..5 = node-side non-OK states (timeout / offline / invalid). A non-zero node is never returned as a 200 measurement. The gateway plausibility reject (6) appears only in HardwareUnavailableResponse."
           },
           "target_excitation_v": {
             "type": "number"
@@ -611,7 +668,9 @@
             "description": "Gateway-level HMAC integrity guard is active for this response (seals are computed by the gateway, not on-chip)."
           },
           "ground_state_energy": {
-            "type": "number"
+            "type": "number",
+            "deprecated": true,
+            "description": "Deprecated alias of measured_state_energy (identical value). Despite the name it is not guaranteed to be the ground-state energy; see is_ground_state."
           },
           "hardware_reflex_ms": {
             "type": "number"
@@ -630,11 +689,13 @@
             "type": "integer"
           },
           "ok_mask": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{2}$"
           },
           "puf_dynamic_seal": {
             "type": "string",
-            "description": "Gateway-level integrity seal: 'SEAL-PCAM-ENCLAVE-' + first 32 hex of HMAC-SHA256(server secret, measurement message). Computed by the gateway, not by an on-chip PUF or enclave; the prefix is kept for backward compatibility."
+            "deprecated": true,
+            "description": "Deprecated alias of gw_hmac_seal (identical value), kept for backward compatibility. Not an on-chip PUF or enclave output."
           },
           "seal_popw": {
             "type": "string",
@@ -677,8 +738,107 @@
           },
           "cognitive_synthesis": {
             "type": "string",
-            "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = 5-node P-CAM analog silicon (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
-            "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 1610.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Zero-PRNG)"
+            "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+            "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 1610.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Zero-PRNG)"
+          },
+          "measured_state_energy": {
+            "type": "number",
+            "description": "Exact Hamiltonian energy of the measured spin vector, H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i) over the request's fields h_i and couplings J_ij (s_i in {-1, +1}), 4 decimals. It is the energy of the state the hardware returned, which is not necessarily the minimum."
+          },
+          "energy_convention": {
+            "type": "string",
+            "enum": [
+              "H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i)"
+            ],
+            "description": "Sign convention used for measured_state_energy and exact_ground_energy."
+          },
+          "is_ground_state": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "true if measured_state_energy equals the exact minimum found by exhaustive search (num_spins <= 20); null when not checked."
+          },
+          "exact_ground_energy": {
+            "type": "number",
+            "nullable": true,
+            "description": "Exact minimum of H by exhaustive search over all 2^n states (num_spins <= 20), 4 decimals; null when num_spins > 20."
+          },
+          "ground_state_check": {
+            "type": "string",
+            "enum": [
+              "exhaustive",
+              "not_checked_num_spins_gt_20"
+            ]
+          },
+          "nodes": {
+            "type": "array",
+            "description": "Participation of each node in this sweep (from ok_mask). The Ising reply carries aggregate measurements only, so per-node values are not reported.",
+            "items": {
+              "type": "object",
+              "required": [
+                "node_index",
+                "bus_slot",
+                "participated"
+              ],
+              "properties": {
+                "node_index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "bus_slot": {
+                  "type": "string",
+                  "enum": [
+                    "HIL_NODE_1",
+                    "HIL_NODE_2",
+                    "HIL_NODE_3",
+                    "HIL_NODE_4",
+                    "HIL_NODE_5"
+                  ]
+                },
+                "participated": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "failover_skipped_nodes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "description": "Node indices absent from ok_mask for this sweep; their share of spins was measured on HIL_NODE_5 instead. Empty when all five participated. Current 3-node deployment: always [2, 3] (HIL_NODE_3/4 inactive); 64 spins split as HIL_NODE_5 38 (its own 12 + the 26 of the inactive HIL_NODE_3/4 slots), HIL_NODE_1 13, HIL_NODE_2 13."
+          },
+          "gw_hmac_seal": {
+            "type": "string",
+            "pattern": "^SEAL-PCAM-ENCLAVE-[0-9A-F]{32}$",
+            "description": "Gateway-level integrity seal: 'SEAL-PCAM-ENCLAVE-' + first 32 hex (uppercase) of HMAC-SHA256(server secret, seal_payload). Verifiable only by the operator (needs the server secret); use ed25519_signature for third-party verification."
+          },
+          "seal_seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "Link sequence number of the measurement (also inside seal_payload)."
+          },
+          "seal_unix_ns": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "Gateway UNIX timestamp in nanoseconds at sealing (decimal string; also inside seal_payload)."
+          },
+          "seal_payload": {
+            "type": "string",
+            "description": "Exact UTF-8 message that is signed and hashed. Domain calls: 'HIL5-{domain}-{hardware_uid}-{seal_seq}-{seal_unix_ns}-{v_out_measured_v:.4f}-{entropy_ent:.4f}-{measured_us:.2f}-{adc_raw_16bit}-{routed_node}-{target_excitation_v:.4f}'. Ising: '...-{measured_us:.2f}-{spins as +/-}-{measured_state_energy:.4f}'. hardware_seal_id = 'SEAL-' + hardware_uid + '-' + SHA256(seal_payload) (uppercase hex); seal_popw = 'SEAL-POPW-' + hardware_uid[:8] + '-' + first 32 of that hash."
+          },
+          "ed25519_signature": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{128}$",
+            "description": "Ed25519 signature (64 bytes, lowercase hex) over the UTF-8 bytes of seal_payload. Verify with signing_public_key_ed25519 (also published by GET /v1/telemetry); no secret is needed."
+          },
+          "signing_public_key_ed25519": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Gateway Ed25519 public key (32 bytes, lowercase hex). Persistent across restarts; same value as GET /v1/telemetry."
           }
         },
         "type": "object",
@@ -704,7 +864,21 @@
           "uart_rtt_ms",
           "v_out_measured_v",
           "zero_cpu_substitution",
-          "zero_prng_deterministic"
+          "zero_prng_deterministic",
+          "cognitive_synthesis",
+          "measured_state_energy",
+          "energy_convention",
+          "is_ground_state",
+          "exact_ground_energy",
+          "ground_state_check",
+          "nodes",
+          "failover_skipped_nodes",
+          "gw_hmac_seal",
+          "seal_seq",
+          "seal_unix_ns",
+          "seal_payload",
+          "ed25519_signature",
+          "signing_public_key_ed25519"
         ]
       },
       "PhysicalTrustGateRequest": {
@@ -850,11 +1024,11 @@
     }
   },
   "info": {
-    "description": "NEOMA P-CAM v7.0.0 — 5-Node Parallel Analog HIL Cluster (5 parallel analog HIL substrates). Every request applies bounded physical excitation (0.165V-2.805V), samples a 16-bit analog measurement with over-voltage cutoff, reports the genuine on-chip cycle-counter measured_us (zero latency clamping) separately from uart_rtt_ms, anchors its physical kernel on resonance / wave-settling dynamics (effective_resonant_freq_hz, freq_shift_hz, resonance_q_index) with coupled C / R state variables (zeta = 1/(2Q); RESONANT_UNDERDAMPED / CRITICALLY_DAMPED_EQUILIBRIUM / CAPACITIVE_OVERDAMPED), returns HTTP 503 with status_code 6 when the wave-coupling plausibility gate fails, seals every response with gateway-level HMAC integrity seals, and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever no node can measure. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json). Each domain request is measured by exactly one node, chosen round-robin among the nodes alive in the last cluster ping (`routed_node`, `target_channel`, `telemetry.active_nodes = 1`).\n\n### Language-Model (LLM) Grounding\nP-CAM is not a language model. It gives LLMs and AI agents a source of physically measured facts.\n- **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP) or the REST domain routes; every answer is a live, sealed hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`), so a model can cite measured values instead of generating them.\n- **Hallucination control:** when the hardware cannot measure, the gateway returns `HTTP 503` instead of a fabricated value. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.\n- **Embodied state (Brain-Spine):** every successful `/v1/*` POST response carries `cognitive_synthesis`, a one-line log of the measured Spine state handed to the client-side embodied language model (Brain). The gateway itself runs no language model.",
+    "description": "NEOMA P-CAM v7.0.0 — Analog HIL Cluster with 3 active nodes (HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster_alive_mask 0x13) on a 5-slot node bus (responses keep the gateway's fixed architecture label \"5-Node Parallel Analog HIL Cluster\"). Every request applies bounded physical excitation (0.165V-2.805V), samples a 16-bit analog measurement with over-voltage cutoff, reports the genuine on-chip cycle-counter measured_us (zero latency clamping) separately from uart_rtt_ms, anchors its physical kernel on resonance / wave-settling dynamics (effective_resonant_freq_hz, freq_shift_hz, resonance_q_index) with coupled C / R state variables (zeta = 1/(2Q); RESONANT_UNDERDAMPED / CRITICALLY_DAMPED_EQUILIBRIUM / CAPACITIVE_OVERDAMPED), returns HTTP 503 with status_code 6 when the wave-coupling plausibility gate fails, seals every response with gateway-level HMAC integrity seals, and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever no node can measure. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json). Each domain request is measured by exactly one node, chosen round-robin among the nodes alive in the last cluster ping (`routed_node`, `target_channel`, `telemetry.active_nodes = 1`).\n\n### Language-Model (LLM) Grounding\nP-CAM is not a language model. It gives LLMs and AI agents a source of physically measured facts.\n- **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP) or the REST domain routes; every answer is a live, sealed hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`), so a model can cite measured values instead of generating them.\n- **Hallucination control:** when the hardware cannot measure, the gateway returns `HTTP 503` instead of a fabricated value. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.\n- **Embodied state (Brain-Spine):** every successful `/v1/*` POST response carries `cognitive_synthesis`, a one-line log of the measured Spine state handed to the client-side embodied language model (Brain). The gateway itself runs no language model.\n\n### Third-party seal verification\nEvery domain and Ising response carries `seal_payload`, `seal_seq`, `seal_unix_ns`, `ed25519_signature` and `signing_public_key_ed25519` (also in `GET /v1/telemetry`). Verify the Ed25519 signature over the UTF-8 bytes of `seal_payload` with that public key, recompute `hardware_seal_id` = SHA-256(`seal_payload`), and recompute the resonance metrics from the published `measured_us`, `entropy_ent` and `adc_raw_16bit` (zeta to 6 decimals). `gw_hmac_seal` (deprecated alias `puf_dynamic_seal`) is a gateway HMAC that only the operator can verify. Resonance metrics (Q, f_eff, C, R, dielectric_charge_uv) are gateway model metrics, not direct frequency/capacitance/resistance measurements. Track mapping: `/v1/pharma/predict` (and alias) always returns `track: PHYSICAL_INDUSTRIAL`; only `/v1/bio/*` routes return `BIO_LIFE_SCIENCE` (with `regulatory_scope` and `phi_retention`).",
     "license": {
       "name": ""
     },
-    "title": "NEOMA P-CAM v7.0.0 — 17-Domain (+5 alias routes) 5-Node Parallel Analog HIL API",
+    "title": "NEOMA P-CAM v7.0.0 — 17-Domain (+5 alias routes) Analog HIL Cluster API (3 active nodes)",
     "version": "7.0.0"
   },
   "openapi": "3.1.0",
@@ -917,100 +1091,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 442.90us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0039,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 12840.47,
                   "domain": "Battery-Energetics",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "ad65897983786836c5f7425f0ce6de62c27feaa78faa6af65aa213a343918084c9f3e08f9507b6113d437bf6a79d74f3f23a453e3e6252a947b6cf763e24e70d",
+                  "effective_capacitance_pf": 282.8128,
+                  "effective_resistance_kohm": 0.0045,
+                  "effective_resonant_freq_hz": 299999.784,
+                  "entropy_ent": 0.0009,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.216,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-C77EF83F5BB235F80C0116CF6883FB86",
+                  "hardware_reflex_ms": 0.4429,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-978739F7F26BB628CCCE35000AB6FC22CD1959EBBE9AC4C04207850CAD8E8A35",
+                  "mean_node_measured_us": 442.9,
+                  "measured_us": 442.9,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 255,
                       "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0009,
+                      "measured_us": 442.9,
                       "node_index": 1,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.6483,
+                      "v_out_measured_v": 0.0128
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x02",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-C77EF83F5BB235F80C0116CF6883FB86",
+                  "resonance_q_index": 417.0481,
+                  "routed_node": "HIL_NODE_2",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Battery-Energetics-450034001751333332343933-73-1797247005888994000-0.0128-0.0009-442.90-255-HIL_NODE_2-2.6483",
+                  "seal_popw": "SEAL-POPW-45003400-978739F7F26BB628CCCE35000AB6FC22",
+                  "seal_seq": 73,
+                  "seal_unix_ns": "1797247005888994000",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 1,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0009,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 442.9,
+                    "routed_node": "HIL_NODE_2",
+                    "target_channel": 1,
+                    "uart_rtt_ms": 30.328,
+                    "v_out_measured_v": 0.0128
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 30.328,
+                  "v_out_measured_v": 0.0128,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.001199
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1110,100 +1254,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 28.30us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.001,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 3373.77,
                   "domain": "Battery-Energetics",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "62f8f1747539143ec8f1d53f180a85a36b5bea79a29c874b73f62d348267a98acfd85b4e88ea3c15ccaba14480174de9c60f6c4077f6face3909afc269d84909",
+                  "effective_capacitance_pf": 282.1691,
+                  "effective_resistance_kohm": 0.0707,
+                  "effective_resonant_freq_hz": 299947.24,
+                  "entropy_ent": 0.0004,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -52.76,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-20B4496243BBDBDD88FF276B5416A44A",
+                  "hardware_reflex_ms": 0.0283,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-59FA622D91CEBB28C889F763753850D9AFB913D41FACD18997B8BCD282C2FA9B",
+                  "mean_node_measured_us": 28.3,
+                  "measured_us": 28.3,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
+                      "adc_raw_16bit": 67,
                       "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
+                      "entropy_ent": 0.0004,
+                      "measured_us": 28.3,
                       "node_index": 4,
                       "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.5262,
+                      "v_out_measured_v": 0.0034
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-20B4496243BBDBDD88FF276B5416A44A",
+                  "resonance_q_index": 26.6615,
+                  "routed_node": "HIL_NODE_5",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Battery-Energetics-450034001751333332343933-74-1797247005900873900-0.0034-0.0004-28.30-67-HIL_NODE_5-1.5262",
+                  "seal_popw": "SEAL-POPW-45003400-59FA622D91CEBB28C889F763753850D9",
+                  "seal_seq": 74,
+                  "seal_unix_ns": "1797247005900873900",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 4,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0004,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 28.3,
+                    "routed_node": "HIL_NODE_5",
+                    "target_channel": 4,
+                    "uart_rtt_ms": 5.818,
+                    "v_out_measured_v": 0.0034
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 5.818,
+                  "v_out_measured_v": 0.0034,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.018754
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1247,7 +1361,7 @@
     },
     "/v1/bioreactor-kinematics": {
       "post": {
-        "description": "Same handler and response as `/v1/pharma/predict`.\n\nCellular bioprocess and pharmaceutical bioreactor fluid dynamics stabilizer (Domain 4). Optimizes dissolved oxygen transfer and dampens impeller hydrodynamic shear stress to maximize cell viability during high-density fermentation.",
+        "description": "Track mapping: this route always returns track PHYSICAL_INDUSTRIAL (general API key). Only /v1/bio/* routes return BIO_LIFE_SCIENCE and add regulatory_scope / phi_retention.\n\nSame handler and response as `/v1/pharma/predict`.\n\nCellular bioprocess and pharmaceutical bioreactor fluid dynamics stabilizer (Domain 4). Optimizes dissolved oxygen transfer and dampens impeller hydrodynamic shear stress to maximize cell viability during high-density fermentation.",
         "operationId": "post_v1_bioreactor_kinematics",
         "requestBody": {
           "content": {
@@ -1303,100 +1417,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 109.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0025,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 8056.76,
                   "domain": "Pharma-Bioreactor",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "5582ef53fcd857bd5122885decdda30677b3b6d17da7bc565cba51dd442a571fb11249eedf692fbccbe3dd83a6c89f605ec873e6bc8fff8afad0f6e1d2f1780b",
+                  "effective_capacitance_pf": 282.3133,
+                  "effective_resistance_kohm": 0.0183,
+                  "effective_resonant_freq_hz": 299996.456,
+                  "entropy_ent": 0.0005,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -3.544,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-E363382F92DBAA125529B43D7491230C",
+                  "hardware_reflex_ms": 0.1092,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-D5AAB404A83675608BEA14AEE906F686379EAA18BF3E109367CFDA22F3C3A051",
+                  "mean_node_measured_us": 109.2,
+                  "measured_us": 109.2,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 160,
                       "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0005,
+                      "measured_us": 109.2,
                       "node_index": 0,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.64,
+                      "v_out_measured_v": 0.0081
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x01",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-E363382F92DBAA125529B43D7491230C",
+                  "resonance_q_index": 102.8671,
+                  "routed_node": "HIL_NODE_1",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Pharma-Bioreactor-450034001751333332343933-75-1797247005937870600-0.0081-0.0005-109.20-160-HIL_NODE_1-2.6400",
+                  "seal_popw": "SEAL-POPW-45003400-D5AAB404A83675608BEA14AEE906F686",
+                  "seal_seq": 75,
+                  "seal_unix_ns": "1797247005937870600",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 0,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0005,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 109.2,
+                    "routed_node": "HIL_NODE_1",
+                    "target_channel": 0,
+                    "uart_rtt_ms": 33.163,
+                    "v_out_measured_v": 0.0081
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 33.163,
+                  "v_out_measured_v": 0.0081,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.004861
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1496,100 +1580,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 27.90us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0044,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 14502.17,
                   "domain": "Precision-Chemistry",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "f49114dc76eb293f091a7a094b6fb528c5a2eff3b75dd02841557cc07522e93c95cfc0b3e356eb539564294f5e5cd62dcc48830b24da02a2ea50e4f18cad0504",
+                  "effective_capacitance_pf": 283.1109,
+                  "effective_resistance_kohm": 0.0717,
+                  "effective_resonant_freq_hz": 299945.695,
+                  "entropy_ent": 0.0006,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -54.305,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-41297C4EA3B2F011F7AF46179327B0FC",
+                  "hardware_reflex_ms": 0.0279,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-77257D513952D6764D1E6CCB69FA5F65D11A4CA470BB13EE027FE107672FD769",
+                  "mean_node_measured_us": 27.9,
+                  "measured_us": 27.9,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 288,
                       "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0006,
+                      "measured_us": 27.9,
                       "node_index": 1,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.6152,
+                      "v_out_measured_v": 0.0145
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x02",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-41297C4EA3B2F011F7AF46179327B0FC",
+                  "resonance_q_index": 26.2794,
+                  "routed_node": "HIL_NODE_2",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Precision-Chemistry-450034001751333332343933-76-1797247005991814000-0.0145-0.0006-27.90-288-HIL_NODE_2-2.6152",
+                  "seal_popw": "SEAL-POPW-45003400-77257D513952D6764D1E6CCB69FA5F65",
+                  "seal_seq": 76,
+                  "seal_unix_ns": "1797247005991814000",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 1,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0006,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 27.9,
+                    "routed_node": "HIL_NODE_2",
+                    "target_channel": 1,
+                    "uart_rtt_ms": 32.217,
+                    "v_out_measured_v": 0.0145
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 32.217,
+                  "v_out_measured_v": 0.0145,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.019026
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1715,100 +1769,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 337.30us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0035,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 11682.31,
                   "domain": "Actuator-Health-Diagnostics",
+                  "ed25519_signature": "841d05ebb3a383ce5e17e4ecd0a9f30085139ad7d31d277c6d8c195fd2ca27e593e26abb4ab6365e0c769ea9d65fb38a53ecaab1842c8192ecab59cc78a45b04",
+                  "effective_capacitance_pf": 283.1021,
+                  "effective_resistance_kohm": 0.0059,
+                  "effective_resonant_freq_hz": 299999.628,
                   "entropy_ent": 0.0007,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.372,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-BE7F0F6D483C8076F889B74330A4EB71",
+                  "hardware_reflex_ms": 0.3373,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-0549E60841B032CF17FE7B5B9FCDA8F7AF92634E9383BA869FC41608B4A2B742",
+                  "mean_node_measured_us": 337.3,
+                  "measured_us": 337.3,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
+                      "adc_raw_16bit": 232,
                       "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
+                      "measured_us": 337.3,
                       "node_index": 4,
                       "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.9883,
+                      "v_out_measured_v": 0.0117
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-BE7F0F6D483C8076F889B74330A4EB71",
+                  "resonance_q_index": 317.6754,
+                  "routed_node": "HIL_NODE_5",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Actuator-Health-Diagnostics-450034001751333332343933-77-1797247006003986000-0.0117-0.0007-337.30-232-HIL_NODE_5-1.9883",
+                  "seal_popw": "SEAL-POPW-45003400-0549E60841B032CF17FE7B5B9FCDA8F7",
+                  "seal_seq": 77,
+                  "seal_unix_ns": "1797247006003986000",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 4,
                   "telemetry": {
                     "active_nodes": 1,
                     "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 337.3,
+                    "routed_node": "HIL_NODE_5",
+                    "target_channel": 4,
+                    "uart_rtt_ms": 7.771,
+                    "v_out_measured_v": 0.0117
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 7.771,
+                  "v_out_measured_v": 0.0117,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.001574
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -1936,100 +1960,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 2001.40us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.003,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 9869.54,
                   "domain": "AI-Governance-Compliance",
+                  "ed25519_signature": "8815ec0b2f483acbe5a3e451518b3613050fbfa0d9cbe9d7d8d1e51933e579d525a30275c541d3be9bdf167ad169ea45728505cedc75050be336652083e3e708",
+                  "effective_capacitance_pf": 283.0285,
+                  "effective_resistance_kohm": 0.001,
+                  "effective_resonant_freq_hz": 299999.989,
                   "entropy_ent": 0.0007,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.011,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-9DA6194079DD2226DE50A4CCDCB327F7",
+                  "hardware_reflex_ms": 2.0014,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-80D761A5CE93020BF8611FB577F52DEF8BA1C114B878D1B3615EE7EFB955196B",
+                  "mean_node_measured_us": 2001.4,
+                  "measured_us": 2001.4,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 196,
                       "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0007,
+                      "measured_us": 2001.4,
                       "node_index": 0,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.7572,
+                      "v_out_measured_v": 0.0099
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x01",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-9DA6194079DD2226DE50A4CCDCB327F7",
+                  "resonance_q_index": 1884.9556,
+                  "routed_node": "HIL_NODE_1",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-AI-Governance-Compliance-450034001751333332343933-78-1797247006040713200-0.0099-0.0007-2001.40-196-HIL_NODE_1-1.7572",
+                  "seal_popw": "SEAL-POPW-45003400-80D761A5CE93020BF8611FB577F52DEF",
+                  "seal_seq": 78,
+                  "seal_unix_ns": "1797247006040713200",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 0,
                   "telemetry": {
                     "active_nodes": 1,
                     "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 2001.4,
+                    "routed_node": "HIL_NODE_1",
+                    "target_channel": 0,
+                    "uart_rtt_ms": 31.033,
+                    "v_out_measured_v": 0.0099
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 31.033,
+                  "v_out_measured_v": 0.0099,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.000265
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -2198,42 +2192,84 @@
             "content": {
               "application/json": {
                 "example": {
-                  "couplings_count": 0,
+                  "architecture": "5-Node Parallel Analog HIL Cluster",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 8002.10us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "couplings_count": 3,
                   "domain": "Ising-64Spin-Hamiltonian",
-                  "ground_state_energy": 3.0,
-                  "hardware_reflex_ms": 1.6108,
-                  "measured_us": 1610.8,
-                  "num_spins": 16,
-                  "ok_mask": "0x10",
+                  "ed25519_signature": "b75a18de597cd02b5f797a7a7f37ec385214776af806217889eebcf6d470eb7ca7415b054b15b320ee7dcb0cd7baba5c46193435bde6892c46beae0c6a576c0a",
+                  "energy_convention": "H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i)",
+                  "entropy_ent": 0.0006,
+                  "exact_ground_energy": -2.8,
+                  "failover_skipped_nodes": [
+                    2,
+                    3
+                  ],
+                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
+                  "ground_state_check": "exhaustive",
+                  "ground_state_energy": -1.0,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-5609B90A13E582A316CE10AD2EE50ED5",
+                  "hardware_reflex_ms": 8.0021,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-310B6C2EC8F905FCCE7F89C96FA3318D6AF7B2F84477B3021DD9FE7412B39280",
+                  "is_ground_state": false,
+                  "magnetization": 0.5,
+                  "measured_state_energy": -1.0,
+                  "measured_us": 8002.1,
+                  "nodes": [
+                    {
+                      "bus_slot": "HIL_NODE_1",
+                      "node_index": 0,
+                      "participated": true
+                    },
+                    {
+                      "bus_slot": "HIL_NODE_2",
+                      "node_index": 1,
+                      "participated": true
+                    },
+                    {
+                      "bus_slot": "HIL_NODE_3",
+                      "node_index": 2,
+                      "participated": false
+                    },
+                    {
+                      "bus_slot": "HIL_NODE_4",
+                      "node_index": 3,
+                      "participated": false
+                    },
+                    {
+                      "bus_slot": "HIL_NODE_5",
+                      "node_index": 4,
+                      "participated": true
+                    }
+                  ],
+                  "num_spins": 4,
+                  "ok_mask": "0x13",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-5609B90A13E582A316CE10AD2EE50ED5",
+                  "seal_payload": "HIL5-Ising-64Spin-Hamiltonian-450034001751333332343933-79-1797247006101660400-0.0132-0.0006-8002.10-+-++--1.0000",
+                  "seal_popw": "SEAL-POPW-45003400-310B6C2EC8F905FCCE7F89C96FA3318D",
+                  "seal_seq": 79,
+                  "seal_unix_ns": "1797247006101660400",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "spins": [
                     1,
-                    1,
-                    1,
-                    -1,
                     -1,
                     1,
-                    1,
-                    -1,
-                    -1,
-                    -1,
-                    -1,
-                    1,
-                    -1,
-                    1,
-                    -1,
-                    -1
+                    1
                   ],
                   "status": "hardware_measured_5node_tdm_ising",
                   "tdm_sweeps": 8,
                   "telemetry": {
-                    "active_nodes": 1,
+                    "active_nodes": 3,
+                    "entropy_ent": 0.0006,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 1610.8,
-                    "v_out_measured_v": 0.0009
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 8002.1,
+                    "uart_rtt_ms": 56.521,
+                    "v_out_measured_v": 0.0132
                   },
-                  "v_out_measured_v": 0.0009,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 1610.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "uart_rtt_ms": 56.521,
+                  "v_out_measured_v": 0.0132,
+                  "zero_cpu_substitution": true,
+                  "zero_prng_deterministic": true
                 },
                 "schema": {
                   "$ref": "#/components/schemas/IsingResponse"
@@ -2310,100 +2346,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 283.00us measured silicon reflex -> Brain: ColdChain-Phase equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0058,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 19336.23,
                   "domain": "ColdChain-Phase",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "983f5f081ff154e6d92233396b846014a94b12140ecf17e3d00a517bf7ad90d782c89810fdc5a8f2d4474213fac6b6b904f5498b5602e11e19f95e29ed77b60b",
+                  "effective_capacitance_pf": 284.3676,
+                  "effective_resistance_kohm": 0.0071,
+                  "effective_resonant_freq_hz": 299999.472,
+                  "entropy_ent": 0.0009,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.528,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-AEEDC9AF538538985620B594677F1E88",
+                  "hardware_reflex_ms": 0.283,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-3031A82B79031A07FAFF8B2BE4E172AE5130A0706A7DBC46713CB278BE7F4CED",
+                  "mean_node_measured_us": 283.0,
+                  "measured_us": 283.0,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 384,
                       "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0009,
+                      "measured_us": 283.0,
                       "node_index": 1,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.8645,
+                      "v_out_measured_v": 0.0193
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x02",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-AEEDC9AF538538985620B594677F1E88",
+                  "resonance_q_index": 266.4814,
+                  "routed_node": "HIL_NODE_2",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-ColdChain-Phase-450034001751333332343933-80-1797247006159793200-0.0193-0.0009-283.00-384-HIL_NODE_2-1.8645",
+                  "seal_popw": "SEAL-POPW-45003400-3031A82B79031A07FAFF8B2BE4E172AE",
+                  "seal_seq": 80,
+                  "seal_unix_ns": "1797247006159793200",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 1,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0009,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 283.0,
+                    "routed_node": "HIL_NODE_2",
+                    "target_channel": 1,
+                    "uart_rtt_ms": 32.251,
+                    "v_out_measured_v": 0.0193
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 32.251,
+                  "v_out_measured_v": 0.0193,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: ColdChain-Phase equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.001876
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -2503,100 +2509,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 12.80us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0001,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 151.06,
                   "domain": "Mobility-Dynamics",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "14db7b6d5ef0a34633b82bccfc1e111bf55a04af5a46cebe50df791a5a0a11eeab8fedd179296300eef1fcbd0384ff84b1cbc58542babb0de987575c787f2e07",
+                  "effective_capacitance_pf": 281.9598,
+                  "effective_resistance_kohm": 0.1561,
+                  "effective_resonant_freq_hz": 299742.216,
+                  "entropy_ent": 0.0,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -257.784,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-85D79E9CE2B376AD999D0C7209EAD094",
+                  "hardware_reflex_ms": 0.0128,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-4BE3C1D851D4B0D91CC040EB40F73962F0C9F1BE1315DB8D50549E892C92BE68",
+                  "mean_node_measured_us": 12.8,
+                  "measured_us": 12.8,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
+                      "adc_raw_16bit": 3,
                       "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
+                      "entropy_ent": 0.0,
+                      "measured_us": 12.8,
                       "node_index": 4,
                       "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.5345,
+                      "v_out_measured_v": 0.0002
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-85D79E9CE2B376AD999D0C7209EAD094",
+                  "resonance_q_index": 12.0637,
+                  "routed_node": "HIL_NODE_5",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Mobility-Dynamics-450034001751333332343933-81-1797247006183079700-0.0002-0.0000-12.80-3-HIL_NODE_5-1.5345",
+                  "seal_popw": "SEAL-POPW-45003400-4BE3C1D851D4B0D91CC040EB40F73962",
+                  "seal_seq": 81,
+                  "seal_unix_ns": "1797247006183079700",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 4,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 12.8,
+                    "routed_node": "HIL_NODE_5",
+                    "target_channel": 4,
+                    "uart_rtt_ms": 7.209,
+                    "v_out_measured_v": 0.0002
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 7.209,
+                  "v_out_measured_v": 0.0002,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.041447
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -2696,100 +2672,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 2003.20us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0031,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 10070.95,
                   "domain": "Mobility-Dynamics",
+                  "ed25519_signature": "e46c3080ad4bffa2faad2d4694e2a50ffbdd7624194d1c08289b93b98492b5f9c44205b23943a6065a831ea85541f422e85787c3fb687de484271f5ee0feff0f",
+                  "effective_capacitance_pf": 283.0094,
+                  "effective_resistance_kohm": 0.001,
+                  "effective_resonant_freq_hz": 299999.989,
                   "entropy_ent": 0.0007,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.011,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-2D7324275827878055ADAE018A53BCD4",
+                  "hardware_reflex_ms": 2.0032,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-F863C4349C648B36040E402C4B55C9F6C2420A83BD8B4238F90A1977E7DE7333",
+                  "mean_node_measured_us": 2003.2,
+                  "measured_us": 2003.2,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 200,
                       "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0007,
+                      "measured_us": 2003.2,
                       "node_index": 0,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.815,
+                      "v_out_measured_v": 0.0101
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x01",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-2D7324275827878055ADAE018A53BCD4",
+                  "resonance_q_index": 1886.6509,
+                  "routed_node": "HIL_NODE_1",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Mobility-Dynamics-450034001751333332343933-82-1797247006219739500-0.0101-0.0007-2003.20-200-HIL_NODE_1-1.8150",
+                  "seal_popw": "SEAL-POPW-45003400-F863C4349C648B36040E402C4B55C9F6",
+                  "seal_seq": 82,
+                  "seal_unix_ns": "1797247006219739500",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 0,
                   "telemetry": {
                     "active_nodes": 1,
                     "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 2003.2,
+                    "routed_node": "HIL_NODE_1",
+                    "target_channel": 0,
+                    "uart_rtt_ms": 30.652,
+                    "v_out_measured_v": 0.0101
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 30.652,
+                  "v_out_measured_v": 0.0101,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.000265
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -2833,7 +2779,7 @@
     },
     "/v1/pharma/predict": {
       "post": {
-        "description": "Cellular bioprocess and pharmaceutical bioreactor fluid dynamics stabilizer (Domain 4). Optimizes dissolved oxygen transfer and dampens impeller hydrodynamic shear stress to maximize cell viability during high-density fermentation.",
+        "description": "Track mapping: this route always returns track PHYSICAL_INDUSTRIAL (general API key). Only /v1/bio/* routes return BIO_LIFE_SCIENCE and add regulatory_scope / phi_retention.\n\nCellular bioprocess and pharmaceutical bioreactor fluid dynamics stabilizer (Domain 4). Optimizes dissolved oxygen transfer and dampens impeller hydrodynamic shear stress to maximize cell viability during high-density fermentation.",
         "operationId": "post_v1_pharma_predict",
         "requestBody": {
           "content": {
@@ -2889,100 +2835,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 984.00us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0046,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 15307.85,
                   "domain": "Pharma-Bioreactor",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "77379fe14aefcda2de644c959fcec9ed684310759e58ed63bbdb3ed265683384e88a750d13e8ea04ce9ba2147c15f6adaf621b6ce2ebe139686bcae21149fc0c",
+                  "effective_capacitance_pf": 283.0952,
+                  "effective_resistance_kohm": 0.002,
+                  "effective_resonant_freq_hz": 299999.956,
+                  "entropy_ent": 0.0009,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.044,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-026E8F4D9C7D94E3890619C351F04D66",
+                  "hardware_reflex_ms": 0.984,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-CACA40A71935BC78803E22E261873704F44FFD533FAFDD917ECB1FAAB44470F1",
+                  "mean_node_measured_us": 984.0,
+                  "measured_us": 984.0,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 304,
                       "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0009,
+                      "measured_us": 984.0,
                       "node_index": 1,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.6152,
+                      "v_out_measured_v": 0.0153
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x02",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-026E8F4D9C7D94E3890619C351F04D66",
+                  "resonance_q_index": 926.5642,
+                  "routed_node": "HIL_NODE_2",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Pharma-Bioreactor-450034001751333332343933-83-1797247006259603200-0.0153-0.0009-984.00-304-HIL_NODE_2-2.6152",
+                  "seal_popw": "SEAL-POPW-45003400-CACA40A71935BC78803E22E261873704",
+                  "seal_seq": 83,
+                  "seal_unix_ns": "1797247006259603200",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 1,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0009,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 984.0,
+                    "routed_node": "HIL_NODE_2",
+                    "target_channel": 1,
+                    "uart_rtt_ms": 32.84,
+                    "v_out_measured_v": 0.0153
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 32.84,
+                  "v_out_measured_v": 0.0153,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.00054
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3069,100 +2985,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 522.80us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.004,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 13092.24,
                   "domain": "Datacenter-Thermal",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "bbe192c035d538646519e1210eebd7994ec3c8c7803c3c7f9c673a5ae0a50db788c8c2356bf599e0821cac9667a94ad0c4cf63500589fbd0e5c7e3ea7ef7dd0b",
+                  "effective_capacitance_pf": 283.1927,
+                  "effective_resistance_kohm": 0.0038,
+                  "effective_resonant_freq_hz": 299999.845,
+                  "entropy_ent": 0.0006,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.155,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-59402A130578BD9E7EA7E44C552B0BEC",
+                  "hardware_reflex_ms": 0.5228,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-20B495A78E4B91A81420815104EF1E9683BF68524735F3B98FBA9759AB692201",
+                  "mean_node_measured_us": 522.8,
+                  "measured_us": 522.8,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
+                      "adc_raw_16bit": 260,
                       "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
+                      "entropy_ent": 0.0006,
+                      "measured_us": 522.8,
                       "node_index": 4,
                       "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.112,
+                      "v_out_measured_v": 0.0131
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-59402A130578BD9E7EA7E44C552B0BEC",
+                  "resonance_q_index": 492.4319,
+                  "routed_node": "HIL_NODE_5",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Datacenter-Thermal-450034001751333332343933-84-1797247006283073300-0.0131-0.0006-522.80-260-HIL_NODE_5-2.1120",
+                  "seal_popw": "SEAL-POPW-45003400-20B495A78E4B91A81420815104EF1E96",
+                  "seal_seq": 84,
+                  "seal_unix_ns": "1797247006283073300",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 4,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0006,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 522.8,
+                    "routed_node": "HIL_NODE_5",
+                    "target_channel": 4,
+                    "uart_rtt_ms": 7.439,
+                    "v_out_measured_v": 0.0131
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 7.439,
+                  "v_out_measured_v": 0.0131,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.001015
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3249,100 +3135,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 2001.90us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0039,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 12840.47,
                   "domain": "Grid-Stability",
+                  "ed25519_signature": "5db42a97a739b7895f4d44878f4faa1cd75a637124e7675ea7a98f6667adedbd608b31ea134013ea56bfad4c270703129d411239d480eadb792415fac18f240e",
+                  "effective_capacitance_pf": 283.4389,
+                  "effective_resistance_kohm": 0.001,
+                  "effective_resonant_freq_hz": 299999.989,
                   "entropy_ent": 0.0007,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.011,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-E229E0B5DD356316DBBA842A631CA7D4",
+                  "hardware_reflex_ms": 2.0019,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-44B88D756F5E01EA914401E6E6A1FCA8CE5213E7795A4A110103D0A012AC55BC",
+                  "mean_node_measured_us": 2001.9,
+                  "measured_us": 2001.9,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 255,
                       "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0007,
+                      "measured_us": 2001.9,
                       "node_index": 0,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.815,
+                      "v_out_measured_v": 0.0128
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x01",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-E229E0B5DD356316DBBA842A631CA7D4",
+                  "resonance_q_index": 1885.4265,
+                  "routed_node": "HIL_NODE_1",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Grid-Stability-450034001751333332343933-85-1797247006340047500-0.0128-0.0007-2001.90-255-HIL_NODE_1-1.8150",
+                  "seal_popw": "SEAL-POPW-45003400-44B88D756F5E01EA914401E6E6A1FCA8",
+                  "seal_seq": 85,
+                  "seal_unix_ns": "1797247006340047500",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 0,
                   "telemetry": {
                     "active_nodes": 1,
                     "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 2001.9,
+                    "routed_node": "HIL_NODE_1",
+                    "target_channel": 0,
+                    "uart_rtt_ms": 30.392,
+                    "v_out_measured_v": 0.0128
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 30.392,
+                  "v_out_measured_v": 0.0128,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.000265
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3442,100 +3298,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 48.10us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0051,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 16919.2,
                   "domain": "Precision-Chemistry",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "1af186dbbc5395afc97e9173393573a70a9c5723c83f8f057b17aeefca9e96525cc1f9d36b1624d427799d80533f5b1ed9412125c8b53329619dfa7aab88e001",
+                  "effective_capacitance_pf": 283.3031,
+                  "effective_resistance_kohm": 0.0416,
+                  "effective_resonant_freq_hz": 299981.719,
+                  "entropy_ent": 0.0009,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -18.281,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-4AF57EDF041325CECAB5EB9472406EE0",
+                  "hardware_reflex_ms": 0.0481,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-58D9D03ECE632E5B951CF10D735BA951E3D74C2DE795D3897A727AFDB0795986",
+                  "mean_node_measured_us": 48.1,
+                  "measured_us": 48.1,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 336,
                       "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0009,
+                      "measured_us": 48.1,
                       "node_index": 1,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.6152,
+                      "v_out_measured_v": 0.0169
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x02",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-4AF57EDF041325CECAB5EB9472406EE0",
+                  "resonance_q_index": 45.2924,
+                  "routed_node": "HIL_NODE_2",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Precision-Chemistry-450034001751333332343933-86-1797247006379647300-0.0169-0.0009-48.10-336-HIL_NODE_2-2.6152",
+                  "seal_popw": "SEAL-POPW-45003400-58D9D03ECE632E5B951CF10D735BA951",
+                  "seal_seq": 86,
+                  "seal_unix_ns": "1797247006379647300",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 1,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0009,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 48.1,
+                    "routed_node": "HIL_NODE_2",
+                    "target_channel": 1,
+                    "uart_rtt_ms": 33.481,
+                    "v_out_measured_v": 0.0169
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 33.481,
+                  "v_out_measured_v": 0.0169,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.011039
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3665,100 +3491,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 241.40us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0032,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 10675.21,
                   "domain": "Actuator-3Yr-Lifecycle",
+                  "ed25519_signature": "a5b9d412edb987ea739ff5322ece4dad3f90c3fd1449af5f2ab6f5160efca8832bbb07327aa97d1088abd4e22aac6c56dd5e3b866676b75241959b7f2b0b0e02",
+                  "effective_capacitance_pf": 282.9857,
+                  "effective_resistance_kohm": 0.0083,
+                  "effective_resonant_freq_hz": 299999.275,
                   "entropy_ent": 0.0007,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.725,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-013F2FB16E79CEB49E995014A646A480",
+                  "hardware_reflex_ms": 0.2414,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-8D3A3759CA99AD0852744CFE6C70B6E8DDD112DA99D51CD9BDBD1A41ECA12AD1",
+                  "mean_node_measured_us": 241.4,
+                  "measured_us": 241.4,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
+                      "adc_raw_16bit": 212,
                       "bus_slot": "HIL_NODE_5",
                       "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
+                      "measured_us": 241.4,
                       "node_index": 4,
                       "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.9553,
+                      "v_out_measured_v": 0.0107
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-013F2FB16E79CEB49E995014A646A480",
+                  "resonance_q_index": 227.355,
+                  "routed_node": "HIL_NODE_5",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Actuator-3Yr-Lifecycle-450034001751333332343933-87-1797247006417208100-0.0107-0.0007-241.40-212-HIL_NODE_5-1.9553",
+                  "seal_popw": "SEAL-POPW-45003400-8D3A3759CA99AD0852744CFE6C70B6E8",
+                  "seal_seq": 87,
+                  "seal_unix_ns": "1797247006417208100",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 4,
                   "telemetry": {
                     "active_nodes": 1,
                     "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 241.4,
+                    "routed_node": "HIL_NODE_5",
+                    "target_channel": 4,
+                    "uart_rtt_ms": 8.435,
+                    "v_out_measured_v": 0.0107
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 8.435,
+                  "v_out_measured_v": 0.0107,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.002199
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -3858,100 +3654,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 2001.90us measured silicon reflex -> Brain: Quant-Microstructure equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.003,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 9869.54,
                   "domain": "Quant-Microstructure",
+                  "ed25519_signature": "05de0ebb1b7586a0d5e3772a076f886271b55af7304411e41c36506224d9fb3f83c5322284e441f8e0eaf2739058f2ee6d858b431b7faebfaba28d9960a53f02",
+                  "effective_capacitance_pf": 282.8448,
+                  "effective_resistance_kohm": 0.001,
+                  "effective_resonant_freq_hz": 299999.989,
                   "entropy_ent": 0.0007,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.011,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-524ED26F2E7026311F9F93F6BCE8E782",
+                  "hardware_reflex_ms": 2.0019,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-DEEEC3857E4358E886DC76A72C10F9FB0DBCE26241BF47EFB966DE5C43232E03",
+                  "mean_node_measured_us": 2001.9,
+                  "measured_us": 2001.9,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 196,
                       "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0007,
+                      "measured_us": 2001.9,
                       "node_index": 0,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.9883,
+                      "v_out_measured_v": 0.0099
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x01",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-524ED26F2E7026311F9F93F6BCE8E782",
+                  "resonance_q_index": 1885.4265,
+                  "routed_node": "HIL_NODE_1",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Quant-Microstructure-450034001751333332343933-88-1797247006470563500-0.0099-0.0007-2001.90-196-HIL_NODE_1-1.9883",
+                  "seal_popw": "SEAL-POPW-45003400-DEEEC3857E4358E886DC76A72C10F9FB",
+                  "seal_seq": 88,
+                  "seal_unix_ns": "1797247006470563500",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 0,
                   "telemetry": {
                     "active_nodes": 1,
                     "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 2001.9,
+                    "routed_node": "HIL_NODE_1",
+                    "target_channel": 0,
+                    "uart_rtt_ms": 30.827,
+                    "v_out_measured_v": 0.0099
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 30.827,
+                  "v_out_measured_v": 0.0099,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Quant-Microstructure equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.000265
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -4051,100 +3817,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 551.30us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0039,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 12890.82,
                   "domain": "Robotic-Compliance",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "8c7c699b2a15715e8916563dcd3e40f4ac99f26c5c620ac3f7ceaf8a883c54263cee5f4e3e3dd41d5df17a848e24f44a6b025528d5f412bc808ae8ca6e59840c",
+                  "effective_capacitance_pf": 282.8137,
+                  "effective_resistance_kohm": 0.0036,
+                  "effective_resonant_freq_hz": 299999.861,
+                  "entropy_ent": 0.0009,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.139,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-F4FC816BD4E4FB3E2A82BCA72D29F324",
+                  "hardware_reflex_ms": 0.5513,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-2852E7B743144520270AD8019930B3B04B756E6AD2C4B5E5B1FA7B8874D02E75",
+                  "mean_node_measured_us": 551.3,
+                  "measured_us": 551.3,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 256,
                       "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0009,
+                      "measured_us": 551.3,
                       "node_index": 1,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.6565,
+                      "v_out_measured_v": 0.0129
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x02",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-F4FC816BD4E4FB3E2A82BCA72D29F324",
+                  "resonance_q_index": 519.1208,
+                  "routed_node": "HIL_NODE_2",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Robotic-Compliance-450034001751333332343933-89-1797247006508603600-0.0129-0.0009-551.30-256-HIL_NODE_2-2.6565",
+                  "seal_popw": "SEAL-POPW-45003400-2852E7B743144520270AD8019930B3B0",
+                  "seal_seq": 89,
+                  "seal_unix_ns": "1797247006508603600",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 1,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0009,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 551.3,
+                    "routed_node": "HIL_NODE_2",
+                    "target_channel": 1,
+                    "uart_rtt_ms": 31.592,
+                    "v_out_measured_v": 0.0129
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 31.592,
+                  "v_out_measured_v": 0.0129,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.000963
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -4244,100 +3980,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 20.30us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0001,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 402.84,
                   "domain": "Robotic-Compliance",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "71e37e443d90be6a49a9793627772d9ac28ed3192a682c81fbc5962372c89ed2c5e49b96067017c522996680a7761912c72c2d368baa0eb1f5a74a8c6c1bdd08",
+                  "effective_capacitance_pf": 281.7149,
+                  "effective_resistance_kohm": 0.0985,
+                  "effective_resonant_freq_hz": 299897.516,
+                  "entropy_ent": 0.0001,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -102.484,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-7DE7C5B0393A08E2BC1348770CD754DF",
+                  "hardware_reflex_ms": 0.0203,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-CCBD190E61E440FB1F8C202845F2D2190E3A4A40BF77C9DEBB43C402C65157B1",
+                  "mean_node_measured_us": 20.3,
+                  "measured_us": 20.3,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
+                      "adc_raw_16bit": 8,
                       "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
+                      "entropy_ent": 0.0001,
+                      "measured_us": 20.3,
                       "node_index": 4,
                       "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 1.518,
+                      "v_out_measured_v": 0.0004
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-7DE7C5B0393A08E2BC1348770CD754DF",
+                  "resonance_q_index": 19.1304,
+                  "routed_node": "HIL_NODE_5",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Robotic-Compliance-450034001751333332343933-90-1797247006534847700-0.0004-0.0001-20.30-8-HIL_NODE_5-1.5180",
+                  "seal_popw": "SEAL-POPW-45003400-CCBD190E61E440FB1F8C202845F2D219",
+                  "seal_seq": 90,
+                  "seal_unix_ns": "1797247006534847700",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 4,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0001,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 20.3,
+                    "routed_node": "HIL_NODE_5",
+                    "target_channel": 4,
+                    "uart_rtt_ms": 8.279,
+                    "v_out_measured_v": 0.0004
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 8.279,
+                  "v_out_measured_v": 0.0004,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.026136
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -4465,100 +4171,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 1761.80us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0037,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 12085.15,
                   "domain": "Physical-Trust-Security",
+                  "ed25519_signature": "6e28c819a0c24dc147b07e8fe0a83cc61f95efd7a27864c2b5f66f48b908556cfe21e6ef09aaf939d4c6a6981aa22a16ce064c024f09a35dc935edb12a03b30d",
+                  "effective_capacitance_pf": 283.1374,
+                  "effective_resistance_kohm": 0.0011,
+                  "effective_resonant_freq_hz": 299999.986,
                   "entropy_ent": 0.0007,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.014,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-24835FDE18645AA7DFE37F8EC04F14AE",
+                  "hardware_reflex_ms": 1.7618,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-BE9428CF635EFC1565079E678B4C1745D3F63FB0D68F0C74A6EECE474F25A683",
+                  "mean_node_measured_us": 1761.8,
+                  "measured_us": 1761.8,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 240,
                       "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0007,
+                      "measured_us": 1761.8,
                       "node_index": 0,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.013,
+                      "v_out_measured_v": 0.0121
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x01",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-24835FDE18645AA7DFE37F8EC04F14AE",
+                  "resonance_q_index": 1659.2959,
+                  "routed_node": "HIL_NODE_1",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Physical-Trust-Security-450034001751333332343933-91-1797247006591439100-0.0121-0.0007-1761.80-240-HIL_NODE_1-2.0130",
+                  "seal_popw": "SEAL-POPW-45003400-BE9428CF635EFC1565079E678B4C1745",
+                  "seal_seq": 91,
+                  "seal_unix_ns": "1797247006591439100",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 0,
                   "telemetry": {
                     "active_nodes": 1,
                     "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 1761.8,
+                    "routed_node": "HIL_NODE_1",
+                    "target_channel": 0,
+                    "uart_rtt_ms": 32.281,
+                    "v_out_measured_v": 0.0121
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 32.281,
+                  "v_out_measured_v": 0.0121,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.000301
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -4637,100 +4313,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 1453.10us measured silicon reflex -> Brain: Semicon-Thermal-Twin equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.006,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 19739.07,
                   "domain": "Semicon-Thermal-Twin",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "cd67afdd98997ab8e988b875b7bc22b33d241ec63bb079525a83ccb4a6041175c3178704d062b2bff2f3893e4936d2e1fad1c650fd41b56f02b1e7117dd9340e",
+                  "effective_capacitance_pf": 284.12,
+                  "effective_resistance_kohm": 0.0014,
+                  "effective_resonant_freq_hz": 299999.98,
+                  "entropy_ent": 0.0009,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.02,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-4C955036442273A2B30D72F3AE32CAF6",
+                  "hardware_reflex_ms": 1.4531,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-5DB083B325936F5448E9DF5F7A1DC2D49E4695C5E6512D7C38D15C7547C46FB9",
+                  "mean_node_measured_us": 1453.1,
+                  "measured_us": 1453.1,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 392,
                       "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0009,
+                      "measured_us": 1453.1,
                       "node_index": 1,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.079,
+                      "v_out_measured_v": 0.0197
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x02",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-4C955036442273A2B30D72F3AE32CAF6",
+                  "resonance_q_index": 1368.283,
+                  "routed_node": "HIL_NODE_2",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Semicon-Thermal-Twin-450034001751333332343933-92-1797247006642379500-0.0197-0.0009-1453.10-392-HIL_NODE_2-2.0790",
+                  "seal_popw": "SEAL-POPW-45003400-5DB083B325936F5448E9DF5F7A1DC2D4",
+                  "seal_seq": 92,
+                  "seal_unix_ns": "1797247006642379500",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 1,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0009,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 1453.1,
+                    "routed_node": "HIL_NODE_2",
+                    "target_channel": 1,
+                    "uart_rtt_ms": 32.342,
+                    "v_out_measured_v": 0.0197
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 32.342,
+                  "v_out_measured_v": 0.0197,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Semicon-Thermal-Twin equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.000365
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -4860,100 +4506,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 755.20us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0024,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 8006.41,
                   "domain": "Actuator-Stress-Matrix",
-                  "entropy_ent": 0.0007,
+                  "ed25519_signature": "9a1ce85fdc83c194d8c53642261a422be4ee935bb25f1db568f9022d20662e842c10698c509101234406503c5307e606818fb0c691982a9d8ea3b72a3378350c",
+                  "effective_capacitance_pf": 282.2909,
+                  "effective_resistance_kohm": 0.0026,
+                  "effective_resonant_freq_hz": 299999.926,
+                  "entropy_ent": 0.0006,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.074,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-1659BA4485A515B97DE8B7109DFDCF43",
+                  "hardware_reflex_ms": 0.7552,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-04D73B1F01946D4F8018E2B854543225E81E83FFA922EB705B94B7CA0811B3FB",
+                  "mean_node_measured_us": 755.2,
+                  "measured_us": 755.2,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 0,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
+                      "adc_raw_16bit": 159,
                       "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
+                      "entropy_ent": 0.0006,
+                      "measured_us": 755.2,
                       "node_index": 4,
                       "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.673,
+                      "v_out_measured_v": 0.008
                     }
                   ],
                   "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-1659BA4485A515B97DE8B7109DFDCF43",
+                  "resonance_q_index": 711.3324,
+                  "routed_node": "HIL_NODE_5",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Actuator-Stress-Matrix-450034001751333332343933-93-1797247006654457700-0.0080-0.0006-755.20-159-HIL_NODE_5-2.6730",
+                  "seal_popw": "SEAL-POPW-45003400-04D73B1F01946D4F8018E2B854543225",
+                  "seal_seq": 93,
+                  "seal_unix_ns": "1797247006654457700",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 4,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0006,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 755.2,
+                    "routed_node": "HIL_NODE_5",
+                    "target_channel": 4,
+                    "uart_rtt_ms": 6.526,
+                    "v_out_measured_v": 0.008
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 6.526,
+                  "v_out_measured_v": 0.008,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.000703
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -5062,100 +4678,70 @@
               "application/json": {
                 "example": {
                   "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "control_intensity": 0.0,
+                  "cluster_alive_mask": "0x13",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 546.60us measured silicon reflex -> Brain: Universal-Equilibrium equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0034,
+                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
+                  "dielectric_charge_uv": 11229.11,
                   "domain": "Universal-Equilibrium",
+                  "ed25519_signature": "092f402076dccf85e0d1b800a7eb29893788be299afcdd1ac42c69a0cdb7196153d1a5e0c4e8d3204b7c2ae86f071fdb13d12eb5b3ea05f678b8c9f1027dcc0d",
+                  "effective_capacitance_pf": 282.8936,
+                  "effective_resistance_kohm": 0.0037,
+                  "effective_resonant_freq_hz": 299999.858,
                   "entropy_ent": 0.0007,
+                  "f_carrier_hz": 300000.0,
+                  "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "hardware_reflex_ms": 0.2002,
-                  "hardware_seal_id": "SEAL-3c0051000c51343434393332-DA9716244B7749BBF6F2362E68804DEC4FD88B6A87E88B7BA1FF8BB29720EEFB",
-                  "mean_node_measured_us": 200.2,
-                  "measured_us": 200.2,
+                  "freq_shift_hz": -0.142,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-1E91F2117DBECDBAF89167A50E97178C",
+                  "hardware_reflex_ms": 0.5466,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-E8003AD8D0BEFABB02981715C7FA55A694E12C478819333F366F38533772AE47",
+                  "mean_node_measured_us": 546.6,
+                  "measured_us": 546.6,
+                  "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 0,
+                      "adc_raw_16bit": 223,
                       "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
+                      "entropy_ent": 0.0007,
+                      "measured_us": 546.6,
                       "node_index": 0,
                       "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_2",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 1,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.215,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_3",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 2,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.1,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 0,
-                      "bus_slot": "HIL_NODE_4",
-                      "entropy_ent": 0.0,
-                      "measured_us": 0.0,
-                      "node_index": 3,
-                      "ovp_tripped": false,
-                      "status_code": 3,
-                      "target_excitation_v": 2.5705,
-                      "v_out_measured_v": 0.0
-                    },
-                    {
-                      "adc_raw_16bit": 1,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 200.2,
-                      "node_index": 4,
-                      "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.525,
-                      "v_out_measured_v": 0.0001
+                      "target_excitation_v": 2.1862,
+                      "v_out_measured_v": 0.0112
                     }
                   ],
-                  "ok_mask": "0x10",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-D2426AB1C34C0FB59A9C1649CEBF2045",
-                  "seal_popw": "SEAL-POPW-3c005100-DA9716244B7749BBF6F2362E68804DEC",
+                  "ok_mask": "0x01",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-1E91F2117DBECDBAF89167A50E97178C",
+                  "resonance_q_index": 514.798,
+                  "routed_node": "HIL_NODE_1",
+                  "routing": "round_robin_1to1",
+                  "seal_payload": "HIL5-Universal-Equilibrium-450034001751333332343933-94-1797247006691439300-0.0112-0.0007-546.60-223-HIL_NODE_1-2.1862",
+                  "seal_popw": "SEAL-POPW-45003400-E8003AD8D0BEFABB02981715C7FA55A6",
+                  "seal_seq": 94,
+                  "seal_unix_ns": "1797247006691439300",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
+                  "target_channel": 0,
                   "telemetry": {
                     "active_nodes": 1,
                     "entropy_ent": 0.0007,
                     "hardware_connected": true,
-                    "hardware_uid": "3c0051000c51343434393332",
-                    "measured_us": 200.2,
-                    "uart_rtt_ms": 52.058,
-                    "v_out_measured_v": 0.0001
+                    "hardware_uid": "450034001751333332343933",
+                    "measured_us": 546.6,
+                    "routed_node": "HIL_NODE_1",
+                    "target_channel": 0,
+                    "uart_rtt_ms": 31.773,
+                    "v_out_measured_v": 0.0112
                   },
                   "track": "PHYSICAL_INDUSTRIAL",
-                  "uart_rtt_ms": 52.058,
-                  "v_out_measured_v": 0.0001,
+                  "uart_rtt_ms": 31.773,
+                  "v_out_measured_v": 0.0112,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "f_carrier_hz": 300000.0,
-                  "effective_resonant_freq_hz": 299999.749,
-                  "freq_shift_hz": -0.251,
-                  "resonance_q_index": 386.5996,
-                  "effective_capacitance_pf": 281.5526,
-                  "effective_resistance_kohm": 0.0049,
-                  "dielectric_charge_uv": 553.9,
-                  "zeta": 0.0013,
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM (mask 0x10) 200.20us measured silicon reflex -> Brain: Universal-Equilibrium equilibrium state handed to embodied LM (Zero-PRNG)"
+                  "zeta": 0.000971
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HilDomainResponse"
@@ -5207,15 +4793,17 @@
               "application/json": {
                 "example": {
                   "hardware_connected": true,
-                  "hardware_uid": "3c0051000c51343434393332",
+                  "hardware_uid": "450034001751333332343933",
                   "last_error": null,
-                  "last_mean_entropy_ent": 0.0005,
-                  "last_mean_v_out_v": 0.0,
-                  "last_measured_us": 160.4,
-                  "last_ok_mask": "0x10",
-                  "last_uart_rtt_ms": 16.5088,
+                  "last_mean_entropy_ent": 0.0007,
+                  "last_mean_v_out_v": 0.0116,
+                  "last_measured_us": 351.47,
+                  "last_ok_mask": "0x13",
+                  "last_uart_rtt_ms": 53.604400000000005,
                   "port": "HIL_LINK",
-                  "total_measurements": 376
+                  "signature_algorithm": "Ed25519 over UTF-8 seal_payload",
+                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
+                  "total_measurements": 91
                 },
                 "schema": {
                   "$ref": "#/components/schemas/HardwareTelemetryResponse"
@@ -5258,10 +4846,6 @@
     {
       "description": "Public (Cloudflare tunnel)",
       "url": "https://api.neoma-pcam.com"
-    },
-    {
-      "description": "Local gateway",
-      "url": "http://127.0.0.1:8000"
     }
   ],
   "tags": [

@@ -58,11 +58,12 @@ jobs:
                   mask = body.get("cluster_alive_mask")
                   cogsyn = body.get("cognitive_synthesis", "")
 
-                  # v7 5-node HIL cluster responses ("hardware_active" kept for older gateways)
+                  # v7 gateway; "5node" in status is the fixed 5-slot bus label ("hardware_active" kept for older gateways)
                   assert status in ("hardware_measured_5node_hil", "hardware_active"), f"Unexpected status: {status}"
-                  assert mask == "0x1f", f"Cluster not fully alive: cluster_alive_mask={mask}"
+                  # current deployment: 3 active nodes = HIL_NODE_1 + HIL_NODE_2 + HIL_NODE_5
+                  assert mask == "0x13", f"Cluster not fully alive (expected 0x13): cluster_alive_mask={mask}"
                   assert isinstance(cogsyn, str) and cogsyn.startswith("[NEOMA Brain-Spine]"), "cognitive_synthesis missing"
-                  assert uid in ("3c0051000c51343434393332", "0051003c3434510c32333934", "0051003c"), f"UID mismatch: {uid}"
+                  assert uid == "450034001751333332343933", f"UID mismatch (expected current main board): {uid}"
                   assert 0.0 < zeta <= 2.0, f"Zeta out of bounds: {zeta}"
                   assert seal.lower().startswith(f"seal-{uid}"), "Invalid hardware seal"
                   assert puf.startswith("SEAL-PCAM-ENCLAVE-") and len(puf) == len("SEAL-PCAM-ENCLAVE-") + 32, "Invalid PUF seal"

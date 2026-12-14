@@ -77,3 +77,15 @@ pcam_live_q12.py
 # Local-only validation package (not for publication)
 docs/CLOUD_TECHNICAL_VALIDATION.md
 docs/benchmarks/
+
+# Local-only (pre-publication cleanup, 2026-12-14)
+firmware/
+_disabled_autostart_backup/
+pcam_audit_proxy.*
+pcam_control_window.ps1
+GEMINI.md
+*.egg-info/
+.backup_*/
+dist/
+launch_rust_gateway.bat
+.cursor-plugin/

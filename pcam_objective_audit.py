@@ -4,10 +4,10 @@ NEOMA P-CAM Objective Hardware Attestation Protocol (v5.3.0)
 An open client-side verification script connecting directly to the P-CAM
 silicon computing enclave to objectively validate:
   1. Real-world network Round-Trip Time (RTT)
-  2. Live HIL hardware connection & UID (0051003C)
+  2. Live HIL hardware connection & UID (45003400…, current main board)
   3. Analog substrate voltage (V_out) & physical entropy noise
   4. Physical damping convergence ratio (0.1 <= zeta <= 2.0)
-  5. Cryptographic single-use hardware seal integrity (SEAL-0051003C-...)
+  5. Cryptographic single-use hardware seal integrity (SEAL-450034001751333332343933-...)
 
 Zero synthetic mocks. Zero hardcoded fallbacks. Fails strictly on any error.
 """
@@ -64,7 +64,7 @@ def run_attestation(use_local: bool = False, use_rapidapi: bool = False, seed: i
     entropies = []
     seals = set()
 
-    seal_pattern = r"^SEAL-0051003C[A-Fa-f0-9]*-[A-Fa-f0-9]{16,64}$"
+    seal_pattern = r"^SEAL-45003400[A-Fa-f0-9]*-[A-Fa-f0-9]{16,64}$"
 
     for i in range(1, ticks + 1):
         flux_v = round(0.0600 + ((seed * i) % 100) * 0.0001, 4)
@@ -96,8 +96,8 @@ def run_attestation(use_local: bool = False, use_rapidapi: bool = False, seed: i
             sys.exit(1)
 
         uid = str(telem.get("hardware_uid", ""))
-        if not uid.startswith("0051003C"):
-            print(f" [FAIL] Tick {i}: Unexpected Silicon UID ({uid}). Expected 0051003C.")
+        if not uid.startswith("45003400"):
+            print(f" [FAIL] Tick {i}: Unexpected Silicon UID ({uid}). Expected 45003400.")
             sys.exit(1)
 
         # 2. Damping convergence (zeta) check
@@ -133,7 +133,7 @@ def run_attestation(use_local: bool = False, use_rapidapi: bool = False, seed: i
 
     print("=" * 84)
     print(" [ATTESTATION PASSED] 100% Genuine Live Silicon Telemetry Verified")
-    print(f"  - Verified Silicon UID   : 0051003C (Unique Seals Issued: {len(seals)}/{ticks})")
+    print(f"  - Verified Silicon UID   : 45003400 (Unique Seals Issued: {len(seals)}/{ticks})")
     print(f"  - Avg Network RTT        : {sum(rtts)/len(rtts):.2f} ms")
     print(f"  - Analog V_out Range     : {min(voltages):.4f} V ~ {max(voltages):.4f} V")
     print(f"  - Physical Entropy Range : {min(entropies):.4f} ~ {max(entropies):.4f} ENT")

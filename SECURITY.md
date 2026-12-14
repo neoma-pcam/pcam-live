@@ -13,7 +13,7 @@ NEOMA P-CAM is designed as a **stateless, hardware-isolated physical co-processo
 4. **0ms Fail-Safe Circuit Breaker:**
    Client middleware wrappers enforce strict sub-second timeouts and immediately bypass (`0 ms`) to local fallback control if network connectivity degrades, ensuring uninterrupted availability.
 5. **Cryptographic Auditability Without Data Retention (`SEAL-PoPW`):**
-   Every response returns a single-use SHA-256 hardware attestation seal (`hardware_seal_id`) bound to silicon UID `0051003C3434510C32333934`, allowing clients to maintain tamper-proof compliance logs locally without storing payloads on external servers.
+   Every response returns a single-use SHA-256 hardware attestation seal (`hardware_seal_id`) bound to silicon UID `450034001751333332343933` (current main board, as reported in `telemetry.hardware_uid`), allowing clients to maintain tamper-proof compliance logs locally without storing payloads on external servers.
 
 ## 2. Independent Client-Side Verification Tools
 

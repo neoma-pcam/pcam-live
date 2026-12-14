@@ -8,7 +8,7 @@ A native **Rust Model Context Protocol (MCP) server** that lets LLM agents (Clau
 | :--- | :--- |
 | `solve_nonlinear_equilibrium` | Offloads non-linear damping & equilibrium (`flux_potential_v`, `gradient_velocity`, `gradient_acceleration`, `active_strain`) across 7 physical domains (`universal`, `quant`, `robotics`, `battery`, `pharma`, `mobility`, `chemistry`). |
 | `solve_ising_optimization` | Maps linear biases ($h_i$) and quadratic couplings ($J_{ij}$) onto the P-CAM 64-spin physical equilibrium core. |
-| `verify_silicon_seal` | Audits cryptographic `SEAL-0051003C...` hardware attestation tokens and critical damping bounds ($0.1 \le \zeta \le 2.0$). |
+| `verify_silicon_seal` | Audits cryptographic `SEAL-450034001751333332343933-...` hardware attestation tokens and critical damping bounds ($0.1 \le \zeta \le 2.0$). |
 
 ## Build from Source
 

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="NEOMA P-CAM v7.0.0 · 5-Node Parallel Analog HIL Cluster (5 parallel analog HIL substrates).">
-    <title>NEOMA P-CAM v7.0.0 · 5-Node Parallel Analog HIL Cluster (40 Live Domains)</title>
+    <meta name="description" content="NEOMA P-CAM v7.0.0 · Analog HIL Cluster, 3 active nodes (HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask 0x13).">
+    <title>NEOMA P-CAM v7.0.0 · Analog HIL Cluster, 3 Active Nodes (40 Live Domains)</title>
     <style>
         :root {
             --bg-color: #0b0f19;
@@ -419,7 +419,7 @@
     <div>
       <div style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(6,182,212,0.14);border:1px solid rgba(6,182,212,0.4);color:#22d3ee;font-size:11px;font-weight:700;letter-spacing:0.06em;margin-bottom:6px;">ZERO-FRICTION LIVE A/B SANDBOX · NO API KEY REQUIRED</div>
       <h2 style="margin:0;font-size:20px;font-weight:700;color:#f8fafc;">200% Impulse Shock Comparator: Software PID vs. P-CAM Silicon</h2>
-      <p style="margin:4px 0 0 0;font-size:13px;color:#94a3b8;">Compare underdamped software control loops against deterministic hardware-measured µs (5-Node HIL) P-CAM physical damping in 5 seconds.</p>
+      <p style="margin:4px 0 0 0;font-size:13px;color:#94a3b8;">Compare underdamped software control loops against deterministic hardware-measured µs (3-node HIL cluster) P-CAM physical damping in 5 seconds.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
       <select id="pcam-ab-domain" style="background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:10px 12px;font-size:13px;cursor:pointer;">
@@ -455,7 +455,7 @@
     </div>
     <div style="background:#0b1220;border:1px solid #1e293b;border-radius:8px;padding:10px 14px;">
       <div style="font-size:11px;color:#94a3b8;font-weight:700;">SILICON ATTESTATION (SEAL-PoPW)</div>
-      <div id="pcam-ab-stat-seal" style="font-size:12px;font-family:monospace;color:#cbd5e1;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">SEAL-0051003C-7DFB566AB2613119...</div>
+      <div id="pcam-ab-stat-seal" style="font-size:12px;font-family:monospace;color:#cbd5e1;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">SEAL-450034001751333332343933-...</div>
     </div>
   </div>
 </section>
@@ -469,12 +469,12 @@
   const domainSel = document.getElementById("pcam-ab-domain");
 
   const PRESETS = {
-    battery:    { flux_potential_v: 2.05, gradient_velocity: 1.80, gradient_acceleration: 19.5, active_strain: 0.78, zeta: 1.1293, gain: 0.798, reflex: 0.0083, seal: "SEAL-0051003C3434510C-645A198FCE00E97B" },
-    robotics:   { flux_potential_v: 1.65, gradient_velocity: 4.20, gradient_acceleration: 42.0, active_strain: 0.51, zeta: 1.1410, gain: 0.884, reflex: 0.0068, seal: "SEAL-0051003C3434510C-9B12E40A77C1D302" },
-    quant:      { flux_potential_v: 2.297, gradient_velocity: 0.64, gradient_acceleration: 9.8, active_strain: 0.70, zeta: 1.0520, gain: 0.842, reflex: 0.0074, seal: "SEAL-0051003C3434510C-3E81F09C512A88B4" },
-    mobility:   { flux_potential_v: 1.74, gradient_velocity: 5.10, gradient_acceleration: 35.8, active_strain: 0.49, zeta: 1.1355, gain: 0.891, reflex: 0.0071, seal: "SEAL-0051003C3434510C-A74C9210E5D3F119" },
-    security:   { flux_potential_v: 1.85, gradient_velocity: 3.20, gradient_acceleration: 28.4, active_strain: 0.62, zeta: 1.1550, gain: 0.912, reflex: 0.0062, seal: "SEAL-TRUST-CH17-0051003C-9F31B" },
-    governance: { flux_potential_v: 1.95, gradient_velocity: 2.50, gradient_acceleration: 22.0, active_strain: 0.58, zeta: 1.4725, gain: 0.875, reflex: 0.0062, seal: "SEAL-GOV-CH17-0051003C-4D2A" }
+    battery:    { flux_potential_v: 2.05, gradient_velocity: 1.80, gradient_acceleration: 19.5, active_strain: 0.78, zeta: 1.1293, gain: 0.798, reflex: 0.0083, seal: "SEAL-450034001751333332343933-..." },
+    robotics:   { flux_potential_v: 1.65, gradient_velocity: 4.20, gradient_acceleration: 42.0, active_strain: 0.51, zeta: 1.1410, gain: 0.884, reflex: 0.0068, seal: "SEAL-450034001751333332343933-..." },
+    quant:      { flux_potential_v: 2.297, gradient_velocity: 0.64, gradient_acceleration: 9.8, active_strain: 0.70, zeta: 1.0520, gain: 0.842, reflex: 0.0074, seal: "SEAL-450034001751333332343933-..." },
+    mobility:   { flux_potential_v: 1.74, gradient_velocity: 5.10, gradient_acceleration: 35.8, active_strain: 0.49, zeta: 1.1355, gain: 0.891, reflex: 0.0071, seal: "SEAL-450034001751333332343933-..." },
+    security:   { flux_potential_v: 1.85, gradient_velocity: 3.20, gradient_acceleration: 28.4, active_strain: 0.62, zeta: 1.1550, gain: 0.912, reflex: 0.0062, seal: "SEAL-TRUST-CH17-45003400-..." },
+    governance: { flux_potential_v: 1.95, gradient_velocity: 2.50, gradient_acceleration: 22.0, active_strain: 0.58, zeta: 1.4725, gain: 0.875, reflex: 0.0062, seal: "SEAL-GOV-CH17-45003400-..." }
   };
 
   let animId = null;
@@ -678,6 +678,7 @@
             <a href="https://neoma-pcam.github.io/pcam-live/" class="badge badge-emerald" target="_blank">v7.0.0 Live Console (40 Domains)</a>
             <a href="https://api.neoma-pcam.com/docs" class="badge badge-blue" target="_blank">Track A Swagger (/docs · 17D)</a>
             <a href="https://bio.neoma-pcam.com/bio/docs" class="badge badge-emerald" target="_blank">Track B Bio Swagger (/bio/docs · 23D)</a>
+            <!-- TODO(RapidAPI): confirm the live listing slug and pricing before publishing; slugs found: neoma-p-cam-hyper-physical-control (this page, pcam-sampler, pcam-ros2) and gp-pcam-universal-physical-solver (only in the removed auto_solver.yml) -->
             <a href="https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control" class="badge badge-purple" target="_blank">RapidAPI Hub (2,000 Free / $499+)</a>
             <a href="https://api.neoma-pcam.com/aws-marketplace/register" class="badge badge-cyan" target="_blank">AWS & Azure Marketplace SaaS</a>
             <a href="https://github.com/neoma-pcam/pcam-live/tree/main/pcam-sampler" class="badge badge-dark" target="_blank">dimod BQM Compatible</a>
@@ -737,7 +738,7 @@
                     <span class="status-indicator"></span>
                     [P-CAM SILICON TELEMETRY] BAUD: 921600 | LINK: ACTIVE | HARDWARE ENCLAVE
                 </div>
-                <div>SILICON UID: 0051003C3434510C32333934</div>
+                <div>SILICON UID: 450034001751333332343933</div>
             </div>
 
             <div class="oscilloscope">
@@ -767,7 +768,7 @@
                 </div>
                 <div class="gauge-card">
                     <div class="gauge-label">HARDWARE SEAL</div>
-                    <div class="gauge-value small" id="val-seal">SEAL-0051003C3434510C32333934-8F4C</div>
+                    <div class="gauge-value small" id="val-seal">SEAL-450034001751333332343933-...</div>
                 </div>
             </div>
 
@@ -1043,7 +1044,7 @@
             endpoint: '/v1/ising/solve',
             rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
             payload: { "num_spins": 4, "fields": [0.5, -0.3, 0.2, -0.4], "couplings": [[0, 1, 1.0], [1, 2, -0.8], [2, 3, 0.6]] },
-            response: { "status": "hardware_active", "domain": "Ising-64Spin-Hamiltonian", "num_spins": 4, "ground_state_energy": -2.3, "equilibrium_converged": true, "hardware_seal_id": "SEAL-0051003C-..." }
+            response: { "status": "hardware_active", "domain": "Ising-64Spin-Hamiltonian", "num_spins": 4, "ground_state_energy": -2.3, "equilibrium_converged": true, "hardware_seal_id": "SEAL-450034001751333332343933-..." }
         },
         {
             id: 'security',
@@ -1051,7 +1052,7 @@
             endpoint: '/v1/security/trust-gate',
             rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
             payload: { "session_id": "sess-fintech-001", "action_type": "payment_auth", "wave_telemetry": [0.42, 0.44, 0.41, 0.43], "spatial_context": "seoul-enclave-vault-01", "liveness_score": 0.99 },
-            response: { "status": "hardware_active", "domain": "Physical-Trust-Security", "gate_decision": "ALLOW", "session_revoked": false, "action_permitted": true, "fused_dynamic_signature": "SEAL-TRUST-CH17-0051003C-..." }
+            response: { "status": "hardware_active", "domain": "Physical-Trust-Security", "gate_decision": "ALLOW", "session_revoked": false, "action_permitted": true, "fused_dynamic_signature": "SEAL-TRUST-CH17-45003400-..." }
         },
         {
             id: 'governance',
@@ -1059,7 +1060,7 @@
             endpoint: '/v1/governance/audit-gate',
             rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
             payload: { "agent_id": "agent-autonomous-01", "model_id": "frontier-reasoning-node", "risk_classification": "high_risk_eu_ai_act", "autonomy_pressure": 0.35, "drift_score": 0.12, "hallucination_index": 0.08, "human_oversight_active": false },
-            response: { "status": "hardware_active", "domain": "AI-Governance-Compliance", "governance_verdict": "COMPLIANT_EXECUTE", "execution_permitted": true, "compliance_certificate_seal": "SEAL-GOV-CH17-0051003C-..." }
+            response: { "status": "hardware_active", "domain": "AI-Governance-Compliance", "governance_verdict": "COMPLIANT_EXECUTE", "execution_permitted": true, "compliance_certificate_seal": "SEAL-GOV-CH17-45003400-..." }
         },
         {
             id: 'datacenter',
@@ -1099,7 +1100,7 @@
             endpoint: '/v1/diagnostics/actuator-health',
             rapidapi: 'https://api.neoma-pcam.com/aws-marketplace/register',
             payload: { "actuator_id": "robot-arm-j2-harmonic", "flux_potential_v": 0.62, "gradient_velocity": 510.0, "gradient_acceleration": 15200.0, "active_strain": 1.42, "operating_temp_c": 44.5, "load_ratio": 0.72 },
-            response: { "status": "hardware_active", "domain": "Actuator-Health-Diagnostics", "actuator_id": "robot-arm-j2-harmonic", "zeta": 0.9964, "stiffness_retention_pct": 91.52, "hysteresis_energy_loss_j": 2.412, "health_score": 88.95, "health_grade": "OPTIMAL", "recommended_damping_gain": 0.486, "hardware_reflex_ms": 0.0066, "seal_popw": "SEAL-POPW-0051003C-..." }
+            response: { "status": "hardware_active", "domain": "Actuator-Health-Diagnostics", "actuator_id": "robot-arm-j2-harmonic", "zeta": 0.9964, "stiffness_retention_pct": 91.52, "hysteresis_energy_loss_j": 2.412, "health_score": 88.95, "health_grade": "OPTIMAL", "recommended_damping_gain": 0.486, "hardware_reflex_ms": 0.0066, "seal_popw": "SEAL-POPW-45003400-..." }
         },
         {
             id: 'actuator-3yr',
@@ -1107,7 +1108,7 @@
             endpoint: '/v1/prognostics/3yr-lifecycle',
             rapidapi: 'https://api.neoma-pcam.com/aws-marketplace/register',
             payload: { "actuator_id": "robot-arm-j2-harmonic", "flux_potential_v": 0.62, "gradient_velocity": 510.0, "gradient_acceleration": 15200.0, "active_strain": 1.42, "daily_operating_hours": 16.0, "duty_load_factor": 0.75, "ambient_temp_c": 35.0 },
-            response: { "status": "hardware_active", "domain": "Actuator-3Yr-Lifecycle", "actuator_id": "robot-arm-j2-harmonic", "rul_months": 28.45, "optimal_replacement_month": 24.18, "degradation_trajectory": [ { "month": 0, "predicted_zeta": 0.994, "stiffness_retention_pct": 91.15, "projected_grade": "OPTIMAL" }, { "month": 12, "predicted_zeta": 0.861, "stiffness_retention_pct": 81.94, "projected_grade": "OPTIMAL" }, { "month": 36, "predicted_zeta": 0.562, "stiffness_retention_pct": 59.82, "projected_grade": "WATCH" } ], "seal_popw": "SEAL-POPW-0051003C-..." }
+            response: { "status": "hardware_active", "domain": "Actuator-3Yr-Lifecycle", "actuator_id": "robot-arm-j2-harmonic", "rul_months": 28.45, "optimal_replacement_month": 24.18, "degradation_trajectory": [ { "month": 0, "predicted_zeta": 0.994, "stiffness_retention_pct": 91.15, "projected_grade": "OPTIMAL" }, { "month": 12, "predicted_zeta": 0.861, "stiffness_retention_pct": 81.94, "projected_grade": "OPTIMAL" }, { "month": 36, "predicted_zeta": 0.562, "stiffness_retention_pct": 59.82, "projected_grade": "WATCH" } ], "seal_popw": "SEAL-POPW-45003400-..." }
         },
         {
             id: 'actuator-stress',
@@ -1115,7 +1116,7 @@
             endpoint: '/v1/simulation/actuator-stress-matrix',
             rapidapi: 'https://api.neoma-pcam.com/aws-marketplace/register',
             payload: { "actuator_id": "robot-arm-j2-harmonic", "flux_potential_v": 0.62, "gradient_velocity": 510.0, "gradient_acceleration": 15200.0, "active_strain": 1.42, "impulse_overload_pct": 180.0, "emergency_stop_g": 4.5, "thermal_spike_c": 65.0 },
-            response: { "status": "hardware_active", "domain": "Actuator-Stress-Matrix", "actuator_id": "robot-arm-j2-harmonic", "summary_comparison": { "average_overshoot_reduction_vs_pid_pct": 94.82, "average_settling_speedup_vs_pid_x": 28.45, "worst_case_state": "projected_3yr_36m" }, "scenario_matrix": [ { "state_key": "current_0m", "peak_overshoot_pct": 1.15, "settling_time_ms": 14.2, "risk_level": "LOW" }, { "state_key": "projected_1yr_12m", "peak_overshoot_pct": 2.42, "settling_time_ms": 19.6, "risk_level": "LOW" }, { "state_key": "projected_3yr_36m", "peak_overshoot_pct": 5.84, "settling_time_ms": 28.9, "risk_level": "MODERATE" } ], "seal_popw": "SEAL-POPW-0051003C-..." }
+            response: { "status": "hardware_active", "domain": "Actuator-Stress-Matrix", "actuator_id": "robot-arm-j2-harmonic", "summary_comparison": { "average_overshoot_reduction_vs_pid_pct": 94.82, "average_settling_speedup_vs_pid_x": 28.45, "worst_case_state": "projected_3yr_36m" }, "scenario_matrix": [ { "state_key": "current_0m", "peak_overshoot_pct": 1.15, "settling_time_ms": 14.2, "risk_level": "LOW" }, { "state_key": "projected_1yr_12m", "peak_overshoot_pct": 2.42, "settling_time_ms": 19.6, "risk_level": "LOW" }, { "state_key": "projected_3yr_36m", "peak_overshoot_pct": 5.84, "settling_time_ms": 28.9, "risk_level": "MODERATE" } ], "seal_popw": "SEAL-POPW-45003400-..." }
         }
     ];
 

@@ -26,7 +26,7 @@ import requests
 from scipy.io import loadmat
 
 OFFICIAL_NASA_ZIP_URL = "https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip"
-EXPECTED_UID_PREFIX = "0051003C"
+EXPECTED_UID_PREFIX = "45003400"  # current main board UID 450034001751333332343933; the 2026-11-25 run used the former board 0051003C
 RATED_CAPACITY_AH = 2.0
 NOMINAL_OCV_V = 4.2
 

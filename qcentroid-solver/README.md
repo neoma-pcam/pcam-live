@@ -92,7 +92,7 @@ The solver returns a dictionary with the following fields:
   "ground_state_energy": -2.0,
   "magnetization": 0.0,
   "hardware_reflex_ms": 0.0111,
-  "hardware_seal_id": "SEAL-0051003C-...",
+  "hardware_seal_id": "SEAL-450034001751333332343933-...",
   "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-...",
   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
   "num_spins": 4,

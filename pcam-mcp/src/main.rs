@@ -4,7 +4,7 @@ use std::env;
 use tokio::io::{self, AsyncBufReadExt, AsyncWriteExt, BufReader};
 
 const RAPIDAPI_HOST: &str = "neoma-p-cam-hyper-physical-control.p.rapidapi.com";
-const EXPECTED_UID: &str = "0051003C3434510C32333934";
+const EXPECTED_UID: &str = "450034001751333332343933"; // current main board (2026-12-14)
 
 fn resolve_endpoint(domain: &str) -> &'static str {
     match domain.to_lowercase().as_str() {

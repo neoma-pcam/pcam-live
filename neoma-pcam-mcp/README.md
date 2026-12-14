@@ -87,7 +87,7 @@ The server exposes 5 specialized production MCP tools designed for autonomous ag
 
 ### 3. `verify_silicon_seal`
 - **Type:** Free Provenance Audit Tool (Zero Cost)
-- **Description:** Verifies whether an execution receipt carries a genuine NEOMA P-CAM Silicon Root-of-Trust PUF seal (`SEAL-PCAM-ENCLAVE-*`, Hardware UID `0051003C3434510C32333934`).
+- **Description:** Verifies whether an execution receipt carries a genuine NEOMA P-CAM Silicon Root-of-Trust PUF seal (`SEAL-PCAM-ENCLAVE-*`, Hardware UID `450034001751333332343933`).
 - **Billing Event:** None (Free)
 - **Input Parameters:**
   - `puf_dynamic_seal` (`string`, required): PUF dynamic seal string returned by any P-CAM tool call.
@@ -237,5 +237,5 @@ Upon initialization, the Actor verifies key recognition and logs a single status
 
 ## 📜 Security & Compliance
 - **Zero Data Retention:** No state or user payload is permanently stored; analog silicon dissipates state upon convergence.
-- **Hardware Root of Trust:** Every result includes a real-time PUF signature verified against Silicon UID `0051003C3434510C32333934`.
+- **Hardware Root of Trust:** Every result includes a real-time PUF signature verified against Silicon UID `450034001751333332343933`.
 - **EU AI Act & NIST AI RMF:** Deterministic damping ensures zero-PRNG auditability for high-risk autonomous agent workflows.

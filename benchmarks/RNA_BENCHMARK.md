@@ -16,6 +16,7 @@ NEOMA P-CAM reformulates Turner thermodynamic base-pairing and nearest-neighbor 
   `GCGGAUUUAGCUCAGUUGGGAGAGCGCCAGACUGAAGAUCUGGAGGUCCUGUGUUCGAUCCACA`
 * **Coupling Edges ($J_{ij}$):** 739 active interaction edges (Watson-Crick, G-U Wobble, Stacking Bonuses, Steric Clash)
 * **Hardware Target:** NEOMA P-CAM Silicon Enclave (Hardware UID: `0051003C3434510C32333934`)
+* **Data provenance note (added 2026-12-14):** measured on the former node-5 board alone (UID `0051003C`). That board's receive-path detector diode (D6) was later found to be damaged and the board was retired from the cluster; when the damage occurred is not known. The results are kept unchanged as a historical record. The current main board is UID `450034001751333332343933`.
 
 ---
 

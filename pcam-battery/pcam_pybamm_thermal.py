@@ -10,7 +10,7 @@ import os
 import time
 import requests
 
-EXPECTED_UID_PREFIX = "0051003C"
+EXPECTED_UID_PREFIX = "45003400"  # current main board UID 450034001751333332343933 (2026-12-14)
 
 
 def query_pcam_battery_energetics(
