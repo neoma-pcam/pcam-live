@@ -8,7 +8,7 @@ temperature silicon—slashing GPU cluster power draw and thermal throttling
 without requiring any server rack hardware modification.
 
 Free Evaluation Tier (2,000 requests/mo):
-https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control
+https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1
 """
 
 import os
@@ -30,10 +30,10 @@ class OffloadResult:
 class PCAMInferenceMiddleware:
     def __init__(self, rapidapi_key: str | None = None):
         self.api_key = rapidapi_key or os.getenv("PCAM_RAPIDAPI_KEY", "YOUR_RAPIDAPI_FREE_KEY")
-        self.endpoint = "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/solve-universal-equilibrium"
+        self.endpoint = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/solve-universal-equilibrium"
         self.headers = {
             "Content-Type": "application/json",
-            "x-rapidapi-host": "neoma-p-cam-hyper-physical-control.p.rapidapi.com",
+            "x-rapidapi-host": "neoma-p-cam-hyper-physical-control1.p.rapidapi.com",
             "x-rapidapi-key": self.api_key,
         }
 

@@ -678,8 +678,7 @@
             <a href="https://neoma-pcam.github.io/pcam-live/" class="badge badge-emerald" target="_blank">v7.0.0 Live Console (40 Domains)</a>
             <a href="https://api.neoma-pcam.com/docs" class="badge badge-blue" target="_blank">Track A Swagger (/docs · 17D)</a>
             <a href="https://bio.neoma-pcam.com/bio/docs" class="badge badge-emerald" target="_blank">Track B Bio Swagger (/bio/docs · 23D)</a>
-            <!-- TODO(RapidAPI): confirm the live listing slug and pricing before publishing; slugs found: neoma-p-cam-hyper-physical-control (this page, pcam-sampler, pcam-ros2) and gp-pcam-universal-physical-solver (only in the removed auto_solver.yml) -->
-            <a href="https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control" class="badge badge-purple" target="_blank">RapidAPI Hub (2,000 Free / $499+)</a>
+            <a href="https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1" class="badge badge-purple" target="_blank">RapidAPI Hub (2,000 Free / $499+)</a>
             <a href="https://api.neoma-pcam.com/aws-marketplace/register" class="badge badge-cyan" target="_blank">AWS & Azure Marketplace SaaS</a>
             <a href="https://github.com/neoma-pcam/pcam-live/tree/main/pcam-sampler" class="badge badge-dark" target="_blank">dimod BQM Compatible</a>
             <a href="https://doi.org/10.5281/zenodo.23644655" class="badge badge-gray" target="_blank">Zenodo DOI</a>
@@ -986,7 +985,7 @@
             id: 'universal',
             name: 'Universal Core',
             endpoint: '/v1/solve-universal-equilibrium',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "flux_potential_v": 0.85, "gradient_velocity": 0.05, "gradient_acceleration": 9.81, "active_strain": 0.002 },
             response: { "status": "hardware_active", "domain": "Universal-Equilibrium", "zeta": 0.9981, "hardware_reflex_ms": 0.0066, "telemetry": { "v_out_measured_v": 0.5504 } }
         },
@@ -994,7 +993,7 @@
             id: 'quant',
             name: 'Quant HFT',
             endpoint: '/v1/quant/predict',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "lob_imbalance": 0.85, "tick_velocity": 125.4, "spread_bps": 1.2 },
             response: { "status": "hardware_active", "domain": "Quant-HFT", "zeta": 1.052, "hardware_reflex_ms": 0.0066, "telemetry": { "v_out_measured_v": 0.5504 } }
         },
@@ -1002,7 +1001,7 @@
             id: 'battery',
             name: 'Battery',
             endpoint: '/v1/battery/predict',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "internal_temp_c": 45.2, "charge_rate_c": 3.5, "impedance_ohm": 0.012 },
             response: { "status": "hardware_active", "domain": "Battery-Energetics", "zeta": 0.895, "hardware_reflex_ms": 0.0072, "telemetry": { "v_out_measured_v": 0.5504 } }
         },
@@ -1010,7 +1009,7 @@
             id: 'pharma',
             name: 'Pharma',
             endpoint: '/v1/pharma/predict',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "impeller_rpm": 250, "fluid_viscosity_cp": 1.5, "shear_stress_pa": 0.45 },
             response: { "status": "hardware_active", "domain": "Pharma-Fluidics", "zeta": 0.950, "hardware_reflex_ms": 0.0081, "telemetry": { "v_out_measured_v": 0.5504 } }
         },
@@ -1018,7 +1017,7 @@
             id: 'robotics',
             name: 'Robotics',
             endpoint: '/v1/robotics/predict',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "joint_torque_nm": 45.5, "angular_velocity_rads": 3.14, "singularity_proximity": 0.92 },
             response: { "status": "hardware_active", "domain": "Robotics-Compliance", "zeta": 1.120, "hardware_reflex_ms": 0.0068, "telemetry": { "v_out_measured_v": 0.5504 } }
         },
@@ -1026,7 +1025,7 @@
             id: 'mobility',
             name: 'Mobility',
             endpoint: '/v1/mobility/predict',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "wheel_slip_ratio": 0.15, "vertical_accel_g": 1.2, "steering_angle_deg": 5.5 },
             response: { "status": "hardware_active", "domain": "Mobility-Dynamics", "zeta": 0.980, "hardware_reflex_ms": 0.0075, "telemetry": { "v_out_measured_v": 0.5504 } }
         },
@@ -1034,7 +1033,7 @@
             id: 'chemistry',
             name: 'Chemistry',
             endpoint: '/v1/chemistry/predict',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "reactor_temp_k": 350.15, "pressure_bar": 5.2, "reactant_concentration": 0.85 },
             response: { "status": "hardware_active", "domain": "Chemistry-Kinetics", "zeta": 1.015, "hardware_reflex_ms": 0.0079, "telemetry": { "v_out_measured_v": 0.5504 } }
         },
@@ -1042,7 +1041,7 @@
             id: 'ising',
             name: 'Ising 64-Spin',
             endpoint: '/v1/ising/solve',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "num_spins": 4, "fields": [0.5, -0.3, 0.2, -0.4], "couplings": [[0, 1, 1.0], [1, 2, -0.8], [2, 3, 0.6]] },
             response: { "status": "hardware_active", "domain": "Ising-64Spin-Hamiltonian", "num_spins": 4, "ground_state_energy": -2.3, "equilibrium_converged": true, "hardware_seal_id": "SEAL-450034001751333332343933-..." }
         },
@@ -1050,7 +1049,7 @@
             id: 'security',
             name: 'Physical Trust Security',
             endpoint: '/v1/security/trust-gate',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "session_id": "sess-fintech-001", "action_type": "payment_auth", "wave_telemetry": [0.42, 0.44, 0.41, 0.43], "spatial_context": "seoul-enclave-vault-01", "liveness_score": 0.99 },
             response: { "status": "hardware_active", "domain": "Physical-Trust-Security", "gate_decision": "ALLOW", "session_revoked": false, "action_permitted": true, "fused_dynamic_signature": "SEAL-TRUST-CH17-45003400-..." }
         },
@@ -1058,7 +1057,7 @@
             id: 'governance',
             name: 'AI Governance Compliance',
             endpoint: '/v1/governance/audit-gate',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "agent_id": "agent-autonomous-01", "model_id": "frontier-reasoning-node", "risk_classification": "high_risk_eu_ai_act", "autonomy_pressure": 0.35, "drift_score": 0.12, "hallucination_index": 0.08, "human_oversight_active": false },
             response: { "status": "hardware_active", "domain": "AI-Governance-Compliance", "governance_verdict": "COMPLIANT_EXECUTE", "execution_permitted": true, "compliance_certificate_seal": "SEAL-GOV-CH17-45003400-..." }
         },
@@ -1066,7 +1065,7 @@
             id: 'datacenter',
             name: 'Datacenter Thermal (11)',
             endpoint: '/v1/physical/datacenter-thermal',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "state_scalars": [0.45, 0.52, 0.48, 0.50], "context_id": "dc-cluster-rack-01", "target_damping": 0.98 },
             response: { "status": "CONVERGED", "track": "PHYSICAL_INFRA", "domain": "Datacenter-Thermal", "estimated_gpu_power_saved_pct": 83.08, "thermal_stability_index": 0.9842, "cooling_regime": "SUB_MS_THERMAL_DISSIPATION", "silicon_reflex_ms": 0.0079 }
         },
@@ -1074,7 +1073,7 @@
             id: 'grid',
             name: 'Grid Stability (12)',
             endpoint: '/v1/physical/grid-stability',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "state_scalars": [0.49, 0.51, 0.50, 0.50], "context_id": "grid-substation-phase-01", "target_damping": 0.98 },
             response: { "status": "CONVERGED", "track": "PHYSICAL_INFRA", "domain": "Grid-Stability", "frequency_damping_ms": 0.0079, "spin_load_balance_score": 0.976, "effective_damping_zeta": 0.9842, "silicon_reflex_ms": 0.0079 }
         },
@@ -1082,7 +1081,7 @@
             id: 'coldchain',
             name: 'Cold-Chain Phase (L1)',
             endpoint: '/v1/logistics/coldchain-homeostasis',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "flux_potential_v": 0.52, "gradient_velocity": 480.0, "gradient_acceleration": 14200.0, "active_strain": 1.28 },
             response: { "status": "hardware_active", "domain": "ColdChain-Phase", "zeta": 0.985, "hardware_reflex_ms": 0.0075, "domain_metrics": { "latent_heat_intrusion_damping_pct": 98.2, "recrystallization_prevention_margin_k": 3.8, "door_open_thermal_recovery_ms": 16.4 } }
         },
@@ -1090,7 +1089,7 @@
             id: 'semicon',
             name: 'Semicon Thermal Twin (S1)',
             endpoint: '/v1/semicon/thermal-twin',
-            rapidapi: 'https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control',
+            rapidapi: 'https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1',
             payload: { "flux_potential_v": 0.84, "gradient_velocity": 910.0, "gradient_acceleration": 27500.0, "active_strain": 1.85 },
             response: { "status": "hardware_active", "domain": "Semicon-Thermal-Twin", "zeta": 0.992, "hardware_reflex_ms": 0.0078, "digital_twin_scope": "CLOUD_R2R_DIGITAL_TWIN_ONLY", "domain_metrics": { "plasma_ignition_thermal_flux_arrest_pct": 98.9, "r2r_temperature_recipe_correction_milli_c": 12.4, "esc_isothermal_stability_index": 0.995 } }
         },

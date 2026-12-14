@@ -19,7 +19,7 @@ class NeomaPcamApi {
             displayName: 'Gateway Base URL',
             name: 'baseUrl',
             type: 'string',
-            default: 'https://neoma-p-cam-hyper-physical-control.p.rapidapi.com',
+            default: 'https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com',
             description: 'Default RapidAPI gateway or direct enterprise enclave URL (https://api.neoma-pcam.com)',
         },
     ];
@@ -28,7 +28,7 @@ class NeomaPcamApi {
         properties: {
             headers: {
                 'x-rapidapi-key': '={{$credentials.rapidApiKey}}',
-                'x-rapidapi-host': 'neoma-p-cam-hyper-physical-control.p.rapidapi.com',
+                'x-rapidapi-host': 'neoma-p-cam-hyper-physical-control1.p.rapidapi.com',
             },
         },
     };

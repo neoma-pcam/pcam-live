@@ -1,6 +1,6 @@
 """
 NEOMA P-CAM: Quant HFT & LOB Shock Damping Quickstart
-Free Tier (2,000 requests/mo): https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control
+Free Tier (2,000 requests/mo): https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1
 """
 
 import os
@@ -8,11 +8,11 @@ import time
 import requests
 
 RAPIDAPI_KEY = os.getenv("PCAM_RAPIDAPI_KEY", "YOUR_RAPIDAPI_KEY")
-URL = "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/quant/predict"
+URL = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/quant/predict"
 
 HEADERS = {
     "Content-Type": "application/json",
-    "x-rapidapi-host": "neoma-p-cam-hyper-physical-control.p.rapidapi.com",
+    "x-rapidapi-host": "neoma-p-cam-hyper-physical-control1.p.rapidapi.com",
     "x-rapidapi-key": RAPIDAPI_KEY,
 }
 

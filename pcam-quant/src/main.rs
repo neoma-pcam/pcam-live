@@ -152,7 +152,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!(" [COMMERCIAL LICENSE ENFORCEMENT]");
             println!(" Continuous live trading, bot deployment, or commercial HFT operations");
             println!(" strictly require a RapidAPI Institutional / Enterprise License.");
-            println!(" -> Subscribe / Authorize (Enterprise Quant Tier): https://rapidapi.com/neoma-pcam/api/neoma-p-cam-hyper-physical-control");
+            println!(" -> Subscribe / Authorize (Enterprise Quant Tier): https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1");
             println!(" -> Set Token: export PCAM_RAPIDAPI_KEY='your_enterprise_key'");
             println!("{:=<78}\n", "");
             break;

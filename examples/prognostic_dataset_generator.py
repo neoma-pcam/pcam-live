@@ -15,7 +15,7 @@ import csv
 import os
 import requests
 
-RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control.p.rapidapi.com"
+RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 DIRECT_HOST = "https://api.neoma-pcam.com"
 
 DOMAIN_ENDPOINTS = {

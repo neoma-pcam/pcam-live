@@ -69,9 +69,9 @@ class NeomaPCAMQuantStrategy(IStrategy):
     min_damping_zeta = DecimalParameter(0.75, 1.25, default=0.90, space="buy", optimize=False)
     ising_horizon = IntParameter(16, 64, default=32, space="buy", optimize=False)
 
-    DEFAULT_QUANT_URL = "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/quant/predict"
-    DEFAULT_ISING_URL = "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/ising/solve"
-    DEFAULT_RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control.p.rapidapi.com"
+    DEFAULT_QUANT_URL = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/quant/predict"
+    DEFAULT_ISING_URL = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/ising/solve"
+    DEFAULT_RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 
     def __init__(self, config: dict) -> None:
         super().__init__(config)

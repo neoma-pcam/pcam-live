@@ -26,8 +26,8 @@ class PCAMSampler(dimod.Sampler):
         "timeout": [],
     }
 
-    DEFAULT_ENDPOINT = "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/ising/solve"
-    DEFAULT_RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control.p.rapidapi.com"
+    DEFAULT_ENDPOINT = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/ising/solve"
+    DEFAULT_RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 
     def __init__(
         self,

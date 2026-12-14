@@ -10,7 +10,7 @@ law across all domains, every P-CAM industrial endpoint accepts the same
   4. active_strain          : Cumulative structural / thermal / inventory load
 
 Free Sandbox (2,000 calls/mo across all 7 domains):
-https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control
+https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1
 """
 
 import argparse
@@ -105,7 +105,7 @@ class PCAMUniversalClient:
         self.base_url = (
             "https://api.neoma-pcam.com"
             if use_direct_gateway
-            else "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com"
+            else "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
         )
 
     def solve(
@@ -122,7 +122,7 @@ class PCAMUniversalClient:
         url = f"{self.base_url}{DOMAIN_ENDPOINTS[domain]}"
         headers = {"Content-Type": "application/json"}
         if not self.use_direct:
-            headers["x-rapidapi-host"] = "neoma-p-cam-hyper-physical-control.p.rapidapi.com"
+            headers["x-rapidapi-host"] = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
             headers["x-rapidapi-key"] = self.api_key
 
         payload = {

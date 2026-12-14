@@ -7,7 +7,7 @@ Official **n8n** community node for **NEOMA P-CAM** — connect spreadsheets, da
 1. Open your n8n instance and go to **Settings → Community Nodes**.
 2. Click **Install a community node** and enter:
    `n8n-nodes-neoma-pcam`
-3. Add your **NEOMA P-CAM API** credential using your free or paid [RapidAPI Key](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control).
+3. Add your **NEOMA P-CAM API** credential using your free or paid [RapidAPI Key](https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1).
 
 ## Included Operations
 

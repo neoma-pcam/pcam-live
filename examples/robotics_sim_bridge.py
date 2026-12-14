@@ -71,7 +71,7 @@ class NeomaRoboticsBridge:
         }
         if self.rapidapi_key and "rapidapi.com" in self.endpoint_url.lower():
             headers["x-rapidapi-key"] = self.rapidapi_key
-            headers["x-rapidapi-host"] = "neoma-p-cam-hyper-physical-control.p.rapidapi.com"
+            headers["x-rapidapi-host"] = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 
         req = urllib.request.Request(
             self.endpoint_url,

@@ -33,12 +33,12 @@ def query_pcam_battery_energetics(
     if rapidapi_key:
         r_headers = {
             "Content-Type": "application/json",
-            "x-rapidapi-host": "neoma-p-cam-hyper-physical-control.p.rapidapi.com",
+            "x-rapidapi-host": "neoma-p-cam-hyper-physical-control1.p.rapidapi.com",
             "x-rapidapi-key": rapidapi_key,
         }
         candidates.extend([
-            ("https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/battery-energetics", r_headers),
-            ("https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/solve-universal-equilibrium", r_headers),
+            ("https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/battery-energetics", r_headers),
+            ("https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/solve-universal-equilibrium", r_headers),
         ])
 
     d_headers = {

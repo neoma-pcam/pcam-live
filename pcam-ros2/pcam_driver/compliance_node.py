@@ -9,8 +9,8 @@ from rclpy.node import Node
 import requests
 from std_msgs.msg import Float64, String
 
-RAPIDAPI_URL = "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/robotic-compliance"
-RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control.p.rapidapi.com"
+RAPIDAPI_URL = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/robotic-compliance"
+RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 
 class PCAMComplianceNode(Node):
     def __init__(self):
@@ -22,7 +22,7 @@ class PCAMComplianceNode(Node):
         if not self.rapidapi_key:
             self.get_logger().error(
                 "RapidAPI Key is REQUIRED! Get your key at: "
-                "https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control"
+                "https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1"
             )
 
         self.damping_pub = self.create_publisher(Float64, '/robot/pcam/optimal_damping', 10)

@@ -26,4 +26,4 @@ requires-python = ">=3.8"
 [project.urls]
 Homepage = "https://github.com/neoma-pcam/pcam-live"
 Documentation = "https://neoma-pcam.github.io/pcam-live/"
-Gateway = "https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control"
+Gateway = "https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1"

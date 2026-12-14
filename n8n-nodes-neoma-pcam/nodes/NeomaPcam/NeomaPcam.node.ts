@@ -314,7 +314,7 @@ export class NeomaPcam implements INodeType {
 		const returnData: INodeExecutionData[] = [];
 		const credentials = await this.getCredentials('neomaPcamApi');
 
-		const rawBaseUrl = String(credentials.baseUrl || 'https://neoma-p-cam-hyper-physical-control.p.rapidapi.com').replace(/\/+$/, '');
+		const rawBaseUrl = String(credentials.baseUrl || 'https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com').replace(/\/+$/, '');
 		const apiKey = String(credentials.rapidApiKey || '').trim();
 		const isRapidApi = rawBaseUrl.toLowerCase().includes('rapidapi.com');
 

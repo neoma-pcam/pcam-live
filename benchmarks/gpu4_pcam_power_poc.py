@@ -249,7 +249,7 @@ def main():
     rapidapi_key = os.getenv("PCAM_RAPIDAPI_KEY", "")
     headers = {"Content-Type": "application/json"}
     if "rapidapi.com" in args.endpoint:
-        headers["x-rapidapi-host"] = "neoma-p-cam-hyper-physical-control.p.rapidapi.com"
+        headers["x-rapidapi-host"] = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
         headers["x-rapidapi-key"] = rapidapi_key or "YOUR_RAPIDAPI_KEY"
 
     gpus = query_nvidia_smi()

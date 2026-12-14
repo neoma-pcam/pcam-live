@@ -1,6 +1,6 @@
 # NEOMA P-CAM Cross-Industry Integration Guide
 
-Because non-linear boundary stabilization follows the *exact same physical law* across every domain, all 7 industrial endpoints on [NEOMA P-CAM Hyper-Physical Control](https://rapidapi.com/shs15199702/api/neoma-p-cam-hyper-physical-control) accept the identical 4 boundary inputs and return deterministic sub-millisecond silicon convergence with a cryptographic PUF audit seal (`SEAL-CORE...`).
+Because non-linear boundary stabilization follows the *exact same physical law* across every domain, all 7 industrial endpoints on [NEOMA P-CAM Hyper-Physical Control](https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1) accept the identical 4 boundary inputs and return deterministic sub-millisecond silicon convergence with a cryptographic PUF audit seal (`SEAL-CORE...`).
 
 ## 1. Universal 4-Variable Physical Mapping
 

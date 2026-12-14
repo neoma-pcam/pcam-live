@@ -3,20 +3,20 @@ use serde_json::{json, Value};
 use std::env;
 use tokio::io::{self, AsyncBufReadExt, AsyncWriteExt, BufReader};
 
-const RAPIDAPI_HOST: &str = "neoma-p-cam-hyper-physical-control.p.rapidapi.com";
+const RAPIDAPI_HOST: &str = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com";
 const EXPECTED_UID: &str = "450034001751333332343933"; // current main board (2026-12-14)
 
 fn resolve_endpoint(domain: &str) -> &'static str {
     match domain.to_lowercase().as_str() {
-        "quant" => "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/quant/predict",
-        "battery" => "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/battery/predict",
-        "pharma" => "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/pharma/predict",
-        "robotics" => "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/robotics/predict",
-        "mobility" => "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/mobility/predict",
-        "chemistry" => "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/chemistry/predict",
-        "security" | "trust" => "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/security/trust-gate",
-        "governance" | "audit" => "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/governance/audit-gate",
-        _ => "https://neoma-p-cam-hyper-physical-control.p.rapidapi.com/v1/solve-universal-equilibrium",
+        "quant" => "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/quant/predict",
+        "battery" => "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/battery/predict",
+        "pharma" => "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/pharma/predict",
+        "robotics" => "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/robotics/predict",
+        "mobility" => "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/mobility/predict",
+        "chemistry" => "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/chemistry/predict",
+        "security" | "trust" => "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/security/trust-gate",
+        "governance" | "audit" => "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/governance/audit-gate",
+        _ => "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/solve-universal-equilibrium",
     }
 }
 
@@ -111,7 +111,7 @@ fn tool_definitions() -> Value {
 async fn call_pcam_gateway(client: &Client, endpoint: &str, payload: Value) -> Result<Value, String> {
     let api_key = env::var("PCAM_RAPIDAPI_KEY").unwrap_or_default();
     if api_key.trim().is_empty() {
-        return Err("PCAM_RAPIDAPI_KEY is not set. Get a free key (2,000 calls/mo) at https://rapidapi.com/neoma-pcam/api/neoma-p-cam-hyper-physical-control".to_string());
+        return Err("PCAM_RAPIDAPI_KEY is not set. Get a free key (2,000 calls/mo) at https://rapidapi.com/neomapcam/api/neoma-p-cam-hyper-physical-control1".to_string());
     }
 
     let resp = client
