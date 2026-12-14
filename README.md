@@ -66,22 +66,24 @@ Response fields that the gateway emits as fixed labels keep their original wordi
 
 ### NASA B0005 Live Benchmark (168 Discharge Cycles)
 
-All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005.mat`, SHA-256 `0eae4585baf3f200c09fe24c5ab884f1889679fc75206ca1aa19da704104f0b0`) were sent through the public `POST https://api.neoma-pcam.com/v1/battery/predict` (`x-api-key`) on 2026-11-25. Raw per-cycle results: [`benchmarks/nasa_b0005_public_run.csv`](benchmarks/nasa_b0005_public_run.csv).
-
-> **Data provenance note (added 2026-12-14):** this benchmark was measured on the former node-5 board alone (UID `0051003C`, response UID `3c0051000c51343434393332`, `ok_mask 0x10`). That board's receive-path detector diode (D6) was later found to be damaged and the board was retired from the cluster; when the damage occurred is not known, so these readings may not reflect a healthy receive path. The raw data is kept unchanged as a historical record.
+All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005.mat`, SHA-256 `0eae4585baf3f200c09fe24c5ab884f1889679fc75206ca1aa19da704104f0b0`) were sent one by one through the public `POST https://api.neoma-pcam.com/v1/battery/predict` (`x-api-key`) on 2026-12-14 (23:19 UTC), against the 3-node cluster (`cluster_alive_mask 0x13`). Each request carries the four boundary scalars derived from the last three samples before the 2.7 V cutoff (see [`benchmarks/nasa_b0005_live_benchmark.py`](benchmarks/nasa_b0005_live_benchmark.py)). Raw per-cycle results: [`benchmarks/nasa_b0005_v7_3node_run.csv`](benchmarks/nasa_b0005_v7_3node_run.csv).
 
 | Metric | Result |
 | :--- | :--- |
-| Requests / HTTP 200 | **168 / 168** (24.5 s total) |
-| Board UID in every response | 168 / 168 (`3c0051000c51343434393332`), `ok_mask 0x10` |
-| Client round trip (via Cloudflare) | median **142 ms**, p95 156 ms, max 377 ms (first call) |
-| Gateway ↔ board UART round trip | ~53 ms |
-| On-board settling time (`hardware_reflex_ms`) | mean 0.20 ms |
-| Measured `v_out_measured_v` | 0 – 4.8 mV (mean 0.9 mV) |
-| `zeta` / `damping_regime` | 0.05 on all cycles / `Underdamped` |
-| Correlation with NASA SOH (92.8 % → 66.3 %) | `control_intensity` r = −0.008, `v_out` r = −0.014 |
+| Requests / HTTP 200 | **168 / 168** (24.8 s total, sequential) |
+| Board UID in every response | 168 / 168 (`450034001751333332343933`), `cluster_alive_mask 0x13` on every response |
+| Routing (1:1 round-robin) | `HIL_NODE_1` 56 · `HIL_NODE_2` 56 · `HIL_NODE_5` 56; `failover_skipped_nodes` empty on all 168 |
+| Client round trip (via Cloudflare) | median **152 ms**, p95 164 ms, max 390 ms (first call) |
+| Gateway ↔ board UART round trip (`uart_rtt_ms`) | median 30.8 ms (`HIL_NODE_1`/`2` ≈ 31 ms via the router, `HIL_NODE_5` ≈ 7 ms) |
+| On-board settling time (`measured_us`) | all: median **538 µs**, mean 849 µs |
+| — per node (median / mean) | `HIL_NODE_1` 2,002 / 1,790 µs (42 of 56 reached the 2,000 µs window) · `HIL_NODE_2` 436 / 552 µs · `HIL_NODE_5` 116 / 205 µs |
+| Measured `v_out_measured_v` | 0 – 22.6 mV (mean 13.2 mV); per-node mean `HIL_NODE_1` 10.9 · `HIL_NODE_2` 19.9 · `HIL_NODE_5` 8.9 mV |
+| `zeta` / `damping_regime` | 0.0003 – 0.041 (median 0.001) / `RESONANT_UNDERDAMPED` on all 168 |
+| Correlation with NASA SOH (92.8 % → 66.3 %) | `v_out` r = −0.061, `control_intensity` r = −0.061, `measured_us` r = 0.038, `zeta` r = 0.066 |
 
-**Scope of this benchmark:** it verifies end-to-end connectivity, authentication and latency of live hardware measurements. The endpoint does **not** return SOH or RUL predictions, and in the single-node state of that run the outputs do not track the NASA degradation trend, so no prediction accuracy is claimed.
+**Scope of this benchmark:** it verifies end-to-end connectivity, authentication, routing and latency of live hardware measurements on all three active nodes. The endpoint does **not** return SOH or RUL predictions, and the outputs do not track the NASA degradation trend (all |r| < 0.07); the differences between nodes in `v_out` and settling time come from the nodes and their drive levels, not from the battery data. No prediction accuracy is claimed.
+
+> **Historical note:** an earlier run on 2026-11-25 ([`benchmarks/nasa_b0005_public_run.csv`](benchmarks/nasa_b0005_public_run.csv), kept unchanged) used the former node-5 board alone (response UID `3c0051000c51343434393332`, `ok_mask 0x10`): 168 / 168 `HTTP 200`, median round trip 142 ms, `v_out` 0 – 4.8 mV, SOH correlation |r| < 0.02. That board's receive-path detector diode (D6) was later found damaged and the board was retired, so those readings may not reflect a healthy receive path.
 
 ---
 

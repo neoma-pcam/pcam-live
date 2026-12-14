@@ -69,6 +69,7 @@ check_errs.py
 
 # Published benchmark results (exception to *.csv above)
 !benchmarks/nasa_b0005_public_run.csv
+!benchmarks/nasa_b0005_v7_3node_run.csv
 
 # Private: gateway source and client-side encoding stay local only (2026-11-25)
 pcam-gateway/
