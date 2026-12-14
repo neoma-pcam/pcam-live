@@ -73,6 +73,7 @@ check_errs.py
 # Private: gateway source and client-side encoding stay local only (2026-11-25)
 pcam-gateway/
 pcam_live_q12.py
+pcam_phi3_brain.py
 
 # Local-only validation package (not for publication)
 docs/CLOUD_TECHNICAL_VALIDATION.md
