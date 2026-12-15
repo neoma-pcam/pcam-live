@@ -140,6 +140,9 @@ All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005
 }
 ```
 
+* **Auth:** the same key as `Authorization: Bearer <KEY>`, `x-api-key` or `x-neoma-api-key`. Only `tools/call` needs it; `initialize`, `tools/list` and the prompts are public. There is no OAuth, so use a client that can send a static header (Claude API MCP connector, OpenAI Responses/Agents SDK, Cursor, LangChain MCP adapters, the official MCP SDKs).
+* **Discovery:** [`/.well-known/mcp.json`](https://api.neoma-pcam.com/.well-known/mcp.json) (also `/.well-known/mcp/server-card.json`) and [`/llms.txt`](https://api.neoma-pcam.com/llms.txt). Registry entry: [`server.json`](server.json).
+
 * **Interactive Track A Swagger UI (17 Industrial/Physical/Actuator Domains):** [https://api.neoma-pcam.com/docs](https://api.neoma-pcam.com/docs) ([`openapi.json`](openapi.json) | [`openapi_apimarket.json`](openapi_apimarket.json))
 * **Interactive Track B Swagger UI (23 Non-Clinical Bio/Life Science Domains):** [https://bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs) ([`openapi-bio.json`](openapi-bio.json))
 * **Live Web Consoles:** [Physical 17D Console (`index.html`)](https://neoma-pcam.github.io/pcam-live/) | [Bio 23D Console (`bio.html`)](https://neoma-pcam.github.io/pcam-live/bio.html)

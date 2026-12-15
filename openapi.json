@@ -759,13 +759,17 @@
             "description": "Sign convention used for measured_state_energy and exact_ground_energy."
           },
           "is_ground_state": {
-            "type": "boolean",
-            "nullable": true,
+            "type": [
+              "boolean",
+              "null"
+            ],
             "description": "true if measured_state_energy equals the exact minimum found by exhaustive search (num_spins <= 20); null when not checked."
           },
           "exact_ground_energy": {
-            "type": "number",
-            "nullable": true,
+            "type": [
+              "number",
+              "null"
+            ],
             "description": "Exact minimum of H by exhaustive search over all 2^n states (num_spins <= 20), 4 decimals; null when num_spins > 20."
           },
           "ground_state_check": {
@@ -1143,12 +1147,14 @@
       },
       "BearerAuth": {
         "scheme": "bearer",
-        "type": "http"
+        "type": "http",
+        "description": "Same key as Authorization: Bearer <key>."
       },
       "NeomaApiKey": {
         "in": "header",
         "name": "x-neoma-api-key",
-        "type": "apiKey"
+        "type": "apiKey",
+        "description": "Same key in the x-neoma-api-key header."
       }
     }
   },
@@ -1164,7 +1170,7 @@
   "paths": {
     "/v1/battery-energetics": {
       "post": {
-        "description": "Same handler and response as `/v1/battery/predict`.\n\nSolid-state & lithium-ion battery energetics predictor (Domain 3). Analyzes SEI layer phase stability, state of charge, and C-rate to calculate thermal runaway suppression efficiency and the allowable safe charge current derating ratio. Higher derating values (e.g. 0.85-1.0) allow near-nominal current under safe room temperatures (20°C); as cell temperature rises (e.g. to 60°C), the safe current derates significantly (e.g. down to 0.45-0.55) to arrest exothermic thermal runaway.",
+        "description": "Alias of /v1/battery/predict (same handler and response). Battery energetics: safe charge-current derating and thermal-runaway suppression from SEI stability, state of charge, C-rate and cell temperature.",
         "operationId": "post_v1_battery_energetics",
         "requestBody": {
           "content": {
@@ -1327,7 +1333,7 @@
     },
     "/v1/battery/predict": {
       "post": {
-        "description": "Solid-state & lithium-ion battery energetics predictor (Domain 3). Analyzes SEI layer phase stability, state of charge, and C-rate to calculate thermal runaway suppression efficiency and the allowable safe charge current derating ratio. Higher derating values (e.g. 0.85-1.0) allow near-nominal current under safe room temperatures (20°C); as cell temperature rises (e.g. to 60°C), the safe current derates significantly (e.g. down to 0.45-0.55) to arrest exothermic thermal runaway.",
+        "description": "Battery energetics (Domain 3). Takes SEI stability, state of charge, C-rate and cell temperature; returns thermal-runaway suppression and a safe charge-current derating ratio (near 1.0 at room temperature, lower as the cell heats). Live hardware measurement.",
         "operationId": "post_v1_battery_predict",
         "requestBody": {
           "content": {
@@ -1490,7 +1496,7 @@
     },
     "/v1/bioreactor-kinematics": {
       "post": {
-        "description": "Track mapping: this route always returns track PHYSICAL_INDUSTRIAL (general API key). Only /v1/bio/* routes return BIO_LIFE_SCIENCE and add regulatory_scope / phi_retention.\n\nSame handler and response as `/v1/pharma/predict`.\n\nCellular bioprocess and pharmaceutical bioreactor fluid dynamics stabilizer (Domain 4). Optimizes dissolved oxygen transfer and dampens impeller hydrodynamic shear stress to maximize cell viability during high-density fermentation.",
+        "description": "Alias of /v1/pharma/predict (same handler and response, track PHYSICAL_INDUSTRIAL). Bioreactor fluid dynamics: dissolved-oxygen transfer and impeller shear damping.",
         "operationId": "post_v1_bioreactor_kinematics",
         "requestBody": {
           "content": {
@@ -1653,7 +1659,7 @@
     },
     "/v1/chemistry/predict": {
       "post": {
-        "description": "Continuous chemical synthesis & exothermic reaction kinetics predictor (Domain 7). Evaluates reactor core temperature, exothermic heat flux, and catalyst activity to determine exothermic quenching efficiency and the thermal runaway margin. The thermal runaway margin (thermal_runaway_margin_k) measures the safe temperature cushion in Kelvin until uncontrolled runaway; higher values indicate a safer operating buffer, and for any constant heat flux/catalyst activity, the margin strictly and monotonically decreases as reactor_temp_k rises (e.g. 320K -> 395K -> 450K).",
+        "description": "Exothermic reaction kinetics (Domain 7). Takes reactor temperature, heat flux and catalyst activity; returns quenching efficiency and thermal_runaway_margin_k (safe margin in kelvin, which falls as reactor_temp_k rises).",
         "operationId": "post_v1_chemistry_predict",
         "requestBody": {
           "content": {
@@ -1816,7 +1822,7 @@
     },
     "/v1/diagnostics/actuator-health": {
       "post": {
-        "description": "Zero-PRNG deterministic real-time physical audit for robotic joints and industrial actuators (Domain 15). Evaluates damping ratio (zeta), mechanical stiffness retention (%), hysteresis energy loss (J), composite health score (0-100), operational health grade (OPTIMAL / WATCH / MAINTENANCE_REQUIRED), and immediate corrective active damping gain, cryptographically sealed with hardware SEAL-PoPW. Empty JSON ({}), partial fields, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
+        "description": "Robot joint / actuator health audit (Domain 15): damping ratio (zeta), stiffness retention, hysteresis loss, health score 0-100 and grade (OPTIMAL / WATCH / MAINTENANCE_REQUIRED). Empty or partial JSON is accepted.",
         "operationId": "solve_actuator_health",
         "requestBody": {
           "content": {
@@ -2005,7 +2011,7 @@
     },
     "/v1/governance/audit-gate": {
       "post": {
-        "description": "Hardware-anchored zero-PRNG AI governance and EU AI Act (Articles 9, 12, 14) / NIST AI RMF regulatory audit gate (Domain 10). Ingests autonomy pressure, policy drift, and hallucination metrics to compute a deterministic physical risk index and zero-PRNG damping stability (zeta) on analog silicon. Emits compliance verdicts: 'COMPLIANT_EXECUTE' (risk < 0.35, autonomous execution granted), 'REQUIRE_HUMAN_OVERSIGHT' (0.35 <= risk < 0.65, human supervisor oversight required), or 'HARD_HALT_QUARANTINE' (risk >= 0.65, instant circuit break), accompanied by a tamper-proof EU AI Act compliance certificate (SEAL-GOV-CH17-*). All request fields are optional; empty JSON ({}), omitted fields, legacy scalar payloads, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
+        "description": "AI governance gate (Domain 10, EU AI Act / NIST AI RMF oriented). From autonomy pressure, policy drift and hallucination metrics returns a risk index and verdict COMPLIANT_EXECUTE, REQUIRE_HUMAN_OVERSIGHT or HARD_HALT_QUARANTINE. All fields optional.",
         "operationId": "post_v1_governance_audit_gate",
         "requestBody": {
           "content": {
@@ -2196,7 +2202,7 @@
     },
     "/v1/ising/solve": {
       "post": {
-        "description": "Room-temperature 64-spin analog Ising Hamiltonian ground-state optimizer (Domain 8). Directly minimizes H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i) in microseconds through physical substrate charge dissipation without PRNG or heuristic Monte Carlo steps. Optimal ground-state configuration is returned with Hamiltonian energy, magnetization, and hardware attestation.",
+        "description": "Ising solver (Domain 8, up to 64 spins) on the analog cluster, H = -sum(J_ij s_i s_j) - sum(h_i s_i). Returns spins, energy and magnetization; for <= 20 spins the result is checked against the exact ground state (is_ground_state). About 10 ms per call.",
         "operationId": "post_v1_ising_solve",
         "requestBody": {
           "content": {
@@ -2908,7 +2914,7 @@
     },
     "/v1/pharma/predict": {
       "post": {
-        "description": "Track mapping: this route always returns track PHYSICAL_INDUSTRIAL (general API key). Only /v1/bio/* routes return BIO_LIFE_SCIENCE and add regulatory_scope / phi_retention.\n\nCellular bioprocess and pharmaceutical bioreactor fluid dynamics stabilizer (Domain 4). Optimizes dissolved oxygen transfer and dampens impeller hydrodynamic shear stress to maximize cell viability during high-density fermentation.",
+        "description": "Bioreactor fluid dynamics (Domain 4): dissolved-oxygen transfer and impeller shear damping. Returns track PHYSICAL_INDUSTRIAL; only /v1/bio/* routes return BIO_LIFE_SCIENCE with regulatory_scope / phi_retention.",
         "operationId": "post_v1_pharma_predict",
         "requestBody": {
           "content": {
@@ -3371,7 +3377,7 @@
     },
     "/v1/precision-synthesis": {
       "post": {
-        "description": "Same handler and response as `/v1/chemistry/predict`.\n\nContinuous chemical synthesis & exothermic reaction kinetics predictor (Domain 7). Evaluates reactor core temperature, exothermic heat flux, and catalyst activity to determine exothermic quenching efficiency and the thermal runaway margin. The thermal runaway margin (thermal_runaway_margin_k) measures the safe temperature cushion in Kelvin until uncontrolled runaway; higher values indicate a safer operating buffer, and for any constant heat flux/catalyst activity, the margin strictly and monotonically decreases as reactor_temp_k rises (e.g. 320K -> 395K -> 450K).",
+        "description": "Alias of /v1/chemistry/predict (same handler and response). Exothermic reaction kinetics: quenching efficiency and thermal_runaway_margin_k from reactor temperature, heat flux and catalyst activity.",
         "operationId": "post_v1_precision_synthesis",
         "requestBody": {
           "content": {
@@ -3534,7 +3540,7 @@
     },
     "/v1/prognostics/3yr-lifecycle": {
       "post": {
-        "description": "Zero-PRNG deterministic 3-year (0M, 6M, 12M, 24M, 36M) degradation trajectory and Remaining Useful Life (RUL) prognostics engine (Domain 16). Combines Arrhenius thermal acceleration and Miner cyclic fatigue equations with live P-CAM silicon telemetry to output damping ratio (zeta) and stiffness retention curves, exact physical threshold RUL in months, optimal preventive replacement window, and hardware SEAL-PoPW attestation. Empty JSON ({}) is deterministically supported.",
+        "description": "Actuator 3-year degradation forecast (Domain 16) at 0/6/12/24/36 months: zeta and stiffness-retention curves, remaining useful life in months and a preventive replacement window. Empty JSON is accepted.",
         "operationId": "solve_actuator_3yr_lifecycle",
         "requestBody": {
           "content": {
@@ -3890,7 +3896,7 @@
     },
     "/v1/robotic-compliance": {
       "post": {
-        "description": "Same handler and response as `/v1/robotics/predict`.\n\nhardware-measured on-chip cycle-counter settling time (measured_us) robotic dynamic compliance and kinematic singularity damping co-processor (Domain 5). Damps impact shocks upon unexpected rigid contact and mitigates kinematic singularity instability by tuning impedance stiffness.",
+        "description": "Alias of /v1/robotics/predict (same handler and response). Robotic compliance (Domain 5): damps contact impact and kinematic-singularity instability by tuning impedance stiffness.",
         "operationId": "post_v1_robotic_compliance",
         "requestBody": {
           "content": {
@@ -4216,7 +4222,7 @@
     },
     "/v1/security/trust-gate": {
       "post": {
-        "description": "Patent Pending: Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Domain 9). Evaluates high-frequency physical wave propagation, zero-point voltage drift, and biometric/spatial context on analog P-CAM silicon. The physical equilibrium engine couples the wave vector with the live wave fluctuation index (entropy_ent) to evaluate structural stability (zeta). Based on physical divergence and liveness, it deterministically issues 'ALLOW' (trusted execution), 'SAFE_MODE' (restricted sandbox), or 'REVOKE_AND_BLOCK' (immediate quarantine), generating a gateway-level HMAC integrity receipt (SEAL-PCAM-ENCLAVE-*). All request fields are optional; empty JSON ({}), omitted fields, legacy scalar payloads, and state_scalars arrays are deterministically normalized to HTTP 200 OK.",
+        "description": "Physical trust gate (Domain 9). Evaluates wave-response, voltage-drift and context inputs against the live measurement and returns ALLOW, SAFE_MODE or REVOKE_AND_BLOCK with an HMAC receipt (SEAL-PCAM-ENCLAVE-*). All fields optional.",
         "operationId": "post_v1_security_trust_gate",
         "requestBody": {
           "content": {
@@ -4549,7 +4555,7 @@
     },
     "/v1/simulation/actuator-stress-matrix": {
       "post": {
-        "description": "Zero-PRNG deterministic multi-state impulse stress simulator (Domain 17). Applies identical overload impulse (%), emergency-stop deceleration (g), and thermal spike (°C) simultaneously across 3 actuator aging states [Current 0M vs. 1-Year 12M vs. 3-Year 36M], comparing peak overshoot (%), settling time (ms), structural risk level, and P-CAM active silicon damping improvement vs. conventional software PID loops, sealed with hardware SEAL-PoPW. Empty JSON ({}) is deterministically supported.",
+        "description": "Actuator stress comparison (Domain 17): applies the same overload, emergency-stop and thermal impulse to 0-, 12- and 36-month aging states and compares overshoot, settling time and risk level. Empty JSON is accepted.",
         "operationId": "solve_actuator_stress_matrix",
         "requestBody": {
           "content": {
@@ -4742,7 +4748,7 @@
     },
     "/v1/solve-universal-equilibrium": {
       "post": {
-        "description": "Sub-millisecond thermodynamic kinetic equilibrium solver (Domain 1). Directly models continuous non-linear second-order dynamic equilibrium across physical systems. Calculates the deterministic damping ratio (zeta) and corrective control intensity on analog phase-change silicon to suppress chaotic oscillations and ensure system stability.",
+        "description": "Universal equilibrium (Domain 1). Maps the input scalars to a bounded physical excitation, measures the cluster and returns damping ratio (zeta), damping regime and control intensity with the raw measured fields.",
         "operationId": "post_v1_solve_universal_equilibrium",
         "requestBody": {
           "content": {
@@ -4963,12 +4969,6 @@
   "security": [
     {
       "ApiKeyAuth": []
-    },
-    {
-      "NeomaApiKey": []
-    },
-    {
-      "BearerAuth": []
     }
   ],
   "servers": [
