@@ -6,6 +6,8 @@
 - **MCP Endpoint (`Streamable HTTP`):** `https://api.neoma-pcam.com/mcp`
 - **Authentication Header:** `Authorization: Bearer <YOUR_API_KEY>`, `x-api-key: <YOUR_API_KEY>` or `x-neoma-api-key: <YOUR_API_KEY>` (same key). Only `tools/call` needs the key; `initialize`, `tools/list`, `prompts/list`, `prompts/get` and `ping` are public. No OAuth: use a client that can send a static header.
 - **Protocol:** MCP Streamable HTTP, stateless JSON responses (protocol versions 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05). Clients that send `Accept: application/json, text/event-stream` get tool results in the standard `result.content` (text) and `result.structuredContent` form; a hardware failure comes back as `isError: true` with the fail-closed body.
+- **Get a key (AWS Marketplace, public):** https://aws.amazon.com/marketplace/pp?sku=1jf9a5uzkidll54e6e0650xaf (Product ID `prod-3co2hw6gj4e6c`). Subscribe → "Set up your account" → the page shows a `neoma_aws_…` key for the headers above. USD 0.02 per successful measurement; `503`/`401`/`429` are not billed.
+- **Data handling:** request bodies are processed in memory only (not stored, not logged); no personal data is needed. See https://api.neoma-pcam.com/privacy
 - **Discovery:** https://api.neoma-pcam.com/.well-known/mcp.json (also `/.well-known/mcp/server-card.json`) and this file at https://api.neoma-pcam.com/llms.txt
 - **Official Portal & OpenAPI Docs:** https://neoma-pcam.github.io/pcam-live/ | https://api.neoma-pcam.com/docs | https://api.neoma-pcam.com/openapi.json (OpenAPI 3.1, one `operationId` per route; use it for ChatGPT Actions, Gemini function calling, OpenAI Agents SDK or LangChain with the `x-api-key` header)
 

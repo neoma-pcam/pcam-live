@@ -7,6 +7,8 @@ All figures are live measurements of v7.0.0 (3-node cluster, `cluster_alive_mask
 
 Prepared 2026-12-15. Final: seller DolOveneed; one price on all three marketplaces, USD 0.02 per hardware measurement (dimension `measurements`).
 
+**Status (2026-12-15):** AWS Marketplace — **Public** ([listing](https://aws.amazon.com/marketplace/pp?sku=1jf9a5uzkidll54e6e0650xaf), Product ID `prod-3co2hw6gj4e6c`, product code `1jf9a5uzkidll54e6e0650xaf`); fulfillment and `BatchMeterUsage` verified with a live subscription. Microsoft Azure — next. Google Cloud — after Azure.
+
 ---
 
 ## 0. Technical values for the consoles
@@ -23,6 +25,7 @@ Prepared 2026-12-15. Final: seller DolOveneed; one price on all three marketplac
 | Terms of use / EULA | https://api.neoma-pcam.com/terms (mirror: https://neoma-pcam.github.io/pcam-live/terms.html) |
 | Support / SLA | https://api.neoma-pcam.com/support (mirror: https://neoma-pcam.github.io/pcam-live/support.html) |
 | Support e-mail | support@neoma-pcam.com |
+| **AWS** public listing | https://aws.amazon.com/marketplace/pp?sku=1jf9a5uzkidll54e6e0650xaf (Product ID `prod-3co2hw6gj4e6c`) |
 | **AWS** fulfillment URL | `https://api.neoma-pcam.com/aws-marketplace/register` |
 | **AWS** EventBridge target | `https://api.neoma-pcam.com/aws-marketplace/events` (API destination, header `x-aws-eb-secret`) |
 | **Azure** landing page URL | `https://api.neoma-pcam.com/azure-marketplace/landing` |

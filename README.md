@@ -3,6 +3,7 @@
 [![Glama MCP Server](https://glama.ai/mcp/servers/@neoma-pcam/pcam-live/badges/card.svg)](https://glama.ai/mcp/servers/@neoma-pcam/pcam-live)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/neoma-pcam/pcam-live)
 [![neoma-pcam/pcam-live MCP server](https://glama.ai/mcp/servers/neoma-pcam/pcam-live/badges/score.svg)](https://glama.ai/mcp/servers/neoma-pcam/pcam-live)
+[![AWS Marketplace — Public](https://img.shields.io/badge/AWS_Marketplace-Public-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/marketplace/pp?sku=1jf9a5uzkidll54e6e0650xaf)
 [![NEOMA P-CAM Physical AI & Ising MCP on mcprush](https://mcprush.com/badge/neoma-p-cam-physical-ai-ising-mcp/score.svg)](https://mcprush.com/to/neoma-p-cam-physical-ai-ising-mcp?ref=badge)
 [![Live Console (Physical 17D)](https://img.shields.io/badge/Live_Console_(Physical_17D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
 [![Bio-Life Science (23D)](https://img.shields.io/badge/Bio--Life_Science_(23D_·_40_Total)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
@@ -23,6 +24,7 @@
 
 | Resource | Address |
 | :--- | :--- |
+| **AWS Marketplace (Public)** | [NEOMA P-CAM on AWS Marketplace](https://aws.amazon.com/marketplace/pp?sku=1jf9a5uzkidll54e6e0650xaf) · Product ID `prod-3co2hw6gj4e6c` · [how to subscribe](#subscribe-via-aws-marketplace) |
 | **Physical API (Track A, 17 domains + 5 alias routes)** | `https://api.neoma-pcam.com` |
 | **Bio API (Track B, 23 domains)** | `https://bio.neoma-pcam.com` |
 | **Swagger UI** | [api.neoma-pcam.com/docs](https://api.neoma-pcam.com/docs) · [bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs) |
@@ -57,6 +59,25 @@ curl -X POST https://api.neoma-pcam.com/v1/battery/predict \
 ```
 
 Missing or invalid key → `HTTP 401 {"error":"UNAUTHORIZED","code":401,...}`. Any JSON body is accepted: its numeric scalars are mapped onto the hardware excitation channels.
+
+### Subscribe via AWS Marketplace
+
+NEOMA P-CAM is publicly listed on **AWS Marketplace** as a SaaS product (seller: DolOveneed; Product ID `prod-3co2hw6gj4e6c`):
+**https://aws.amazon.com/marketplace/pp?sku=1jf9a5uzkidll54e6e0650xaf**
+
+1. Choose **View purchase options** → subscribe, then **Set up your account**. AWS sends you to `https://api.neoma-pcam.com/aws-marketplace/register`, which shows your API key (`neoma_aws_…`).
+2. Send the key as `x-api-key` (or `Authorization: Bearer`) on any REST route or on `POST /mcp`:
+
+```bash
+curl -X POST https://api.neoma-pcam.com/v1/solve-universal-equilibrium \
+  -H "Content-Type: application/json" -H "x-api-key: $NEOMA_AWS_KEY" \
+  -d '{"flux_potential_v": 0.92, "gradient_velocity": 0.2, "gradient_acceleration": 0.1, "active_strain": 1.0}'
+```
+
+3. **Billing:** USD 0.02 per successful hardware measurement (dimension `measurements`), billed by AWS on your AWS invoice. `HTTP 503` (no measurement), `401` and `429` are never billed.
+4. **Lost or exposed key:** open the page again with **Set up your account** to see your current key, and use **Reissue API key** there to replace it; the old key stops working at once. The key ends when the subscription ends.
+
+Terms: [api.neoma-pcam.com/terms](https://api.neoma-pcam.com/terms) · Privacy: [api.neoma-pcam.com/privacy](https://api.neoma-pcam.com/privacy) · Support and service levels: [api.neoma-pcam.com/support](https://api.neoma-pcam.com/support)
 
 ### Live Hardware Status (2026-12-14)
 
@@ -324,7 +345,8 @@ When the board is disconnected or no node can measure, the gateway strictly retu
 
 ## 5. Repository Boundary, Security & Disclaimers
 
-- **Public vs. Private Separation:** This public repository (`pcam-live`) holds open API specifications (`openapi*.json`), live web portals (`index.html`, `bio.html`), MCP metadata, and client SDK/examples. Enclave gateway internals, secrets (`.env`), and microcontroller firmware are maintained strictly outside public repositories (`pcam-enclave-core` & private firmware workspaces).
+- **Public vs. Private Separation:** This public repository (`pcam-live`) holds open API specifications (`openapi*.json`), live web portals (`index.html`, `bio.html`), legal pages, MCP metadata, and client SDK/examples. Enclave gateway internals (including the AWS / Azure / Google Cloud Marketplace integration), secrets (`.env`), cloud credentials, signing keys, subscriber records and microcontroller firmware are maintained strictly outside public repositories (`pcam-enclave-core` & private firmware workspaces).
+- **Zero-Storage of request data (Stateless Pass-through):** request bodies are processed in memory to drive one measurement and are never written to disk, logged or used for training. The API needs no personal data, and Track B is scalar-only (`ZERO_PII_SCALAR_ONLY`). The only stored items are those a paid subscription requires: the marketplace subscriber record (account / license identifiers, issued key, status, and a contact e-mail only if the customer enters one) and per-subscriber measurement counts until they are reported to the marketplace for billing. Details and retention: [Privacy Policy](https://api.neoma-pcam.com/privacy).
 - **Latency Measurement Boundary:** `measured_us` reflects the genuine on-board cycle-counter excitation-to-equilibrium convergence time. `uart_rtt_ms` reflects the local HIL link round-trip latency. Public internet WAN RTT varies by client geography.
 - **No Clinical or Safety-Critical Warranty:** Provided under the MIT License (`AS IS`). Track B endpoints are strictly non-clinical R&D (`ZERO_PII_SCALAR_ONLY`). Always maintain independent hardware interlocks in industrial deployments.
 - **Contact:** [contact@neoma-pcam.com](mailto:contact@neoma-pcam.com) | [ceo@neoma-pcam.com](mailto:ceo@neoma-pcam.com)

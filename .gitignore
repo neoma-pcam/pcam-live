@@ -94,3 +94,6 @@ launch_rust_gateway.bat
 scripts/test_local_verification.py
 pcam_rna_folding.py
 pypi-neoma-pcam/
+# Signing keys and other private key material (never commit)
+*.key
+*.pem
