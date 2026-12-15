@@ -5,7 +5,7 @@ All figures are live measurements of v7.0.0 (3-node cluster, `cluster_alive_mask
 [`benchmarks/nasa_b0005_v7_3node_run.csv`](../../benchmarks/nasa_b0005_v7_3node_run.csv) (168 calls, 2026-12-14 UTC) and the
 2026-12-15 MCP checks. Nothing here claims more than those runs show.
 
-Prepared 2026-12-15. Items marked **[DECIDE]** need an owner decision before submitting.
+Prepared 2026-12-15. Final: seller DolOveneed; one price on all three marketplaces, USD 0.02 per hardware measurement (dimension `measurements`).
 
 ---
 
@@ -13,7 +13,7 @@ Prepared 2026-12-15. Items marked **[DECIDE]** need an owner decision before sub
 
 | Field | Value |
 | :--- | :--- |
-| Seller / publisher | DolOveneed **[DECIDE]** — must match the legal name on the seller accounts (REFUND_POLICY.md says "NEOMA Systems Inc.", the site footer says "DolOveneed") |
+| Seller / publisher (legal entity) | DolOveneed — use exactly this name on all three seller accounts |
 | Product website | https://neoma-pcam.github.io/pcam-live/ |
 | API base URL | https://api.neoma-pcam.com |
 | API reference | https://api.neoma-pcam.com/docs (OpenAPI: https://api.neoma-pcam.com/openapi.json) |
@@ -107,18 +107,21 @@ Cloudflare edge (TLS) ──tunnel──► NEOMA gateway (Rust, v7.0.0, Korea)
 
 Data handling: request bodies are processed in memory and not stored; only subscriber records and usage counts are kept (see the privacy policy).
 
-## 5. Pricing draft **[DECIDE]**
+## 5. Pricing (final)
 
-One usage dimension on all three marketplaces keeps metering identical everywhere:
+One usage dimension, one price, on all three marketplaces:
 
-| Dimension ID | Display name | Unit | Draft price |
-| :--- | :--- | :--- | :--- |
-| `measurements` | Hardware measurement | 1 successful call (REST or MCP tool call) | **USD 0.02** |
+| Dimension ID | Display name | Description (for the console) | Unit | Price |
+| :--- | :--- | :--- | :--- | :--- |
+| `measurements` | Hardware measurement | One successful hardware measurement (REST call or MCP tool call). Calls that return an error, including HTTP 503 when no measurement was taken, are not billed. | 1 successful call | **USD 0.02** |
 
-- Matches the earlier Apify per-call price of USD 0.02 (equilibrium). Ising calls cost the same unit in this draft; a second dimension (`ising_solves`, USD 0.05) is possible but needs a second metering counter. Ask before adding it.
-- Optional free trial: AWS and Google support free trials; Azure supports a 1-month free trial on SaaS plans. Suggested: 1,000 free measurements, or a 1-month trial.
-- Enterprise: private offers with a monthly commitment, higher rate limits and named support contacts.
-- Configure the same dimension ID in each console and set the matching server variable (see section 6).
+- Every route (domains, Ising, MCP tools) is billed at this one unit. No free trial, no second dimension.
+- Per marketplace:
+  - **AWS:** SaaS usage-based pricing, dimension `measurements`, USD 0.02 per unit.
+  - **Azure:** SaaS plan with monthly flat rate USD 0 and metered dimension `measurements` at USD 0.02 per unit (no included quantity). If Partner Center does not accept a USD 0 base fee, stop and decide before changing the price.
+  - **Google Cloud:** usage-based plan, metric `measurements`, USD 0.02 per unit.
+- Server: set `AWS_METERING_DIMENSION=measurements` and `AZURE_METERING_DIMENSION=measurements`; for Google set `GCP_METRIC_NAME` to the metric name Producer Portal generates for `measurements`.
+- Enterprise private offers (commitment, higher rate limit) use the same dimension.
 
 ---
 
@@ -154,7 +157,7 @@ Check: `curl http://127.0.0.1:8000/marketplace/status` on the gateway machine sh
 2. **Offer setup:** "Yes, I would like to sell through Microsoft" (transactable).
 3. **Properties / Offer listing:** paste name (section 1), search summary, short + long description, links.
 4. **Technical configuration:** Landing page URL `https://api.neoma-pcam.com/azure-marketplace/landing`, Connection webhook `https://api.neoma-pcam.com/azure-marketplace/webhook`, Microsoft Entra tenant ID and app ID = the app from step 1.
-5. **Plan overview → New plan:** flat rate USD 0 / month + metered dimension `measurements` at USD 0.02 (Azure SaaS needs a base flat rate; 0 is allowed), or per your decision.
+5. **Plan overview → New plan:** flat rate USD 0 / month + metered dimension `measurements` at USD 0.02 (section 5).
 6. **Review and publish** → preview audience test (buy the plan with a test tenant, confirm the key page and a webhook) → **Go live**.
 
 ### Google Cloud Producer Portal (SaaS)
