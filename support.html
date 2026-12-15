@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support &amp; Service Levels — NEOMA P-CAM</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:860px;margin:0 auto;padding:32px 20px;line-height:1.65;color:#1f2937;background:#fff}
+h1{font-size:28px;margin-bottom:4px}h2{font-size:19px;margin-top:30px;border-bottom:1px solid #e5e7eb;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #e5e7eb;padding:7px 9px;text-align:left;vertical-align:top}th{background:#f9fafb}
+.meta{color:#6b7280;font-size:14px}nav a{margin-right:14px}code{background:#f3f4f6;padding:1px 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<nav class="meta"><a href="https://api.neoma-pcam.com/terms">Terms of Use</a><a href="https://api.neoma-pcam.com/privacy">Privacy Policy</a><a href="https://api.neoma-pcam.com/support">Support &amp; Service Levels</a><a href="https://neoma-pcam.github.io/pcam-live/">Home</a></nav>
+<h1>Support &amp; Service Levels</h1>
+<p class="meta">NEOMA P-CAM API and MCP service · DolOveneed · Effective 15 December 2026</p>
+
+<h2>1. How to get help</h2>
+<table>
+<tr><th>Channel</th><th>Use it for</th></tr>
+<tr><td>E-mail <a href="mailto:support@neoma-pcam.com">support@neoma-pcam.com</a></td><td>All support requests, key replacement, billing questions. Include your marketplace (AWS, Azure or Google Cloud), the customer reference shown on your subscription page, the time (UTC) and, if possible, the response body.</td></tr>
+<tr><td><a href="https://github.com/neoma-pcam/pcam-live/issues">GitHub issues</a></td><td>Public questions about the API, SDKs and examples. Never post an API key.</td></tr>
+<tr><td>E-mail <a href="mailto:contact@neoma-pcam.com">contact@neoma-pcam.com</a></td><td>Contracts, private offers, security reports (see <a href="https://github.com/neoma-pcam/pcam-live/blob/main/SECURITY.md">SECURITY.md</a>).</td></tr>
+</table>
+<p>Support hours: Monday–Friday, 09:00–18:00 Korea Standard Time (UTC+9), excluding Korean public holidays. Support is provided in English and Korean.</p>
+
+<h2>2. Response targets</h2>
+<table>
+<tr><th>Priority</th><th>Meaning</th><th>First response</th></tr>
+<tr><td>P1 — Service down</td><td>All calls fail (for example every call returns HTTP 503) or authentication fails for a valid key.</td><td>4 support hours</td></tr>
+<tr><td>P2 — Degraded</td><td>Part of the calls fail, or latency is far above the figures below.</td><td>1 business day</td></tr>
+<tr><td>P3 — Question</td><td>Usage, integration, billing and documentation questions.</td><td>2 business days</td></tr>
+</table>
+
+<h2>3. Service-level objective</h2>
+<ul>
+<li><strong>Availability objective:</strong> 99.0% of minutes per calendar month in which <code>GET /health</code> reports <code>"status": "ok"</code>, excluding announced maintenance. This is an objective, not a guarantee; no service credits apply unless a signed contract or private offer includes them.</li>
+<li><strong>Architecture:</strong> one site, three active analog hardware nodes behind a gateway. When a node fails, traffic moves to the remaining nodes; when no node can measure, calls return HTTP 503 and are not billed.</li>
+<li><strong>Typical performance</strong> (live run of 168 calls, 14 Dec 2026): round trip from the public internet median 152 ms (p95 164 ms); on-chip settling time <code>measured_us</code> median 538 µs, up to the 2,000 µs window. Ising calls take about 10 ms of hardware time.</li>
+<li><strong>Rate limit:</strong> 30 requests per second per client address (HTTP 429 above that). Higher limits by private offer.</li>
+</ul>
+
+<h2>4. Maintenance</h2>
+<p>Planned maintenance is announced at least 48 hours ahead by e-mail to subscribers who saved a contact e-mail, and is scheduled outside 09:00–18:00 UTC on weekdays where possible.</p>
+
+<h2>5. Status and self-checks</h2>
+<ul>
+<li>Health: <a href="https://api.neoma-pcam.com/health">https://api.neoma-pcam.com/health</a> (<code>last_ok_mask 0x13</code> = all active nodes healthy).</li>
+<li>Live hardware telemetry (no key needed): <a href="https://api.neoma-pcam.com/v1/telemetry">https://api.neoma-pcam.com/v1/telemetry</a></li>
+<li>API reference: <a href="https://api.neoma-pcam.com/docs">https://api.neoma-pcam.com/docs</a> · MCP: <code>https://api.neoma-pcam.com/mcp</code></li>
+</ul>
+
+<h2>6. Billing and cancellation</h2>
+<p>Billing runs through your marketplace. Only successful measurements are billed. Cancel or change plan in your marketplace console; your key stops working when the marketplace ends the subscription. For billing disputes write to support with the date range concerned.</p>
+</body>
+</html>

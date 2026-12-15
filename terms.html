@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use — NEOMA P-CAM</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:860px;margin:0 auto;padding:32px 20px;line-height:1.65;color:#1f2937;background:#fff}
+h1{font-size:28px;margin-bottom:4px}h2{font-size:19px;margin-top:30px;border-bottom:1px solid #e5e7eb;padding-bottom:4px}
+.meta{color:#6b7280;font-size:14px}nav a{margin-right:14px}code{background:#f3f4f6;padding:1px 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<nav class="meta"><a href="https://api.neoma-pcam.com/terms">Terms of Use</a><a href="https://api.neoma-pcam.com/privacy">Privacy Policy</a><a href="https://api.neoma-pcam.com/support">Support &amp; Service Levels</a><a href="https://neoma-pcam.github.io/pcam-live/">Home</a></nav>
+<h1>Terms of Use</h1>
+<p class="meta">NEOMA P-CAM API and MCP service · DolOveneed · Effective 15 December 2026</p>
+
+<p>These terms apply to your use of the NEOMA P-CAM REST API, MCP endpoint and related pages (the "Service"), provided by DolOveneed ("NEOMA"), the operator of NEOMA P-CAM. If you subscribe through AWS Marketplace, Microsoft Azure Marketplace / AppSource or Google Cloud Marketplace and a standard contract or a negotiated private offer applies to that purchase, that contract takes precedence over these terms where the two conflict.</p>
+
+<h2>1. The Service</h2>
+<p>Each successful call applies a bounded excitation (0.165–2.805 V) to one node of a live analog hardware-in-the-loop cluster and returns what it measured (for example <code>measured_us</code>, <code>v_out_measured_v</code>, <code>cluster_alive_mask</code>), with derived values (such as <code>zeta</code> and a rule-based <code>diagnosis</code>) and signed seal fields. When no valid measurement can be taken, the Service returns HTTP 503 instead of a value. Domain-specific outputs (battery, robotics, chemistry and others) are mappings of the measurement, not validated predictions for your system; you are responsible for validating them for your use.</p>
+
+<h2>2. Accounts and API keys</h2>
+<p>Marketplace subscribers receive a dedicated API key on the subscription page. Keep keys confidential; you are responsible for use of your keys. Tell us at once at <a href="mailto:support@neoma-pcam.com">support@neoma-pcam.com</a> if a key is exposed and we will replace it. Keys stop working when the subscription ends.</p>
+
+<h2>3. Acceptable use</h2>
+<ul>
+<li>Do not use the Service as the sole control or safety function of equipment where a failure or a wrong value could injure people or damage property; keep your own interlocks and limits.</li>
+<li>The Service is not a medical device and is not for diagnosis or treatment of people. Outputs under <code>/v1/bio/*</code> are for non-clinical research and digital-twin use only.</li>
+<li>Do not send personal data in requests; send only the numeric parameters in the API reference.</li>
+<li>Do not exceed the published rate limits, probe or attack the Service, try to bypass authentication or billing, or resell access without our written permission.</li>
+<li>Do not reverse-engineer the hardware attestation or try to extract signing keys.</li>
+</ul>
+
+<h2>4. Fees and billing</h2>
+<p>Marketplace subscriptions are billed by the marketplace under the plan you selected. Usage-based plans count one unit per successful measurement; calls that return an error (including HTTP 503 when no measurement was taken, 401 and 429) are not billed. Taxes are handled by the marketplace where it is the seller of record. Refunds follow the marketplace's process; we will support a refund request where the Service did not work as described.</p>
+
+<h2>5. Availability and support</h2>
+<p>Support channels, response targets and the service-level objective are described on the <a href="https://api.neoma-pcam.com/support">Support &amp; Service Levels</a> page. The Service runs on physical hardware at a single site; planned maintenance and hardware faults can make it unavailable. Unless a signed contract or private offer says otherwise, no service credits apply.</p>
+
+<h2>6. Your data</h2>
+<p>You keep all rights in the data you send. We process it only to provide the Service, as described in the <a href="https://api.neoma-pcam.com/privacy">Privacy Policy</a>. Request bodies are not stored and are not used to train any model.</p>
+
+<h2>7. Intellectual property</h2>
+<p>NEOMA keeps all rights in the Service, the hardware, the gateway and the documentation. Client SDKs and examples published under an open-source license are governed by that license. You may use responses, including measured values and seals, in your own products and records.</p>
+
+<h2>8. Warranty disclaimer</h2>
+<p>Apart from the commitments in these terms, the Service is provided "as is" and "as available". To the extent permitted by law, NEOMA disclaims implied warranties of merchantability, fitness for a particular purpose and non-infringement, and does not warrant that the Service will be uninterrupted or that any derived value suits your purpose.</p>
+
+<h2>9. Limitation of liability</h2>
+<p>To the extent permitted by law, neither party is liable for indirect, incidental, special or consequential damages or lost profits, and each party's total liability arising out of the Service is limited to the fees you paid for the Service in the 12 months before the claim. These limits do not apply to breaches of confidentiality, a party's indemnity obligations, or liability that cannot be limited by law.</p>
+
+<h2>10. Suspension and termination</h2>
+<p>You may cancel at any time through your marketplace. We may suspend a key that is used in breach of section 3 or that endangers the Service, and will tell you why where we can. When a subscription ends, its key stops working and section 9 and the billing sections survive.</p>
+
+<h2>11. Changes</h2>
+<p>We may update these terms. Material changes will be posted here at least 30 days before they take effect and sent to subscribers who left a contact e-mail. Changes do not affect a signed contract or private offer during its term.</p>
+
+<h2>12. Governing law</h2>
+<p>These terms are governed by the laws of the Republic of Korea, and the courts of Seoul have jurisdiction, unless the marketplace contract that applies to your purchase provides otherwise.</p>
+
+<h2>13. Contact</h2>
+<p>DolOveneed · <a href="mailto:contact@neoma-pcam.com">contact@neoma-pcam.com</a> · Support: <a href="mailto:support@neoma-pcam.com">support@neoma-pcam.com</a></p>
+</body>
+</html>

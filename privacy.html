@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — NEOMA P-CAM</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:860px;margin:0 auto;padding:32px 20px;line-height:1.65;color:#1f2937;background:#fff}
+h1{font-size:28px;margin-bottom:4px}h2{font-size:19px;margin-top:30px;border-bottom:1px solid #e5e7eb;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #e5e7eb;padding:7px 9px;text-align:left;vertical-align:top}th{background:#f9fafb}
+.meta{color:#6b7280;font-size:14px}nav a{margin-right:14px}code{background:#f3f4f6;padding:1px 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<nav class="meta"><a href="https://api.neoma-pcam.com/terms">Terms of Use</a><a href="https://api.neoma-pcam.com/privacy">Privacy Policy</a><a href="https://api.neoma-pcam.com/support">Support &amp; Service Levels</a><a href="https://neoma-pcam.github.io/pcam-live/">Home</a></nav>
+<h1>Privacy Policy</h1>
+<p class="meta">DolOveneed · NEOMA P-CAM API and MCP service (<code>api.neoma-pcam.com</code>, <code>bio.neoma-pcam.com</code>) · Effective 15 December 2026</p>
+
+<h2>1. Scope</h2>
+<p>This policy explains what DolOveneed ("NEOMA", "we"), the operator of NEOMA P-CAM, processes when you use the NEOMA P-CAM REST API, the MCP endpoint, the documentation pages, and the subscription pages that AWS Marketplace, Microsoft Azure Marketplace / AppSource and Google Cloud Marketplace send buyers to. It does not cover the marketplaces themselves; their own privacy notices apply to what you give them.</p>
+
+<h2>2. What the service is</h2>
+<p>NEOMA P-CAM turns the numbers in an API request into a bounded electrical excitation, measures a live analog hardware node and returns the measurement. The service does not need, and is not designed to receive, personal data in request bodies. Please send only the numeric parameters described in the API reference. Do not send names, health records or other identifying information.</p>
+
+<h2>3. Data we process</h2>
+<table>
+<tr><th>Data</th><th>Why</th><th>How long</th></tr>
+<tr><td>Request body (numeric parameters)</td><td>To drive the measurement and build the response.</td><td>Held in memory for the duration of the request only. Not written to disk, not logged, not used for training.</td></tr>
+<tr><td>API key sent with the request</td><td>Authentication.</td><td>Compared in memory; not logged.</td></tr>
+<tr><td>Client IP address</td><td>Rate limiting (30 requests per second per address).</td><td>Kept in memory for about one second; not written to disk by our gateway.</td></tr>
+<tr><td>Aggregate counters (calls per route, per traffic source)</td><td>Capacity planning and abuse detection.</td><td>Kept as running totals without any request content or identity.</td></tr>
+<tr><td>Marketplace subscriber record: marketplace customer identifier, cloud account or subscription ID, license / entitlement ID, plan, the issued API key, status, timestamps and, only if you enter it, a contact e-mail address</td><td>To provide the subscription you bought, to authenticate it and to report usage for billing.</td><td>For the life of the subscription and up to 24 months after it ends, for billing and accounting questions; then deleted.</td></tr>
+<tr><td>Usage counts per subscriber (number of successful measurements)</td><td>Billing through your marketplace.</td><td>Until reported to the marketplace (normally within the hour); the marketplace keeps its own billing records.</td></tr>
+<tr><td>Sign-in identity shown on the Azure subscription page (name / e-mail from Microsoft Entra ID), Google user identity on the Google sign-up page</td><td>To confirm who set up the subscription.</td><td>Shown on the page only; not stored unless you also save it as the contact e-mail.</td></tr>
+<tr><td>Gateway operation logs (time, route, cluster state, error codes, marketplace customer identifiers on subscription events)</td><td>Running and securing the service.</td><td>Kept only as long as needed for operation and security; reviewed for deletion at least every 90 days.</td></tr>
+</table>
+
+<h2>4. Who else processes data</h2>
+<ul>
+<li><strong>Cloudflare, Inc.</strong> carries all traffic to <code>api.neoma-pcam.com</code> (TLS termination and tunnel). Cloudflare processes connection data under its own terms.</li>
+<li><strong>Amazon Web Services, Microsoft and Google</strong> receive the usage counts we report for your subscription and send us the subscription details listed above.</li>
+<li><strong>GitHub, Inc.</strong> hosts the public documentation pages.</li>
+</ul>
+<p>We do not sell personal data and do not use it for advertising.</p>
+
+<h2>5. Where processing happens</h2>
+<p>The gateway and the measurement hardware are operated by NEOMA in the Republic of Korea. Cloudflare and the marketplaces may process data in other countries under their own safeguards.</p>
+
+<h2>6. Security</h2>
+<p>All public traffic uses HTTPS. API keys are random, issued per subscriber and switched off when a subscription ends. Responses carry an Ed25519 signature that you can check against the public key from <code>/v1/telemetry</code>. See <a href="https://github.com/neoma-pcam/pcam-live/blob/main/SECURITY.md">SECURITY.md</a> for reporting a vulnerability.</p>
+
+<h2>7. Your choices and rights</h2>
+<p>You can change or remove your contact e-mail, ask what we hold about your subscription, ask for a correction or deletion, or object to processing, by writing to <a href="mailto:contact@neoma-pcam.com">contact@neoma-pcam.com</a> (subject: "Privacy"). We answer within 30 days. Records we must keep for billing or legal reasons are kept only for that purpose. You may also complain to your data-protection authority.</p>
+
+<h2>8. Children</h2>
+<p>The service is for businesses and developers and is not directed at children.</p>
+
+<h2>9. Changes</h2>
+<p>We will post changes on this page with a new effective date and, for material changes, notify subscribers who left a contact e-mail.</p>
+
+<h2>10. Contact</h2>
+<p>DolOveneed · <a href="mailto:contact@neoma-pcam.com">contact@neoma-pcam.com</a></p>
+</body>
+</html>
