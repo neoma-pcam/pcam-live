@@ -179,14 +179,14 @@
             <div class="panel-header">
                 <div>
                     <span class="status-indicator"></span>
-                    [P-CAM BIO-LIFE SCIENCE SUBSTRATE] 23 LIVE DOMAINS | LATENCY: &lt;0.02 ms | 100% ZERO-PRNG
+                    [P-CAM BIO-LIFE SCIENCE SUBSTRATE] 23 LIVE DOMAINS | SETTLING: SUB-MS TYPICAL (~0.54 ms MEDIAN) | 100% ZERO-PRNG
                 </div>
                 <div>CORE UID: 450034001751333332343933</div>
             </div>
             <div class="oscilloscope"><canvas id="bioCanvas"></canvas></div>
             <div class="grid-5">
                 <div class="gauge-card"><div class="gauge-label">Empirical Damping (ζ)</div><div class="gauge-value emerald" id="val-zeta">1.0829</div></div>
-                <div class="gauge-card"><div class="gauge-label">Hardware Reflex</div><div class="gauge-value cyan" id="val-latency">0.0072 ms</div></div>
+                <div class="gauge-card"><div class="gauge-label">Hardware Reflex</div><div class="gauge-value cyan" id="val-latency">— ms</div></div>
                 <div class="gauge-card"><div class="gauge-label">Active Track</div><div class="gauge-value small" style="color:#34d399;">23 BIO / 40 TOTAL</div></div>
                 <div class="gauge-card"><div class="gauge-label">Privacy Retention</div><div class="gauge-value small" style="color:#38bdf8;">ZERO_PII_SCALAR_ONLY</div></div>
                 <div class="gauge-card"><div class="gauge-label">Cryptographic Seal</div><div class="gauge-value small" id="val-seal">SEAL-POPW-45003400-...</div></div>
@@ -484,7 +484,7 @@ async function executeActiveDomain(sendEmpty) {
         }
         ctx.stroke();
         ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px monospace';
-        ctx.fillText('⚡ v7.0.0 · 23-DOMAIN BIO-LIFE SCIENCE SUB-0.02ms ZERO-PRNG HOMEOSTASIS', 16, 22);
+        ctx.fillText('⚡ v7.0.0 · 23-DOMAIN BIO-LIFE SCIENCE SUB-MS ZERO-PRNG HOMEOSTASIS', 16, 22);
         t += 0.8;
         requestAnimationFrame(draw);
     }

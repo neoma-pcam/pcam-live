@@ -447,7 +447,7 @@
     </div>
     <div style="background:#0b1220;border:1px solid rgba(16,185,129,0.45);border-radius:8px;padding:10px 14px;">
       <div style="font-size:11px;color:#6ee7b7;font-weight:700;">TRACK B · NEOMA P-CAM SILICON</div>
-      <div id="pcam-ab-stat-b" style="font-size:14px;font-weight:700;color:#34d399;margin-top:3px;">Overshoot: 0.0% | Reflex: 0.0072 ms</div>
+      <div id="pcam-ab-stat-b" style="font-size:14px;font-weight:700;color:#34d399;margin-top:3px;">Overshoot: 0.0% | Reflex: — ms</div>
     </div>
     <div style="background:#0b1220;border:1px solid #1e293b;border-radius:8px;padding:10px 14px;">
       <div style="font-size:11px;color:#38bdf8;font-weight:700;">EMPIRICAL ZETA & GAIN</div>
@@ -469,12 +469,12 @@
   const domainSel = document.getElementById("pcam-ab-domain");
 
   const PRESETS = {
-    battery:    { flux_potential_v: 2.05, gradient_velocity: 1.80, gradient_acceleration: 19.5, active_strain: 0.78, zeta: 1.1293, gain: 0.798, reflex: 0.0083, seal: "SEAL-450034001751333332343933-..." },
-    robotics:   { flux_potential_v: 1.65, gradient_velocity: 4.20, gradient_acceleration: 42.0, active_strain: 0.51, zeta: 1.1410, gain: 0.884, reflex: 0.0068, seal: "SEAL-450034001751333332343933-..." },
-    quant:      { flux_potential_v: 2.297, gradient_velocity: 0.64, gradient_acceleration: 9.8, active_strain: 0.70, zeta: 1.0520, gain: 0.842, reflex: 0.0074, seal: "SEAL-450034001751333332343933-..." },
-    mobility:   { flux_potential_v: 1.74, gradient_velocity: 5.10, gradient_acceleration: 35.8, active_strain: 0.49, zeta: 1.1355, gain: 0.891, reflex: 0.0071, seal: "SEAL-450034001751333332343933-..." },
-    security:   { flux_potential_v: 1.85, gradient_velocity: 3.20, gradient_acceleration: 28.4, active_strain: 0.62, zeta: 1.1550, gain: 0.912, reflex: 0.0062, seal: "SEAL-TRUST-CH17-45003400-..." },
-    governance: { flux_potential_v: 1.95, gradient_velocity: 2.50, gradient_acceleration: 22.0, active_strain: 0.58, zeta: 1.4725, gain: 0.875, reflex: 0.0062, seal: "SEAL-GOV-CH17-45003400-..." }
+    battery:    { flux_potential_v: 2.05, gradient_velocity: 1.80, gradient_acceleration: 19.5, active_strain: 0.78, zeta: 1.1293, gain: 0.798, reflex: 0.0283, seal: "SEAL-450034001751333332343933-..." },
+    robotics:   { flux_potential_v: 1.65, gradient_velocity: 4.20, gradient_acceleration: 42.0, active_strain: 0.51, zeta: 1.1410, gain: 0.884, reflex: 0.0203, seal: "SEAL-450034001751333332343933-..." },
+    quant:      { flux_potential_v: 2.297, gradient_velocity: 0.64, gradient_acceleration: 9.8, active_strain: 0.70, zeta: 1.0520, gain: 0.842, reflex: 2.0019, seal: "SEAL-450034001751333332343933-..." },
+    mobility:   { flux_potential_v: 1.74, gradient_velocity: 5.10, gradient_acceleration: 35.8, active_strain: 0.49, zeta: 1.1355, gain: 0.891, reflex: 2.0032, seal: "SEAL-450034001751333332343933-..." },
+    security:   { flux_potential_v: 1.85, gradient_velocity: 3.20, gradient_acceleration: 28.4, active_strain: 0.62, zeta: 1.1550, gain: 0.912, reflex: 1.7618, seal: "SEAL-TRUST-CH17-45003400-..." },
+    governance: { flux_potential_v: 1.95, gradient_velocity: 2.50, gradient_acceleration: 22.0, active_strain: 0.58, zeta: 1.4725, gain: 0.875, reflex: 2.0014, seal: "SEAL-GOV-CH17-45003400-..." }
   };
 
   let animId = null;
@@ -582,6 +582,7 @@
     let gain = preset.gain;
     let reflex = preset.reflex;
     let seal = preset.seal;
+    let isLive = false;
 
     triggerBtn.disabled = true;
     triggerBtn.textContent = "⏳ Querying P-CAM Enclave...";
@@ -632,7 +633,7 @@
         if (live.zeta) zeta = Number(live.zeta);
         else if (live.damping_zeta) zeta = Number(live.damping_zeta);
         if (live.control_intensity) gain = Number(live.control_intensity);
-        if (live.hardware_reflex_ms) reflex = Number(live.hardware_reflex_ms);
+        if (live.hardware_reflex_ms) { reflex = Number(live.hardware_reflex_ms); isLive = true; }
         if (live.hardware_seal_id) seal = String(live.hardware_seal_id);
         else if (live.compliance_certificate_seal) seal = String(live.compliance_certificate_seal);
         else if (live.fused_dynamic_signature) seal = String(live.fused_dynamic_signature);
@@ -647,7 +648,7 @@
     const sim = computeTrajectories(zeta, gain);
     const peakA = Math.max(...sim.trackA).toFixed(1);
     document.getElementById("pcam-ab-stat-a").textContent = `Peak Excursion: +${peakA}% | Ringing: >450 ms`;
-    document.getElementById("pcam-ab-stat-b").textContent = `Overshoot: 0.0% | Silicon Reflex: ${reflex} ms`;
+    document.getElementById("pcam-ab-stat-b").textContent = `Overshoot: 0.0% | Silicon Reflex: ${reflex} ms${isLive ? "" : " (recorded sample)"}`;
     document.getElementById("pcam-ab-stat-zeta").textContent = `ζ = ${zeta.toFixed(4)} (Overdamped) · Gain = ${gain.toFixed(3)}`;
     document.getElementById("pcam-ab-stat-seal").textContent = seal;
 
@@ -699,7 +700,7 @@
                     <span class="status-indicator" style="background-color: #38bdf8; box-shadow: 0 0 8px #38bdf8;"></span>
                     AWS MARKETPLACE &amp; AZURE MARKETPLACE · ENTERPRISE ACTUATOR PROGNOSTICS SAAS SUITE
                 </div>
-                <div style="color: #34d399; font-weight: 700;">ZERO-PRNG · SUB-0.01ms · SEAL-PoPW</div>
+                <div style="color: #34d399; font-weight: 700;">ZERO-PRNG · SUB-MS SETTLING (~0.54 ms) · ISING 8-SWEEP ~6.8 ms+ · SEAL-PoPW</div>
             </div>
             <p style="color: #cbd5e1; font-size: 0.96rem; margin-bottom: 1.25rem; max-width: 1020px;">
                 Eliminate unplanned robotics downtime and catastrophic gearbox failure without training black-box ML models. NEOMA P-CAM delivers <strong>deterministic analog-silicon physical diagnostics</strong>, <strong>3-year (0M–36M) degradation &amp; RUL forecasting</strong>, and <strong>multi-state impulse shock matrix simulation</strong> as a stateless, zero-data-retention Cloud SaaS API—every prediction cryptographically signed with a hardware <code>SEAL-PoPW</code> receipt.
@@ -759,7 +760,7 @@
                 </div>
                 <div class="gauge-card">
                     <div class="gauge-label">HW REFLEX LATENCY</div>
-                    <div class="gauge-value emerald" id="val-latency">0.0162 ms</div>
+                    <div class="gauge-value emerald" id="val-latency">— ms</div>
                 </div>
                 <div class="gauge-card">
                     <div class="gauge-label">SHOCK ABSORPTION</div>

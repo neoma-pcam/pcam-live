@@ -5,7 +5,7 @@
 [![Apify Actor](https://img.shields.io/badge/Apify-Actor%20Standby-orange.svg)](https://apify.com)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-Production-grade Model Context Protocol (MCP) server for the **NEOMA P-CAM (Phase-Change Analog Matrix)** hardware co-processor. P-CAM provides sub-millisecond (0.0066 ms ~ 0.02 ms) deterministic physical equilibrium convergence, 64-spin Ising Hamiltonian ground-state optimization, wave-response physical fingerprint trust gating, and EU AI Act regulatory compliance verification directly to LLM agents (Claude Desktop, Cursor, Apify Standby, FastMCP).
+Production-grade Model Context Protocol (MCP) server for the **NEOMA P-CAM (Phase-Change Analog Matrix)** hardware co-processor. P-CAM provides measured physical equilibrium convergence (single-shot analog settling: sub-millisecond typical (median ≈ 0.54 ms; individual readings ≈ 0.01–2.0 ms, 2.0 ms window cap); Ising TDM 8-sweep ≈ 6.8 ms on a small spin set, ≈ 45–50 ms at 16 spins (sum of per-spin settling)), 64-spin Ising Hamiltonian ground-state optimization, wave-response physical fingerprint trust gating, and EU AI Act regulatory compliance verification directly to LLM agents (Claude Desktop, Cursor, Apify Standby, FastMCP).
 
 ---
 
@@ -13,18 +13,18 @@ Production-grade Model Context Protocol (MCP) server for the **NEOMA P-CAM (Phas
 
 NEOMA P-CAM natively processes continuous non-linear dynamic equilibrium across 10 official production domains anchored on analog silicon:
 
-| # | Official Domain | Gateway Endpoint | Target Physics & Industrial Use Case | Measured Latency |
+| # | Official Domain | Gateway Endpoint | Target Physics & Industrial Use Case | On-chip settling (`measured_us`) |
 |:---:|:---|:---|:---|:---:|
-| **1** | **Universal-Equilibrium** | `/v1/solve-universal-equilibrium` | Thermodynamic kinetic equilibrium, supply chain & multi-body kinetic stability | `0.0066 ms` |
-| **2** | **Quant-Microstructure** | `/v1/quant/predict` | LOB microstructure shock damping, slippage arrest & microsecond liquidity defense | `0.0066 ms` |
-| **3** | **Battery-Energetics** | `/v1/battery/predict` | Solid-state energetics, SEI layer phase stabilization & thermal runaway suppression | `0.0072 ms` |
-| **4** | **Pharma-Bioreactor** | `/v1/pharma/predict` | Dynamic fluid regulation, bioreactor shear stress & cellular cavitation damping | `0.0081 ms` |
-| **5** | **Robotic-Compliance** | `/v1/robotics/predict` | High-frequency compliance, sub-10µs kinematic singularity damping & dynamic reflexes | `0.0068 ms` |
-| **6** | **Mobility-Dynamics** | `/v1/mobility/predict` | High-g lateral acceleration decoupling, chassis slip recovery & active suspension | `0.0075 ms` |
-| **7** | **Precision-Chemistry** | `/v1/chemistry/predict` | Exothermic runaway quenching, kinetic reaction stabilization & phase transitions | `0.0079 ms` |
-| **8** | **Ising-64Spin-Hamiltonian** | `/v1/ising/solve` | Room-temperature 64-spin Ising Hamiltonian ground-state minimization | `0.0066 ms` |
-| **9** | **Physical-Trust-Security** | `/v1/security/trust-gate` | Wave-response medium physical fingerprint trusted execution gate (Patent Pending) | `0.0062 ms` |
-| **10** | **AI-Governance-Compliance** | `/v1/governance/audit-gate` | Hardware-anchored zero-PRNG AI governance & EU AI Act Art. 9/12/14 compliance gate | `0.0062 ms` |
+| **1** | **Universal-Equilibrium** | `/v1/solve-universal-equilibrium` | Thermodynamic kinetic equilibrium, supply chain & multi-body kinetic stability | ≈ 0.01–2.0 ms (median ≈ 0.54 ms) |
+| **2** | **Quant-Microstructure** | `/v1/quant/predict` | LOB microstructure shock damping, slippage arrest & liquidity defense | ≈ 0.01–2.0 ms |
+| **3** | **Battery-Energetics** | `/v1/battery/predict` | Solid-state energetics, SEI layer phase stabilization & thermal runaway suppression | ≈ 0.01–2.0 ms |
+| **4** | **Pharma-Bioreactor** | `/v1/pharma/predict` | Dynamic fluid regulation, bioreactor shear stress & cellular cavitation damping | ≈ 0.01–2.0 ms |
+| **5** | **Robotic-Compliance** | `/v1/robotics/predict` | High-frequency compliance, kinematic singularity damping & dynamic reflexes | ≈ 0.01–2.0 ms |
+| **6** | **Mobility-Dynamics** | `/v1/mobility/predict` | High-g lateral acceleration decoupling, chassis slip recovery & active suspension | ≈ 0.01–2.0 ms |
+| **7** | **Precision-Chemistry** | `/v1/chemistry/predict` | Exothermic runaway quenching, kinetic reaction stabilization & phase transitions | ≈ 0.01–2.0 ms |
+| **8** | **Ising-64Spin-Hamiltonian** | `/v1/ising/solve` | Room-temperature 64-spin Ising Hamiltonian ground-state minimization | 8 sweeps ≈ 6.8–50 ms (by spin count) |
+| **9** | **Physical-Trust-Security** | `/v1/security/trust-gate` | Wave-response medium physical fingerprint trusted execution gate (Patent Pending) | ≈ 0.01–2.0 ms |
+| **10** | **AI-Governance-Compliance** | `/v1/governance/audit-gate` | Hardware-anchored zero-PRNG AI governance & EU AI Act Art. 9/12/14 compliance gate | ≈ 0.01–2.0 ms |
 
 ---
 
@@ -49,7 +49,7 @@ The server exposes 5 specialized production MCP tools designed for autonomous ag
 
 ### 1. `solve_nonlinear_equilibrium`
 - **Domains Covered:** All 10 Official Physical Domains (Domain 1: Universal-Equilibrium, Domain 2: Quant-Microstructure, Domain 3: Battery-Energetics, Domain 4: Pharma-Bioreactor, Domain 5: Robotic-Compliance, Domain 6: Mobility-Dynamics, Domain 7: Precision-Chemistry, Domain 8: Ising-64Spin-Hamiltonian, Domain 9: Physical-Trust-Security, Domain 10: AI-Governance-Compliance)
-- **Description:** Solves stiff non-linear physical equilibrium in `<0.02 ms` on analog silicon, returning damping ratio ($\zeta$), control intensity, hardware reflex latency, and cryptographic PUF dynamic receipt (`SEAL-PCAM-ENCLAVE-*`).
+- **Description:** Solves stiff non-linear physical equilibrium on analog silicon (single-shot settling median ≈ 0.54 ms, ≈ 0.01–2.0 ms), returning damping ratio ($\zeta$), control intensity, hardware reflex latency, and cryptographic PUF dynamic receipt (`SEAL-PCAM-ENCLAVE-*`).
 - **Billing Event:** `pcam-equilibrium-solve` ($0.02 / call)
 - **Input Parameters:**
   - `flux_potential_v` (`float`, required): Driving field potential or disturbance magnitude (e.g. `0.55`).
@@ -70,7 +70,7 @@ The server exposes 5 specialized production MCP tools designed for autonomous ag
 
 ### 2. `solve_ising_optimization`
 - **Domain:** Domain 8 (`/v1/ising/solve`)
-- **Description:** Direct room-temperature 64-spin analog Ising Hamiltonian optimizer ($H = -\sum_{i < j} J_{ij}\sigma_i\sigma_j - \sum_i h_i\sigma_i$). Finds ground-state minima via physical charge relaxation across silicon in microseconds without heuristic iterations.
+- **Description:** Direct room-temperature 64-spin analog Ising Hamiltonian optimizer ($H = -\sum_{i < j} J_{ij}\sigma_i\sigma_j - \sum_i h_i\sigma_i$). Finds ground-state minima via physical charge relaxation across silicon without heuristic iterations (8 sweeps ≈ 6.8–50 ms of on-chip time depending on spin count).
 - **Billing Event:** `pcam-ising-solve` ($0.05 / call)
 - **Input Parameters:**
   - `fields` (`list[float]`, required): Local field biases $h_i$ (1 to 64 spins).

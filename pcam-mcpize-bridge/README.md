@@ -1,6 +1,6 @@
 # NEOMA P-CAM: Room-Temperature Physical Ising & 10-Domain MCP Server
 
-Deterministic, room-temperature analog silicon 64-spin Ising Hamiltonian solver, 10-domain physical equilibrium, physical-trust security, and AI governance co-processor (`< 0.02 ms` silicon relaxation, Zero-PRNG).
+Deterministic, room-temperature analog silicon 64-spin Ising Hamiltonian solver, 10-domain physical equilibrium, physical-trust security, and AI governance co-processor (sub-millisecond typical single-shot settling, median ≈ 0.54 ms; 8-sweep Ising ≈ 6.8–50 ms; Zero-PRNG).
 
 ## 🛠️ Official 5 MCP Tools
 1. `solve_nonlinear_equilibrium`: Multi-domain physical equilibrium solver across all 10 official domains (`universal`, `quant`, `battery`, `pharma`, `robotics`, `mobility`, `chemistry`, `security`, `governance`, `ising`).

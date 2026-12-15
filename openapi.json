@@ -4987,7 +4987,7 @@
       "name": "Universal Equilibrium"
     },
     {
-      "description": "LOB Order Book Shock Damping & Microsecond Liquidity Defense",
+      "description": "LOB Order Book Shock Damping & Liquidity Defense",
       "name": "Quant HFT"
     },
     {
@@ -4999,7 +4999,7 @@
       "name": "Bioreactor Kinematics"
     },
     {
-      "description": "Sub-10µs Dynamic Stiffness & Reflex Trajectory Correction",
+      "description": "Dynamic Stiffness & Reflex Trajectory Correction",
       "name": "Robotic Compliance"
     },
     {

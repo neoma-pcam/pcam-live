@@ -145,7 +145,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
             println!("\n{:=<78}", "");
             println!(" [ATTESTATION SUMMARY: {}-TICK EVALUATION COMPLETE]", EVALUATION_TICK_LIMIT);
-            println!(" ✔ Hardware Reflex Latency  : {:.4} ms (Sub-0.03ms tier verified)", avg_reflex);
+            println!(" ✔ Hardware Reflex Latency  : {:.4} ms (on-chip measured_us / 1000)", avg_reflex);
             println!(" ✔ Physical Damping (Zeta)   : {:.4} (Equilibrium converged)", avg_zeta);
             println!(" ✔ Commercial Use Protection : Free evaluation budget reached.");
             println!("{:-<78}", "");

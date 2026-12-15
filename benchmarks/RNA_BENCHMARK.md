@@ -1,6 +1,8 @@
 # 🧬 NEOMA P-CAM Empirical Benchmark: RNA Ground-State Folding
 
-**Room-Temperature Physical Silicon Ising Solver for Sub-Millisecond RNA Secondary Structure Minimization**
+**Room-Temperature Physical Silicon Ising Solver for RNA Secondary Structure Minimization**
+
+> **Timing note (15 Dec 2026):** the 0.0061 ms below is a historical reading from the retired node-5 board and older firmware. On the current cluster an Ising `measured_us` is the sum of every per-spin settling time: 8 sweeps measured ≈ 6.8 ms on a small spin set and ≈ 45–50 ms at 16 spins, plus a link round trip (`uart_rtt_ms`) of ≈ 52–82 ms. The ~2,000x comparison with CPU tools therefore does not hold for current hardware and is withdrawn.
 
 ## 1. Executive Summary
 Traditional computational biology software packages (ViennaRNA `RNAfold`, RNAstructure) compute minimum free energy (MFE) secondary structures via dynamic programming ($O(N^3)$ algorithmic loop), requiring 10 to 50 milliseconds of CPU execution time for moderate sequences.
@@ -25,7 +27,7 @@ NEOMA P-CAM reformulates Turner thermodynamic base-pairing and nearest-neighbor 
 | Metric | ViennaRNA `RNAfold` (CPU) | RNAstructure (DP Algorithm) | **NEOMA P-CAM (Silicon In-Materio)** | Performance Gain |
 | :--- | :--- | :--- | :--- | :--- |
 | **Execution Architecture** | x86_64 Software (Algorithmic) | x86_64 Software (DP Loop) | **Analog Physical Silicon Relaxation** | **Pure In-Materio** |
-| **Reflex Latency** | ~12.40 ms | ~18.70 ms | **0.0061 ms (6.1 µs)** | **~2,000x Acceleration** |
+| **Reflex Latency** | ~12.40 ms | ~18.70 ms | **0.0061 ms (6.1 µs, historical)** | **Not comparable — see timing note** |
 | **Equilibrium Stability ($\zeta$)** | N/A (Algorithmic) | N/A (Algorithmic) | **$\zeta = 1.0254$ (Overdamped)** | **Continuous Stability** |
 | **Minimum Free Energy ($\Delta G$)** | Thermodynamic Ref | Thermodynamic Ref | **$-118.70\text{ kcal/mol}$** | **Ground-State Convergence** |
 | **Predicted Fold (Dot-Bracket)** | Canonical DP | Canonical DP | `.(((((((()))()(())(()((.)()((.)))(((.)))()(()()))(((.))).)()))))` | **Stem-Loop Conformation** |

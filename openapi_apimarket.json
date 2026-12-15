@@ -609,7 +609,7 @@
     },
     "/v1/ising/solve": {
       "post": {
-        "description": "Room-temperature 64-spin analog Ising Hamiltonian ground-state optimizer (Domain 8). Directly minimizes H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i) in microseconds through physical substrate charge dissipation without PRNG or heuristic Monte Carlo steps. Optimal ground-state configuration is returned with Hamiltonian energy, magnetization, and hardware attestation.",
+        "description": "Room-temperature 64-spin analog Ising Hamiltonian ground-state optimizer (Domain 8). Directly minimizes H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i) through physical substrate charge dissipation (8-sweep on-chip time ≈ 6.8 ms on a small spin set, ≈ 45–50 ms at 16 spins; measured_us is the sum of per-spin settling) without PRNG or heuristic Monte Carlo steps. Optimal ground-state configuration is returned with Hamiltonian energy, magnetization, and hardware attestation.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -1970,7 +1970,7 @@
                       "type": "boolean"
                     },
                     "hardware_reflex_ms": {
-                      "description": "Silicon reflex latency in milliseconds (typically < 0.02 ms).",
+                      "description": "On-chip settling time in milliseconds (measured_us / 1000). Single-shot: median ≈ 0.54 ms, individual readings ≈ 0.01–2.0 ms; Ising 8-sweep ≈ 6.8–50 ms depending on spin count. Excludes the link round trip (uart_rtt_ms).",
                       "example": 0.0088,
                       "type": "number"
                     },
@@ -4003,7 +4003,7 @@
       "name": "Universal Equilibrium"
     },
     {
-      "description": "LOB Order Book Shock Damping & Microsecond Liquidity Defense",
+      "description": "LOB Order Book Shock Damping & Liquidity Defense",
       "name": "Quant HFT"
     },
     {
@@ -4015,7 +4015,7 @@
       "name": "Bioreactor Kinematics"
     },
     {
-      "description": "Sub-10µs Dynamic Stiffness & Reflex Trajectory Correction",
+      "description": "Dynamic Stiffness & Reflex Trajectory Correction",
       "name": "Robotic Compliance"
     },
     {

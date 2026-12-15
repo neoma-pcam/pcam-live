@@ -1,7 +1,7 @@
 {
   "pcam-equilibrium-solve": {
     "eventTitle": "P-CAM 10-Domain Physical Equilibrium Solve",
-    "eventDescription": "Sub-0.02ms deterministic analog silicon equilibrium solve across 10 domains with SEAL-PoPW cryptographic receipt.",
+    "eventDescription": "Sub-millisecond typical (median ~0.54 ms) analog silicon equilibrium solve across 10 domains with SEAL-PoPW cryptographic receipt.",
     "eventPriceUsd": 0.02
   },
   "pcam-ising-solve": {

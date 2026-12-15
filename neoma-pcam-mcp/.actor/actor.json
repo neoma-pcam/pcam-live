@@ -3,13 +3,13 @@
     "actorSpecification": 1,
     "name": "neoma-pcam-mcp",
     "title": "NEOMA P-CAM: 10-Domain Physical AI, Trust Security & 64-Spin Ising MCP",
-    "description": "Sub-millisecond (0.02ms) physical Ising QUBO optimizer, quant microstructure predictor, hardware-rooted physical trust gate, and EU AI Act compliance engine across 10 official domains with 5 specialized MCP tools.",
+    "description": "Physical Ising QUBO optimizer (sub-millisecond typical single-shot settling, ~6.8-50 ms for 8-sweep Ising), quant microstructure predictor, hardware-rooted physical trust gate, and EU AI Act compliance engine across 10 official domains with 5 specialized MCP tools.",
     "version": "1.0",
     "buildTag": "latest",
     "usesStandbyMode": true,
     "meta": {
         "templateId": "python-mcp-empty",
-        "generatedBy": "Gemini CLI"
+        "generatedBy": "Claude Code with Claude Opus 5.5"
     },
     "inputSchema": {
         "title": "NEOMA P-CAM Actor Input Schema",
