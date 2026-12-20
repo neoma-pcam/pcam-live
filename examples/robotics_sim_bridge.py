@@ -19,8 +19,15 @@ import json
 import os
 import urllib.error
 import urllib.request
+from urllib.parse import urlparse
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+
+def _is_rapidapi_host(hostname: Optional[str]) -> bool:
+    """True only for rapidapi.com itself or a subdomain of it (exact hostname check)."""
+    host = (hostname or "").lower().rstrip(".")
+    return host == "rapidapi.com" or host.endswith(".rapidapi.com")
 
 
 @dataclass
@@ -69,7 +76,7 @@ class NeomaRoboticsBridge:
             "Accept": "application/json",
             "User-Agent": "NEOMA-PCAM-Robotics-Bridge/1.0",
         }
-        if self.rapidapi_key and "rapidapi.com" in self.endpoint_url.lower():
+        if self.rapidapi_key and _is_rapidapi_host(urlparse(self.endpoint_url).hostname):
             headers["x-rapidapi-key"] = self.rapidapi_key
             headers["x-rapidapi-host"] = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 

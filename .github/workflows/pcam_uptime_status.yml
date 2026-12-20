@@ -8,6 +8,9 @@ on:
     paths:
       - ".github/workflows/pcam_uptime_status.yml"
 
+# The probe only calls the public API with a repository secret; it needs no GITHUB_TOKEN scopes.
+permissions: {}
+
 jobs:
   verify-silicon-enclave:
     runs-on: ubuntu-latest

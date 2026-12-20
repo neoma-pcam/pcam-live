@@ -19,6 +19,12 @@ import numpy as np
 import pandas as pd
 import requests
 
+
+def _is_rapidapi_host(hostname: Optional[str]) -> bool:
+    """True only for rapidapi.com itself or a subdomain of it (exact hostname check)."""
+    host = (hostname or "").lower().rstrip(".")
+    return host == "rapidapi.com" or host.endswith(".rapidapi.com")
+
 try:
     from freqtrade.strategy import IStrategy, DecimalParameter, IntParameter
     from freqtrade.persistence import Trade
@@ -84,8 +90,8 @@ class NeomaPCAMQuantStrategy(IStrategy):
 
     def _build_headers(self, endpoint: str) -> Dict[str, str]:
         headers = {"Content-Type": "application/json"}
-        host = urlparse(endpoint).netloc.lower()
-        if self.rapidapi_key and "rapidapi.com" in host:
+        host = (urlparse(endpoint).hostname or "").lower()
+        if self.rapidapi_key and _is_rapidapi_host(host):
             headers["x-rapidapi-host"] = host or self.DEFAULT_RAPIDAPI_HOST
             headers["x-rapidapi-key"] = self.rapidapi_key
         return headers

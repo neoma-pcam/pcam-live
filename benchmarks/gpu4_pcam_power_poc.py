@@ -17,6 +17,14 @@ import threading
 import time
 from datetime import datetime, timezone
 import requests
+from typing import Optional
+from urllib.parse import urlparse
+
+
+def _is_rapidapi_host(hostname: Optional[str]) -> bool:
+    """True only for rapidapi.com itself or a subdomain of it (exact hostname check)."""
+    host = (hostname or "").lower().rstrip(".")
+    return host == "rapidapi.com" or host.endswith(".rapidapi.com")
 
 
 PTX_NONLINEAR_KERNEL = b"""
@@ -248,7 +256,7 @@ def main():
 
     rapidapi_key = os.getenv("PCAM_RAPIDAPI_KEY", "")
     headers = {"Content-Type": "application/json"}
-    if "rapidapi.com" in args.endpoint:
+    if _is_rapidapi_host(urlparse(args.endpoint).hostname):
         headers["x-rapidapi-host"] = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
         headers["x-rapidapi-key"] = rapidapi_key or "YOUR_RAPIDAPI_KEY"
 

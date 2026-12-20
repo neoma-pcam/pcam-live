@@ -8,6 +8,12 @@ import requests
 import dimod
 
 
+def _is_rapidapi_host(hostname: Optional[str]) -> bool:
+    """True only for rapidapi.com itself or a subdomain of it (exact hostname check)."""
+    host = (hostname or "").lower().rstrip(".")
+    return host == "rapidapi.com" or host.endswith(".rapidapi.com")
+
+
 class PCAMSampler(dimod.Sampler):
     """
     Standard dimod.Sampler interface connected directly to the
@@ -75,8 +81,8 @@ class PCAMSampler(dimod.Sampler):
         }
 
         headers = {"Content-Type": "application/json"}
-        parsed_host = urlparse(self.endpoint).netloc.lower()
-        if self.rapidapi_key and "rapidapi.com" in parsed_host:
+        parsed_host = (urlparse(self.endpoint).hostname or "").lower()
+        if self.rapidapi_key and _is_rapidapi_host(parsed_host):
             headers["x-rapidapi-host"] = parsed_host or self.DEFAULT_RAPIDAPI_HOST
             headers["x-rapidapi-key"] = self.rapidapi_key
 

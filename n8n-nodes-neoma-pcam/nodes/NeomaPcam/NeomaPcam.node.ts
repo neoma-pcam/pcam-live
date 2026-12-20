@@ -316,7 +316,13 @@ export class NeomaPcam implements INodeType {
 
 		const rawBaseUrl = String(credentials.baseUrl || 'https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com').replace(/\/+$/, '');
 		const apiKey = String(credentials.rapidApiKey || '').trim();
-		const isRapidApi = rawBaseUrl.toLowerCase().includes('rapidapi.com');
+		let baseHost = '';
+		try {
+			baseHost = new URL(rawBaseUrl).hostname.toLowerCase().replace(/\.$/, '');
+		} catch {
+			baseHost = '';
+		}
+		const isRapidApi = baseHost === 'rapidapi.com' || baseHost.endsWith('.rapidapi.com');
 
 		for (let i = 0; i < items.length; i++) {
 			try {

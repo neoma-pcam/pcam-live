@@ -217,9 +217,11 @@ const httpServer = http.createServer(async (req, res) => {
             await transport.handleRequest(req, res, parsedBody);
         }
         catch (err) {
+            // Details (including any stack trace) stay in the server log only.
+            console.error("MCP request failed:", err);
             if (!res.headersSent) {
                 res.writeHead(500, { "Content-Type": "application/json" });
-                res.end(JSON.stringify({ error: String(err) }));
+                res.end(JSON.stringify({ jsonrpc: "2.0", error: { code: -32603, message: "Internal server error" }, id: null }));
             }
         }
         return;
