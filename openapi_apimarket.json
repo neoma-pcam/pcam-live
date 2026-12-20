@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "NEOMA P-CAM v7.0.0 — 17-Domain Analog HIL Cluster API (3 active nodes)",
+    "title": "NEOMA P-CAM v7.0.0 — 17-Domain Analog HIL API",
     "version": "7.0.0",
-    "description": "NEOMA P-CAM v7.0.0 — Analog HIL Cluster with 3 active nodes (HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster_alive_mask 0x13) on a 5-slot node bus (responses keep the gateway's fixed architecture label \"5-Node Parallel Analog HIL Cluster\"). Every request applies bounded physical excitation (0.165V-2.805V), samples a 16-bit analog measurement with over-voltage cutoff, reports the genuine on-chip cycle-counter measured_us (zero latency clamping) separately from uart_rtt_ms, anchors its physical kernel on resonance / wave-settling dynamics (effective_resonant_freq_hz, freq_shift_hz, resonance_q_index) with coupled C / R state variables (zeta = 1/(2Q); RESONANT_UNDERDAMPED / CRITICALLY_DAMPED_EQUILIBRIUM / CAPACITIVE_OVERDAMPED), returns HTTP 503 with status_code 6 when the wave-coupling plausibility gate fails, seals every response with gateway-level HMAC integrity seals, and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever hardware is offline or incomplete. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json).\n\n### Third-party seal verification\nEvery domain and Ising response carries `seal_payload`, `seal_seq`, `seal_unix_ns`, `ed25519_signature` and `signing_public_key_ed25519` (also in `GET /v1/telemetry`). Verify the Ed25519 signature over the UTF-8 bytes of `seal_payload` with that public key, recompute `hardware_seal_id` = SHA-256(`seal_payload`), and recompute the resonance metrics from the published `measured_us`, `entropy_ent` and `adc_raw_16bit` (zeta to 6 decimals). `gw_hmac_seal` (deprecated alias `puf_dynamic_seal`) is a gateway HMAC that only the operator can verify. Resonance metrics (Q, f_eff, C, R, dielectric_charge_uv) are gateway model metrics, not direct frequency/capacitance/resistance measurements. Track mapping: `/v1/pharma/predict` (and alias) always returns `track: PHYSICAL_INDUSTRIAL`; only `/v1/bio/*` routes return `BIO_LIFE_SCIENCE` (with `regulatory_scope` and `phi_retention`)."
+    "description": "NEOMA P-CAM v7.0.0 — Analog HIL Cluster (response examples are real responses captured on 2026-12-14, shown unedited). Every request applies bounded physical excitation (0.165V-2.805V), samples a 16-bit analog measurement with over-voltage cutoff, reports the genuine on-chip cycle-counter measured_us (zero latency clamping) separately from uart_rtt_ms, anchors its physical kernel on resonance / wave-settling dynamics (effective_resonant_freq_hz, freq_shift_hz, resonance_q_index) with coupled C / R state variables (zeta = 1/(2Q); RESONANT_UNDERDAMPED / CRITICALLY_DAMPED_EQUILIBRIUM / CAPACITIVE_OVERDAMPED), returns HTTP 503 with status_code 6 when the wave-coupling plausibility gate fails, seals every response with gateway-level HMAC integrity seals, and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever hardware is offline or incomplete. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json).\n\n### Third-party seal verification\nEvery domain and Ising response carries `seal_payload`, `seal_seq`, `seal_unix_ns`, `ed25519_signature` and `signing_public_key_ed25519` (also in `GET /v1/telemetry`). Verify the Ed25519 signature over the UTF-8 bytes of `seal_payload` with that public key, recompute `hardware_seal_id` = SHA-256(`seal_payload`), and recompute the resonance metrics from the published `measured_us`, `entropy_ent` and `adc_raw_16bit` (zeta to 6 decimals). `gw_hmac_seal` (deprecated alias `puf_dynamic_seal`) is a gateway HMAC that only the operator can verify. Resonance metrics (Q, f_eff, C, R, dielectric_charge_uv) are gateway model metrics, not direct frequency/capacitance/resistance measurements. Track mapping: `/v1/pharma/predict` (and alias) always returns `track: PHYSICAL_INDUSTRIAL`; only `/v1/bio/*` routes return `BIO_LIFE_SCIENCE` (with `regulatory_scope` and `phi_retention`)."
   },
   "paths": {
     "/v1/battery/predict": {
@@ -91,7 +91,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 6.60us measured silicon reflex -> Brain: Battery-Energetics equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -278,7 +278,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 7.40us measured silicon reflex -> Brain: Precision-Chemistry equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -505,7 +505,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 6.20us measured silicon reflex -> Brain: AI-Governance-Compliance equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -799,7 +799,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 23.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -999,7 +999,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 12.90us measured silicon reflex -> Brain: Mobility-Dynamics equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -1186,7 +1186,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 10.20us measured silicon reflex -> Brain: Pharma-Bioreactor equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -1373,7 +1373,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 9.80us measured silicon reflex -> Brain: Quant-Microstructure equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -1560,7 +1560,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 13.30us measured silicon reflex -> Brain: Robotic-Compliance equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -1792,7 +1792,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 6.20us measured silicon reflex -> Brain: Physical-Trust-Security equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -1991,7 +1991,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 7.90us measured silicon reflex -> Brain: Universal-Equilibrium equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   },
@@ -2181,7 +2181,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 18.40us measured silicon reflex -> Brain: Datacenter-Thermal equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
@@ -2375,7 +2375,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 18.40us measured silicon reflex -> Brain: Grid-Stability equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
@@ -2918,7 +2918,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 7.10us measured silicon reflex -> Brain: Actuator-Health-Diagnostics equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
@@ -3167,7 +3167,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 28.20us measured silicon reflex -> Brain: Actuator-3Yr-Lifecycle equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
@@ -3385,7 +3385,7 @@
                     },
                     "cognitive_synthesis": {
                       "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon cluster (3 active nodes: HIL_NODE_1, HIL_NODE_2, HIL_NODE_5; cluster mask, measured_us; the log line keeps the gateway's fixed '5-Node P-CAM HIL' label); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
+                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
                       "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 23.80us measured silicon reflex -> Brain: Actuator-Stress-Matrix equilibrium state handed to embodied LM (Zero-PRNG)"
                     }
                   }
@@ -3654,7 +3654,7 @@
           "last_ok_mask": {
             "type": "string",
             "pattern": "^0x[0-9a-fA-F]{2}$",
-            "description": "Hex bitmask of nodes that answered the last cluster ping (same form as ok_mask), e.g. \"0x13\" = HIL_NODE_1, HIL_NODE_2, HIL_NODE_5 (current 3-node deployment; HIL_NODE_3/4 slots inactive). \"0x1f\" would mean all five slots.",
+            "description": "Hex bitmask of nodes that answered the last cluster ping (same form as ok_mask; bit0..3 = HIL_NODE_1..4, bit4 = HIL_NODE_5).",
             "example": "0x13"
           },
           "last_mean_v_out_v": {
@@ -3870,7 +3870,7 @@
       },
       "Diagnosis": {
         "type": "object",
-        "description": "Derived, unsealed rule-based reading of the measured fields of this same response (gateway rules, no language model). Never alters measured or sealed fields; absent on HTTP 503. Baseline healthy cluster: 0x13. Settling and signal codes apply to routed domain calls; Ising results carry cluster codes only.",
+        "description": "Derived, unsealed rule-based reading of the measured fields of this same response (gateway rules, no language model). Never alters measured or sealed fields; absent on HTTP 503. The healthy baseline mask is reported in codes[].observed.baseline_mask. Settling and signal codes apply to routed domain calls; Ising results carry cluster codes only.",
         "required": [
           "version",
           "derived",

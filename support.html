@@ -19,7 +19,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid 
 <h2>1. How to get help</h2>
 <table>
 <tr><th>Channel</th><th>Use it for</th></tr>
-<tr><td>E-mail <a href="mailto:support@neoma-pcam.com">support@neoma-pcam.com</a></td><td>All support requests, key replacement, billing questions. Include your marketplace (AWS, Azure or Google Cloud), the customer reference shown on your subscription page, the time (UTC) and, if possible, the response body.</td></tr>
+<tr><td>E-mail <a href="mailto:contact@neoma-pcam.com">contact@neoma-pcam.com</a></td><td>All support requests, key replacement, billing questions. Include your marketplace (AWS, Azure or Google Cloud), the customer reference shown on your subscription page, the time (UTC) and, if possible, the response body.</td></tr>
 <tr><td><a href="https://github.com/neoma-pcam/pcam-live/issues">GitHub issues</a></td><td>Public questions about the API, SDKs and examples. Never post an API key.</td></tr>
 <tr><td>E-mail <a href="mailto:contact@neoma-pcam.com">contact@neoma-pcam.com</a></td><td>Contracts, private offers, security reports (see <a href="https://github.com/neoma-pcam/pcam-live/blob/main/SECURITY.md">SECURITY.md</a>).</td></tr>
 </table>
@@ -36,7 +36,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid 
 <h2>3. Service-level objective</h2>
 <ul>
 <li><strong>Availability objective:</strong> 99.0% of minutes per calendar month in which <code>GET /health</code> reports <code>"status": "ok"</code>, excluding announced maintenance. This is an objective, not a guarantee; no service credits apply unless a signed contract or private offer includes them.</li>
-<li><strong>Architecture:</strong> one site, three active analog hardware nodes behind a gateway. When a node fails, traffic moves to the remaining nodes; when no node can measure, calls return HTTP 503 and are not billed.</li>
+<li><strong>Architecture:</strong> one site, analog hardware behind a gateway, without hardware redundancy at present. When the hardware cannot measure, calls return HTTP 503 and are not billed.</li>
 <li><strong>Typical performance</strong> (live run of 168 calls, 14 Dec 2026): round trip from the public internet median 152 ms (p95 164 ms); on-chip settling time <code>measured_us</code> median 538 µs, up to the 2,000 µs window. Ising calls take about 10 ms of hardware time.</li>
 <li><strong>Rate limit:</strong> 30 requests per second per client address (HTTP 429 above that). Higher limits by private offer.</li>
 </ul>
@@ -46,7 +46,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid 
 
 <h2>5. Status and self-checks</h2>
 <ul>
-<li>Health: <a href="https://api.neoma-pcam.com/health">https://api.neoma-pcam.com/health</a> (<code>last_ok_mask 0x13</code> = all active nodes healthy).</li>
+<li>Health: <a href="https://api.neoma-pcam.com/health">https://api.neoma-pcam.com/health</a> (<code>"status": "ok"</code> = hardware connected).</li>
 <li>Live hardware telemetry (no key needed): <a href="https://api.neoma-pcam.com/v1/telemetry">https://api.neoma-pcam.com/v1/telemetry</a></li>
 <li>API reference: <a href="https://api.neoma-pcam.com/docs">https://api.neoma-pcam.com/docs</a> · MCP: <code>https://api.neoma-pcam.com/mcp</code></li>
 </ul>

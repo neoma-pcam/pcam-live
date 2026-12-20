@@ -1,6 +1,6 @@
-# NEOMA P-CAM: Analog HIL Cluster (3 Active Nodes) & Ising MCP Server (v7.0.0)
+# NEOMA P-CAM: Analog HIL Gateway & Ising MCP Server (v7.0.0)
 
-> Hardware-in-the-Loop (HIL) analog silicon cluster with 3 active nodes (`HIL_NODE_1`, `HIL_NODE_2`, `HIL_NODE_5`; `cluster_alive_mask 0x13`) on a 5-slot node bus behind a deterministic hardware router exposed via Model Context Protocol (MCP) over `Streamable HTTP`. Every API call applies bounded physical excitation (`0.165 V – 2.805 V`, over-voltage cutoff), samples the equilibrium voltage and fluctuation entropy with a 16-bit analog measurement, and reports the genuine on-chip cycle-counter settling time (`measured_us`) separately from link round-trip time (`uart_rtt_ms`). Strictly Fail-Closed (`HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`) when hardware measurement is unavailable. Every successful `/v1/*` POST response (and every successful MCP tool result) carries `cognitive_synthesis`, a one-line Brain-Spine log of the measured state, and `diagnosis`, a derived and unsealed rule-based reading of the same measured fields (state, codes, summary, next steps).
+> Hardware-in-the-Loop (HIL) analog silicon hardware exposed via Model Context Protocol (MCP) over `Streamable HTTP`. Every API call applies bounded physical excitation (`0.165 V – 2.805 V`, over-voltage cutoff), samples the equilibrium voltage and fluctuation entropy with a 16-bit analog measurement, and reports the genuine on-chip cycle-counter settling time (`measured_us`) separately from link round-trip time (`uart_rtt_ms`). Strictly Fail-Closed (`HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`) when hardware measurement is unavailable. Every successful `/v1/*` POST response (and every successful MCP tool result) carries `cognitive_synthesis`, a one-line Brain-Spine log of the measured state, and `diagnosis`, a derived and unsealed rule-based reading of the same measured fields (state, codes, summary, next steps).
 
 ## Hosted Cloud MCP Connection (Zero-Install)
 - **MCP Endpoint (`Streamable HTTP`):** `https://api.neoma-pcam.com/mcp`
@@ -24,17 +24,16 @@
 }
 ```
 
-## Hardware Architecture (Analog HIL Cluster, 3 Active Nodes)
+## Hardware Architecture
 - **Enclave Gateway:** REST, MCP and Swagger front end with authentication, rate limiting and fail-closed handling.
-- **Deterministic Hardware Router:** 1:1 round-robin routing over the alive nodes (`cluster_alive_mask`), with failover that drops a failed node.
-- **3 Active Analog HIL Nodes (5-slot bus):** `HIL_NODE_1` (`ok_mask` bit `0x01`), `HIL_NODE_2` (`0x02`), `HIL_NODE_5` (`0x10`); `HIL_NODE_3`/`HIL_NODE_4` are inactive, so a healthy cluster reports `cluster_alive_mask 0x13`. Each active node performs bounded excitation and a 16-bit analog equilibrium measurement. Fixed response labels (`architecture` "5-Node Parallel Analog HIL Cluster", `status` "hardware_measured_5node_hil") name the 5-slot bus, not the active-node count.
-- **Honest Timing Boundary:** reports the genuine on-chip settling time (`measured_us`, zero floor clamping) separately from link round-trip latency (`uart_rtt_ms`). Routed domain calls use a 2,000 µs settling window: settled readings are typically ~20 µs – 800 µs; a reading at ~2,000 µs means the node did not settle within the window (reported as `SETTLE_WINDOW_CAP` in `diagnosis`).
+- **Analog HIL Hardware:** bounded excitation and a 16-bit analog equilibrium measurement per request. The `status` value "hardware_measured_5node_hil" is a fixed identifier kept for client compatibility.
+- **Honest Timing Boundary:** reports the genuine on-chip settling time (`measured_us`, zero floor clamping) separately from link round-trip latency (`uart_rtt_ms`). Routed domain calls use a 2,000 µs settling window: settled readings are typically ~20 µs – 800 µs; a reading at ~2,000 µs means the hardware did not settle within the window (reported as `SETTLE_WINDOW_CAP` in `diagnosis`).
 - **Standard Control-Engineering Damping Regime:** `zeta < 1.0` = `"Underdamped"`, `|zeta - 1.0| < 1e-4` = `"Critically Damped"`, `zeta > 1.0` = `"Overdamped"`.
-- **Fail-Closed Guarantee:** returns `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE` when the HIL link is offline or no node returns a valid, integrity-checked reading.
+- **Fail-Closed Guarantee:** returns `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE` when the HIL link is offline or the hardware returns no valid, integrity-checked reading.
 
 ## Exposed MCP Tools
-1. `solve_nonlinear_equilibrium`: applies bounded physical excitation on the cluster (routed 1:1 over the 3 active nodes) and returns measured voltages, physical fluctuation entropy, `measured_us`, `uart_rtt_ms`, `zeta`, `damping_regime`, and `SEAL-PoPW` hardware receipts.
-2. `solve_ising_optimization`: partitions up to 64 Ising spins across the 3 active nodes (parallel TDM sweep; of 64 spins `HIL_NODE_5` measures 38 — its own 12 plus the 26 of the inactive `HIL_NODE_3`/`HIL_NODE_4` slots — and `HIL_NODE_1` / `HIL_NODE_2` 13 each) using measured equilibrium voltages against the hardware-measured `V_base` (zero PRNG, zero CPU annealing).
+1. `solve_nonlinear_equilibrium`: applies bounded physical excitation on the analog hardware and returns measured voltages, physical fluctuation entropy, `measured_us`, `uart_rtt_ms`, `zeta`, `damping_regime`, and `SEAL-PoPW` hardware receipts.
+2. `solve_ising_optimization`: measures up to 64 Ising spins in a time-division multiplexed analog sweep using measured equilibrium voltages against the hardware-measured `V_base` (zero PRNG, zero CPU annealing).
 
 ## Measurement Diagnosis (`diagnosis`, derived, unsealed)
 Every successful measurement response contains a `diagnosis` object computed by fixed gateway rules from the measured fields of that same response. It never changes measured or sealed fields, and HTTP 503 responses never contain it.
@@ -51,9 +50,9 @@ Every successful measurement response contains a `diagnosis` object computed by 
 
 | Code | Condition (from measured fields) | Severity |
 | :--- | :--- | :--- |
-| `CLUSTER_HEALTHY` | `cluster_alive_mask` (Ising: `ok_mask`) contains the baseline `0x13` | ok |
-| `CLUSTER_DEGRADED` | a baseline node bit is missing → `state` DEGRADED | warn |
-| `FAILOVER_USED` | `failover_skipped_nodes` contains a baseline node | warn |
+| `CLUSTER_HEALTHY` | `cluster_alive_mask` (Ising: `ok_mask`) contains the gateway's baseline mask (`baseline_mask` in `codes[].observed`) | ok |
+| `CLUSTER_DEGRADED` | a baseline bit is missing → `state` DEGRADED | warn |
+| `FAILOVER_USED` | `failover_skipped_nodes` is not empty | warn |
 | `SETTLED_FAST` | `measured_us` < 500 | ok |
 | `SETTLED_SLOW` | 500 ≤ `measured_us` < 1960 | notice |
 | `SETTLE_WINDOW_CAP` | `measured_us` ≥ 1960 (≥ 98 % of the 2,000 µs window) | warn |
@@ -72,6 +71,6 @@ Use only values present in the result; never estimate or invent measurements.
 2. **Plain explanation:** `diagnosis.summary` restated for an operator without physics background.
 3. **Next step:** only the actions in `diagnosis.next_steps`; for `adjust_parameter`, give the current value and the allowed range.
 
-Measured fields are sealed hardware facts; `diagnosis` is derived and unsealed. `cluster_alive_mask 0x13` is the normal state. On `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`, report that no measurement was taken and give no values.
+Measured fields are sealed hardware facts; `diagnosis` is derived and unsealed. Read the health state from `diagnosis.state`. On `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`, report that no measurement was taken and give no values.
 
 The MCP server exposes the same guidance: `initialize` returns `instructions`, and the prompt `pcam_diagnose` (arguments `result` = the result JSON, optional `language`) returns the three-part prompt for one result.
