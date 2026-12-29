@@ -1,13 +1,8 @@
 {
   "pcam-equilibrium-solve": {
-    "eventTitle": "P-CAM 10-Domain Physical Equilibrium Solve",
-    "eventDescription": "Sub-millisecond typical (median ~0.54 ms) analog silicon equilibrium solve across 10 domains with SEAL-PoPW cryptographic receipt.",
+    "eventTitle": "P-CAM 9-Domain Physical Equilibrium Solve",
+    "eventDescription": "Sub-millisecond typical (median ~0.54 ms) analog silicon equilibrium solve across 9 domains with SEAL-PoPW cryptographic receipt.",
     "eventPriceUsd": 0.02
-  },
-  "pcam-ising-solve": {
-    "eventTitle": "P-CAM 64-Spin Ising Optimization Solve",
-    "eventDescription": "Room-temperature 64-spin Ising Hamiltonian ground-state convergence via silicon substrate relaxation.",
-    "eventPriceUsd": 0.05
   },
   "pcam-trust-gate-evaluate": {
     "eventTitle": "P-CAM Wave Fingerprint Physical Trust Gate",

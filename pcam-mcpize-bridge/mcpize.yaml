@@ -2,7 +2,7 @@ version: 1
 name: neoma-pcam-solver
 runtime: typescript
 entry: src/index.ts
-description: Deterministic room-temperature analog silicon 64-spin Ising Hamiltonian solver, 10-domain physical equilibrium, physical trust security, and zero-PRNG AI governance co-processor.
+description: Field-sensing based sub-millisecond physical equilibrium diagnosis/control co-processor with 9-domain physical equilibrium, physical trust security, and zero-PRNG AI governance co-processor.
 build:
   install: npm install
   build: npm run build

@@ -10,7 +10,7 @@ class NeomaPcam {
         group: ['transform'],
         version: 1,
         subtitle: '={{$parameter["operation"]}}',
-        description: 'Sub-millisecond Physical AI diagnosis, 10-domain industrial risk damping, physical trust gate, and 64-spin Ising optimization',
+        description: 'Field-sensing based sub-millisecond physical equilibrium diagnosis/control, 9-domain industrial risk damping, physical trust gate, and AI governance audit',
         defaults: {
             name: 'NEOMA P-CAM',
         },
@@ -34,12 +34,6 @@ class NeomaPcam {
                         value: 'solveEquilibrium',
                         description: 'Diagnose stability (zeta), compute damping control gain, and emit SEAL-PoPW receipt',
                         action: 'Diagnose physical equilibrium and risk damping',
-                    },
-                    {
-                        name: '64-Spin Combinatorial Optimization',
-                        value: 'solveIsing',
-                        description: 'Solve scheduling, routing, or portfolio allocation via 64-spin physical Ising solver',
-                        action: 'Solve 64-spin Ising optimization problem',
                     },
                     {
                         name: 'Physical Trust & Security Gate',
@@ -157,43 +151,6 @@ class NeomaPcam {
                 },
                 default: 1.1,
                 description: 'Current utilization, remaining inventory ratio, or material strain (0.1 - 2.0)',
-            },
-            {
-                displayName: 'Number of Variables / Spins (1-64)',
-                name: 'numSpins',
-                type: 'number',
-                typeOptions: { minValue: 1, maxValue: 64 },
-                displayOptions: {
-                    show: {
-                        operation: ['solveIsing'],
-                    },
-                },
-                default: 4,
-                description: 'Number of binary decision variables (up to 64 coupled nodes)',
-            },
-            {
-                displayName: 'Node Bias Weights (JSON Array)',
-                name: 'fieldsJson',
-                type: 'string',
-                displayOptions: {
-                    show: {
-                        operation: ['solveIsing'],
-                    },
-                },
-                default: '[-0.5, 0.5, -0.3, 0.4]',
-                description: 'JSON array of individual node priorities h_i (e.g., [-0.5, 0.5, -0.3, 0.4])',
-            },
-            {
-                displayName: 'Pairwise Couplings (JSON Array of [i, j, weight])',
-                name: 'couplingsJson',
-                type: 'string',
-                displayOptions: {
-                    show: {
-                        operation: ['solveIsing'],
-                    },
-                },
-                default: '[[0, 1, -1.0], [1, 2, 0.8], [2, 3, -0.6]]',
-                description: 'JSON array of pairwise interactions [node_i, node_j, coupling_weight]',
             },
             {
                 displayName: 'Session ID',
@@ -329,17 +286,6 @@ class NeomaPcam {
                         gradient_velocity: Number(this.getNodeParameter('gradientVelocity', i)),
                         gradient_acceleration: Number(this.getNodeParameter('gradientAcceleration', i)),
                         active_strain: Number(this.getNodeParameter('activeStrain', i)),
-                    };
-                }
-                else if (operation === 'solveIsing') {
-                    endpointPath = '/v1/ising/solve';
-                    const numSpins = Number(this.getNodeParameter('numSpins', i));
-                    const fieldsRaw = String(this.getNodeParameter('fieldsJson', i));
-                    const couplingsRaw = String(this.getNodeParameter('couplingsJson', i));
-                    payload = {
-                        num_spins: numSpins,
-                        fields: JSON.parse(fieldsRaw),
-                        couplings: JSON.parse(couplingsRaw),
                     };
                 }
                 else if (operation === 'trustGate') {

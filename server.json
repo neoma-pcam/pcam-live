@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.neoma-pcam/neoma-pcam-mcp",
-  "title": "NEOMA P-CAM Analog HIL & Ising MCP Server",
-  "description": "Live analog hardware-in-the-loop measurements and a 64-spin Ising solver on live analog hardware.",
+  "title": "NEOMA P-CAM Physical AI MCP Server",
+  "description": "Live analog hardware-in-the-loop sub-millisecond physical equilibrium measurement and diagnosis.",
   "websiteUrl": "https://neoma-pcam.github.io/pcam-live/",
   "icons": [
     {

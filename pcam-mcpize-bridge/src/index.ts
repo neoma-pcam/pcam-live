@@ -20,7 +20,6 @@ const DOMAIN_ENDPOINTS: Record<string, string> = {
   chemistry: "/v1/chemistry/predict",
   security: "/v1/security/trust-gate",
   governance: "/v1/governance/audit-gate",
-  ising: "/v1/ising/solve",
 };
 
 async function forwardRest(path: string, payload?: Record<string, unknown>): Promise<string> {
@@ -57,19 +56,19 @@ function createServer(): McpServer {
     version: "1.0.0"
   });
 
-  // --- Official 5 Standard MCP Tools across 10 Domains ---
+  // --- Official 4 Standard MCP Tools across 9 Domains ---
 
   server.tool(
     "solve_nonlinear_equilibrium",
-    "10 Official Domains: Solve stiff non-linear physical equilibrium across 10 domains with a gateway-level HMAC integrity seal.",
+    "9 Official Domains: Solve stiff non-linear physical equilibrium across 9 domains with a gateway-level HMAC integrity seal.",
     {
       flux_potential_v: z.number().describe("Driving field potential or disturbance magnitude (e.g. 0.55)"),
       gradient_velocity: z.number().describe("First-order state rate of change (e.g. 520.0)"),
       gradient_acceleration: z.number().describe("Second-order inertial/shock term (e.g. 16000.0)"),
       active_strain: z.number().describe("Normalized structural/system strain (e.g. 1.55)"),
       domain: z.enum([
-        "universal", "quant", "battery", "pharma", "robotics", "mobility", "chemistry", "security", "governance", "ising"
-      ]).default("universal").describe("Target physical domain out of 10 official domains")
+        "universal", "quant", "battery", "pharma", "robotics", "mobility", "chemistry", "security", "governance"
+      ]).default("universal").describe("Target physical domain out of 9 official domains")
     },
     async ({ flux_potential_v, gradient_velocity, gradient_acceleration, active_strain, domain }) => {
       const ep = DOMAIN_ENDPOINTS[domain] || "/v1/solve-universal-equilibrium";
@@ -83,32 +82,6 @@ function createServer(): McpServer {
             active_strain
           })
         }]
-      };
-    }
-  );
-
-  server.tool(
-    "solve_ising_optimization",
-    "Domain 8 (/v1/ising/solve): Native 64-spin Ising Hamiltonian ground-state solver on analog silicon.",
-    {
-      fields: z.array(z.number()).describe("Local magnetic field biases h_i (up to 64 spins)"),
-      couplings: z.array(z.any()).optional().describe("Pairwise couplings as [[i, j, J_ij], ...] or edge list"),
-      num_spins: z.number().int().min(1).max(64).optional().describe("Active spin count (1 to 64)"),
-      initial_spins: z.array(z.number()).optional().describe("Initial spin configuration (+1/-1)")
-    },
-    async ({ fields, couplings, num_spins, initial_spins }) => {
-      const payload: Record<string, unknown> = {
-        fields: fields.slice(0, 64),
-        couplings: couplings || []
-      };
-      if (num_spins !== undefined) {
-        payload.num_spins = Math.min(Math.max(num_spins, 1), 64);
-      }
-      if (initial_spins !== undefined) {
-        payload.initial_spins = initial_spins.slice(0, 64);
-      }
-      return {
-        content: [{ type: "text", text: await forwardRest("/v1/ising/solve", payload) }]
       };
     }
   );
@@ -135,19 +108,6 @@ function createServer(): McpServer {
   );
 
   // --- Domain-Specific & Legacy Compatibility Tools ---
-
-  server.tool(
-    "solve_ising_64spin",
-    "Solve a 64-spin Ising Hamiltonian ground-state optimization problem on room-temperature P-CAM silicon.",
-    {
-      num_spins: z.number().int().min(1).max(64).describe("Number of spins (1 to 64)"),
-      fields: z.array(z.number()).describe("Local magnetic field biases h_i"),
-      couplings: z.array(z.array(z.number())).describe("Pairwise couplings as [[i, j, J_ij], ...]")
-    },
-    async ({ num_spins, fields, couplings }) => ({
-      content: [{ type: "text", text: await forwardRest("/v1/ising/solve", { num_spins, fields, couplings }) }]
-    })
-  );
 
   server.tool(
     "solve_universal_equilibrium",
@@ -252,7 +212,7 @@ function createServer(): McpServer {
 
   server.tool(
     "pcam_physical_trust_gate",
-    "Domain 9 (/v1/security/trust-gate): Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Patent Pending). Evaluates zero-point drift and biometrics/spatial context to ALLOW, SAFE_MODE, or REVOKE_AND_BLOCK execution.",
+    "Domain 8 (/v1/security/trust-gate): Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Patent Pending). Evaluates zero-point drift and biometrics/spatial context to ALLOW, SAFE_MODE, or REVOKE_AND_BLOCK execution.",
     {
       session_id: z.string().optional().describe("Session identifier"),
       action_type: z.string().optional().describe("Target action (crypto_key_use, payment_auth, robotic_command)"),
@@ -267,7 +227,7 @@ function createServer(): McpServer {
 
   server.tool(
     "pcam_ai_governance_audit",
-    "Domain 10 (/v1/governance/audit-gate): Hardware-anchored zero-PRNG AI governance and EU AI Act regulatory compliance audit gate. Computes physical risk index, zero-PRNG damping stability, and outputs COMPLIANT_EXECUTE, REQUIRE_HUMAN_OVERSIGHT, or HARD_HALT_QUARANTINE.",
+    "Domain 9 (/v1/governance/audit-gate): Hardware-anchored zero-PRNG AI governance and EU AI Act regulatory compliance audit gate. Computes physical risk index, zero-PRNG damping stability, and outputs COMPLIANT_EXECUTE, REQUIRE_HUMAN_OVERSIGHT, or HARD_HALT_QUARANTINE.",
     {
       agent_id: z.string().optional().describe("Autonomous agent identifier"),
       model_id: z.string().optional().describe("AI model identifier"),

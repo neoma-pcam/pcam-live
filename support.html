@@ -37,7 +37,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid 
 <ul>
 <li><strong>Availability objective:</strong> 99.0% of minutes per calendar month in which <code>GET /health</code> reports <code>"status": "ok"</code>, excluding announced maintenance. This is an objective, not a guarantee; no service credits apply unless a signed contract or private offer includes them.</li>
 <li><strong>Architecture:</strong> one site, analog hardware behind a gateway, without hardware redundancy at present. When the hardware cannot measure, calls return HTTP 503 and are not billed.</li>
-<li><strong>Typical performance</strong> (live run of 168 calls, 14 Dec 2026): round trip from the public internet median 152 ms (p95 164 ms); on-chip settling time <code>measured_us</code> median 538 µs, up to the 2,000 µs window. Ising calls take about 10 ms of hardware time.</li>
+<li><strong>Typical performance</strong> (live run of 168 calls, 14 Dec 2026): round trip from the public internet median 152 ms (p95 164 ms); on-chip settling time <code>measured_us</code> median 538 µs, up to the 2,000 µs window.</li>
 <li><strong>Rate limit:</strong> 30 requests per second per client address (HTTP 429 above that). Higher limits by private offer.</li>
 </ul>
 

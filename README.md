@@ -4,11 +4,11 @@
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/neoma-pcam/pcam-live)
 [![neoma-pcam/pcam-live MCP server](https://glama.ai/mcp/servers/neoma-pcam/pcam-live/badges/score.svg)](https://glama.ai/mcp/servers/neoma-pcam/pcam-live)
 [![AWS Marketplace — Public](https://img.shields.io/badge/AWS_Marketplace-Public-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/marketplace/pp?sku=1jf9a5uzkidll54e6e0650xaf)
-[![NEOMA P-CAM Physical AI & Ising MCP on mcprush](https://mcprush.com/badge/neoma-p-cam-physical-ai-ising-mcp/score.svg)](https://mcprush.com/to/neoma-p-cam-physical-ai-ising-mcp?ref=badge)
-[![Live Console (Physical 17D)](https://img.shields.io/badge/Live_Console_(Physical_17D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
-[![Bio-Life Science (23D)](https://img.shields.io/badge/Bio--Life_Science_(23D_·_40_Total)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
-[![Physical Swagger Docs](https://img.shields.io/badge/Physical_Swagger_(17D)-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
-[![Bio Swagger Docs](https://img.shields.io/badge/Bio_Swagger_(23D)-8b5cf6?style=for-the-badge)](https://bio.neoma-pcam.com/bio/docs)
+[![NEOMA P-CAM Physical AI MCP on mcprush](https://mcprush.com/badge/neoma-p-cam-physical-ai-ising-mcp/score.svg)](https://mcprush.com/to/neoma-p-cam-physical-ai-ising-mcp?ref=badge)
+[![Live Console (Physical 16D)](https://img.shields.io/badge/Live_Console_(Physical_16D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
+[![Bio-Life Science (22D)](https://img.shields.io/badge/Bio--Life_Science_(22D_·_38_Total)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
+[![Physical Swagger Docs](https://img.shields.io/badge/Physical_Swagger_(16D)-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
+[![Bio Swagger Docs](https://img.shields.io/badge/Bio_Swagger_(22D)-8b5cf6?style=for-the-badge)](https://bio.neoma-pcam.com/bio/docs)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_DOI-475569?style=for-the-badge)](https://doi.org/10.5281/zenodo.23644655)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
@@ -25,19 +25,19 @@
 | Resource | Address |
 | :--- | :--- |
 | **AWS Marketplace (Public)** | [NEOMA P-CAM on AWS Marketplace](https://aws.amazon.com/marketplace/pp?sku=1jf9a5uzkidll54e6e0650xaf) · Product ID `prod-3co2hw6gj4e6c` · [how to subscribe](#subscribe-via-aws-marketplace) |
-| **Physical API (Track A, 17 domains + 5 alias routes)** | `https://api.neoma-pcam.com` |
-| **Bio API (Track B, 23 domains)** | `https://bio.neoma-pcam.com` |
+| **Physical API (Track A, 16 domains + 5 alias routes)** | `https://api.neoma-pcam.com` |
+| **Bio API (Track B, 22 domains)** | `https://bio.neoma-pcam.com` |
 | **Swagger UI** | [api.neoma-pcam.com/docs](https://api.neoma-pcam.com/docs) · [bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs) |
 | **OpenAPI specs** | [`openapi.json`](openapi.json) (served at `/openapi.json`) · [`openapi-bio.json`](openapi-bio.json) (served at `/bio/openapi.json`) |
 | **Live hardware telemetry (public, no key)** | `GET https://api.neoma-pcam.com/v1/telemetry` |
-| **Domain index** | [§3 API Domains](#3-api-domains-40-live-hil-endpoints) · [NASA B0005 benchmark](#nasa-b0005-live-benchmark-168-discharge-cycles) |
+| **Domain index** | [§3 API Domains](#3-api-domains-38-live-hil-endpoints) · [NASA B0005 benchmark](#nasa-b0005-live-benchmark-168-discharge-cycles) |
 | **Language models (LLM)** | [LLM grounding and MCP](#language-model-llm-grounding) · MCP endpoint `POST https://api.neoma-pcam.com/mcp` |
 
 ### Language-Model (LLM) Grounding
 
 P-CAM is not a language model. It gives LLMs and AI agents a source of **physically measured facts**.
 
-- **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP, tools `solve_nonlinear_equilibrium` and `solve_ising_optimization`) or the REST domain routes. Every answer is a live hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`) bound to a hardware seal, so a model can cite measured values instead of generating them.
+- **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP, tool `solve_nonlinear_equilibrium`) or the REST domain routes. Every answer is a live hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`) bound to a hardware seal, so a model can cite measured values instead of generating them.
 - **Hallucination control:** physical statements are taken from these measured, sealed fields. When the hardware cannot measure, the gateway returns `HTTP 503` instead of a fabricated value, so an agent never receives invented physics. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.
 - **Embodied state:** a client can place the measured fields into the model context as the model's embodied physical state. The encoding is done on the client side; there is no separate REST route for it.
 - **First-pass diagnosis:** every successful measurement also carries `diagnosis` (derived, unsealed): a rule-based `state` (`HEALTHY` / `ATTENTION` / `DEGRADED`), codes with the measured values they were decided from, a one-line `summary` and allowed `next_steps`. A model can answer in three parts (initial diagnosis, plain explanation, next step) from these fields alone. The MCP server returns the same guidance in `initialize.instructions` and the prompt `pcam_diagnose`; code table in [llms.txt](llms.txt).
@@ -81,9 +81,9 @@ Terms: [api.neoma-pcam.com/terms](https://api.neoma-pcam.com/terms) · Privacy: 
 
 ### Live Hardware Status
 
-All 43 POST `/v1/*` routes listed in `openapi.json` and `openapi-bio.json` return `HTTP 200` with live measurements and a `cognitive_synthesis` line, carrying the board UID `450034001751333332343933`; the response examples in the OpenAPI files are real responses captured on 2026-12-14. When no valid hardware measurement can be taken, calls fail closed with `HTTP 503`; current status: [`/health`](https://api.neoma-pcam.com/health).
+All 41 POST `/v1/*` routes listed in `openapi.json` and `openapi-bio.json` return `HTTP 200` with live measurements and a `cognitive_synthesis` line, carrying the board UID `450034001751333332343933`; the response examples in the OpenAPI files are real responses captured on 2026-12-14. When no valid hardware measurement can be taken, calls fail closed with `HTTP 503`; current status: [`/health`](https://api.neoma-pcam.com/health).
 
-Some response identifiers are fixed strings kept for client compatibility and do not describe the deployed hardware: `status` = `"hardware_measured_5node_hil"` (`"hardware_measured_5node_tdm_ising"` for Ising), the `seal_payload` prefix `HIL5-`, and `expected_mask` = `"0x1f"` in `HTTP 503` bodies.
+Some response identifiers are fixed strings kept for client compatibility and do not describe the deployed hardware: `status` = `"hardware_measured_5node_hil"`, the `seal_payload` prefix `HIL5-`, and `expected_mask` = `"0x1f"` in `HTTP 503` bodies.
 
 ### NASA B0005 Live Benchmark (168 Discharge Cycles)
 
@@ -129,8 +129,7 @@ All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005
 | **Equilibrium sensing** | 16-bit single-ended analog measurement (`0..65535`), equilibrium detected at 4 consecutive reads within `<= 1.5 mV` |
 | **Over-voltage protection** | Immediate excitation cutoff when the measured voltage approaches the supply rail |
 | **Hardware settling timer** | On-chip cycle counter, reported verbatim as `measured_us` (single-shot settling median ≈ 0.54 ms; individual readings ≈ 0.01 ms – 2.0 ms, zero minimum clamping); a reading that does not settle ends at the 2,000 µs settling window and is reported as measured |
-| **Link round-trip (`uart_rtt_ms`)** | Reported separately from `measured_us` (single measurements ≈ 5–33 ms depending on the link path; Ising ≈ 52–82 ms) |
-| **64-spin Ising execution** | Time-division multiplexed analog sweep over up to 64 spins (spin state set by measured `V_OUT` vs. the measured baseline, zero PRNG / zero CPU annealing). `measured_us` is the sum of every per-spin settling time: 8 sweeps measured ≈ 6.8 ms on a small spin set and ≈ 45–50 ms at 16 spins (15 Dec 2026) |
+| **Link round-trip (`uart_rtt_ms`)** | Reported separately from `measured_us` (single measurements ≈ 5–33 ms depending on the link path) |
 | **Damping regime classification** | `zeta < 1.0` = `"Underdamped"`, `\|zeta - 1.0\| < 1e-4` = `"Critically Damped"`, `zeta > 1.0` = `"Overdamped"` |
 | **Failure mode** | Strict **Fail-Closed `HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`** when the HIL link is offline or no valid measurement can be taken |
 
@@ -154,8 +153,8 @@ All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005
 * **Auth:** the same key as `Authorization: Bearer <KEY>`, `x-api-key` or `x-neoma-api-key`. Only `tools/call` needs it; `initialize`, `tools/list` and the prompts are public. There is no OAuth, so use a client that can send a static header (Claude API MCP connector, OpenAI Responses/Agents SDK, Cursor, LangChain MCP adapters, the official MCP SDKs).
 * **Discovery:** [`/.well-known/mcp.json`](https://api.neoma-pcam.com/.well-known/mcp.json) (also `/.well-known/mcp/server-card.json`) and [`/llms.txt`](https://api.neoma-pcam.com/llms.txt). Registry entry: [`server.json`](server.json).
 
-* **Interactive Track A Swagger UI (17 Industrial/Physical/Actuator Domains):** [https://api.neoma-pcam.com/docs](https://api.neoma-pcam.com/docs) ([`openapi.json`](openapi.json) | [`openapi_apimarket.json`](openapi_apimarket.json))
-* **Interactive Track B Swagger UI (23 Non-Clinical Bio/Life Science Domains):** [https://bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs) ([`openapi-bio.json`](openapi-bio.json))
+* **Interactive Track A Swagger UI (16 Industrial/Physical/Actuator Domains):** [https://api.neoma-pcam.com/docs](https://api.neoma-pcam.com/docs) ([`openapi.json`](openapi.json) | [`openapi_apimarket.json`](openapi_apimarket.json))
+* **Interactive Track B Swagger UI (22 Non-Clinical Bio/Life Science Domains):** [https://bio.neoma-pcam.com/bio/docs](https://bio.neoma-pcam.com/bio/docs) ([`openapi-bio.json`](openapi-bio.json))
 * **Live Web Consoles:** [Physical 17D Console (`index.html`)](https://neoma-pcam.github.io/pcam-live/) | [Bio 23D Console (`bio.html`)](https://neoma-pcam.github.io/pcam-live/bio.html)
 
 ### 2.1 Embodied Brain–Spine Architecture
@@ -175,9 +174,9 @@ The gateway also prints one line per request: `[BRAIN-SPINE] Spine->Brain synced
 
 ---
 
-## 3. API Domains (40 Live HIL Endpoints)
+## 3. API Domains (38 Live HIL Endpoints)
 
-### Track A — 17 Physical, Industrial, Ising & Actuator Domains
+### Track A — 16 Physical, Industrial & Actuator Domains
 | # | Endpoint | Focus |
 | :---: | :--- | :--- |
 | 01 | `POST /v1/solve-universal-equilibrium` | Universal physical equilibrium excitation & damping audit |
@@ -187,16 +186,15 @@ The gateway also prints one line per request: `[BRAIN-SPINE] Spine->Brain synced
 | 05 | `POST /v1/robotics/predict` | Joint compliance/stiffness scalar excitation |
 | 06 | `POST /v1/mobility/predict` | Chassis friction/slip scalar excitation |
 | 07 | `POST /v1/chemistry/predict` | Continuous reactor thermal scalar excitation |
-| 08 | `POST /v1/ising/solve` | **TDM 64-Spin Analog Ising Solver** |
-| 09 | `POST /v1/security/trust-gate` | Physical substrate wave-response trust attestation |
-| 10 | `POST /v1/governance/audit-gate` | Hardware-signed zero-PRNG AI governance audit |
-| 11 | `POST /v1/physical/datacenter-thermal` | Datacenter thermal load equilibrium |
-| 12 | `POST /v1/physical/grid-stability` | Power grid frequency/inertia equilibrium |
-| 13 | `POST /v1/logistics/coldchain-homeostasis` | Cold-chain thermal phase equilibrium |
-| 14 | `POST /v1/semicon/thermal-twin` | Semiconductor ESC thermal digital twin |
-| 15 | `POST /v1/diagnostics/actuator-health` | Actuator real-time physical health diagnostics |
-| 16 | `POST /v1/prognostics/3yr-lifecycle` | Actuator 3-year lifecycle degradation telemetry |
-| 17 | `POST /v1/simulation/actuator-stress-matrix` | Multi-state actuator impulse stress matrix |
+| 08 | `POST /v1/security/trust-gate` | Physical substrate wave-response trust attestation |
+| 09 | `POST /v1/governance/audit-gate` | Hardware-signed zero-PRNG AI governance audit |
+| 10 | `POST /v1/physical/datacenter-thermal` | Datacenter thermal load equilibrium |
+| 11 | `POST /v1/physical/grid-stability` | Power grid frequency/inertia equilibrium |
+| 12 | `POST /v1/logistics/coldchain-homeostasis` | Cold-chain thermal phase equilibrium |
+| 13 | `POST /v1/semicon/thermal-twin` | Semiconductor ESC thermal digital twin |
+| 14 | `POST /v1/diagnostics/actuator-health` | Actuator real-time physical health diagnostics |
+| 15 | `POST /v1/prognostics/3yr-lifecycle` | Actuator 3-year lifecycle degradation telemetry |
+| 16 | `POST /v1/simulation/actuator-stress-matrix` | Multi-state actuator impulse stress matrix |
 
 **Alias routes** (same handler and response as the canonical route):
 
@@ -210,7 +208,7 @@ The gateway also prints one line per request: `[BRAIN-SPINE] Spine->Brain synced
 
 Plus `GET /v1/telemetry` (public live hardware snapshot).
 
-### Track B — 23 Non-Clinical Bio & Life Science R&D Domains (`ZERO_PII_SCALAR_ONLY`)
+### Track B — 22 Non-Clinical Bio & Life Science R&D Domains (`ZERO_PII_SCALAR_ONLY`)
 | # | Endpoint | `domain` in response |
 | :---: | :--- | :--- |
 | B01 | `POST /v1/bio/rehab-homeostasis` | Rehab-Homeostasis |
@@ -221,23 +219,22 @@ Plus `GET /v1/telemetry` (public live hardware snapshot).
 | B06 | `POST /v1/bio/stemcell-thermal` | StemCell-Isothermal |
 | B07 | `POST /v1/bio/cryo-homeostasis` | Cryo-Homeostasis |
 | B08 | `POST /v1/bio/agtech-seed-thermal` | AgTech-Seed-Thermal |
-| B09 | `POST /v1/bio/molecular-docking` | Molecular-Docking-Ising |
+| B09 | `POST /v1/bio/molecular-docking` | Molecular-Docking |
 | B10 | `POST /v1/bio/lnp-formulation` | LNP-Formulation-Homeostasis |
 | B11 | `POST /v1/bio/microfluidic-pkpd` | Microfluidic-PKPD-Twin |
 | B12 | `POST /v1/bio/lyophilization-stability` | Lyophilization-Stability |
 | B13 | `POST /v1/bio/neuro-modulation` | Neuro-Modulation-Sync |
-| B14 | `POST /v1/bio/genomic-ising` | Genomic-CRISPR-Ising |
-| B15 | `POST /v1/bio/downstream-filtration` | Downstream-TFF-Filtration |
-| B16 | `POST /v1/bio/bioprinting-rheology` | Bioprinting-Scaffold-Rheology |
-| B17 | `POST /v1/bio/cosmetic-emulsion` | Cosmetic-Emulsion-Stability |
-| B18 | `POST /v1/bio/transdermal-delivery` | Transdermal-Delivery-Twin |
-| B19 | `POST /v1/bio/fermentation-homeostasis` | Fermentation-Yeast-Homeostasis |
-| B20 | `POST /v1/bio/enzyme-kinetics` | Enzyme-Kinetics-Ising |
-| B21 | `POST /v1/bio/food-rheology-encapsulation` | Food-Rheology-Encapsulation |
-| B22 | `POST /v1/bio/sports-biomechanics` | Sports-Biomechanics-Prognostics |
-| B23 | `POST /v1/bio/equine-diagnostics` | Equine-Lameness-Diagnostics |
+| B14 | `POST /v1/bio/downstream-filtration` | Downstream-TFF-Filtration |
+| B15 | `POST /v1/bio/bioprinting-rheology` | Bioprinting-Scaffold-Rheology |
+| B16 | `POST /v1/bio/cosmetic-emulsion` | Cosmetic-Emulsion-Stability |
+| B17 | `POST /v1/bio/transdermal-delivery` | Transdermal-Delivery-Twin |
+| B18 | `POST /v1/bio/fermentation-homeostasis` | Fermentation-Yeast-Homeostasis |
+| B19 | `POST /v1/bio/enzyme-kinetics` | Enzyme-Kinetics |
+| B20 | `POST /v1/bio/food-rheology-encapsulation` | Food-Rheology-Encapsulation |
+| B21 | `POST /v1/bio/sports-biomechanics` | Sports-Biomechanics-Prognostics |
+| B22 | `POST /v1/bio/equine-diagnostics` | Equine-Lameness-Diagnostics |
 
-Track B `/v1/bio/*` responses add `"regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"` and `"phi_retention": "ZERO_PII_SCALAR_ONLY"`. 17 + 23 = 40 domain entries (38 unique routes, since B04/B05 are shared with Track A).
+Track B `/v1/bio/*` responses add `"regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY"` and `"phi_retention": "ZERO_PII_SCALAR_ONLY"`. 16 + 22 = 38 domain entries (36 unique routes, since B04/B05 are shared with Track A).
 
 ---
 
@@ -335,6 +332,6 @@ When the hardware is disconnected or cannot measure, the gateway strictly return
 
 - **Public vs. Private Separation:** This public repository (`pcam-live`) holds open API specifications (`openapi*.json`), live web portals (`index.html`, `bio.html`), legal pages, MCP metadata, and client SDK/examples. Enclave gateway internals (including the AWS / Azure / Google Cloud Marketplace integration), secrets (`.env`), cloud credentials, signing keys, subscriber records and microcontroller firmware are maintained strictly outside public repositories (`pcam-enclave-core` & private firmware workspaces).
 - **Zero-Storage of request data (Stateless Pass-through):** request bodies are processed in memory to drive one measurement and are never written to disk, logged or used for training. The API needs no personal data, and Track B is scalar-only (`ZERO_PII_SCALAR_ONLY`). The only stored items are those a paid subscription requires: the marketplace subscriber record (account / license identifiers, issued key, status, and a contact e-mail only if the customer enters one) and per-subscriber measurement counts until they are reported to the marketplace for billing. Details and retention: [Privacy Policy](https://api.neoma-pcam.com/privacy).
-- **Latency Measurement Boundary:** `measured_us` reflects the genuine on-board cycle-counter excitation-to-equilibrium convergence time. `uart_rtt_ms` reflects the local HIL link round-trip latency (measured 15 Dec 2026: ≈ 5–35 ms for single measurements, ≈ 52–82 ms for Ising). Single-shot settling is sub-millisecond typical (median ≈ 0.54 ms); an 8-sweep Ising run takes ≈ 6.8 ms to ≈ 50 ms of on-chip time depending on spin count. Public internet WAN RTT varies by client geography.
+- **Latency Measurement Boundary:** `measured_us` reflects the genuine on-board cycle-counter excitation-to-equilibrium convergence time. `uart_rtt_ms` reflects the local HIL link round-trip latency (measured 15 Dec 2026: ≈ 5–35 ms for single measurements). Single-shot settling is sub-millisecond typical (median ≈ 0.54 ms). Public internet WAN RTT varies by client geography.
 - **No Clinical or Safety-Critical Warranty:** Provided under the MIT License (`AS IS`). Track B endpoints are strictly non-clinical R&D (`ZERO_PII_SCALAR_ONLY`). Always maintain independent hardware interlocks in industrial deployments.
 - **Contact:** [contact@neoma-pcam.com](mailto:contact@neoma-pcam.com) | [ceo@neoma-pcam.com](mailto:ceo@neoma-pcam.com)

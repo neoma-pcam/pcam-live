@@ -1,4 +1,4 @@
-# NEOMA P-CAM: Analog HIL Gateway & Ising MCP Server (v7.0.0)
+# NEOMA P-CAM: Analog HIL Gateway & Physical AI MCP Server (v7.0.0)
 
 > Hardware-in-the-Loop (HIL) analog silicon hardware exposed via Model Context Protocol (MCP) over `Streamable HTTP`. Every API call applies bounded physical excitation (`0.165 V – 2.805 V`, over-voltage cutoff), samples the equilibrium voltage and fluctuation entropy with a 16-bit analog measurement, and reports the genuine on-chip cycle-counter settling time (`measured_us`) separately from link round-trip time (`uart_rtt_ms`). Strictly Fail-Closed (`HTTP 503 HARDWARE_MEASUREMENT_UNAVAILABLE`) when hardware measurement is unavailable. Every successful `/v1/*` POST response (and every successful MCP tool result) carries `cognitive_synthesis`, a one-line Brain-Spine log of the measured state, and `diagnosis`, a derived and unsealed rule-based reading of the same measured fields (state, codes, summary, next steps).
 
@@ -33,7 +33,6 @@
 
 ## Exposed MCP Tools
 1. `solve_nonlinear_equilibrium`: applies bounded physical excitation on the analog hardware and returns measured voltages, physical fluctuation entropy, `measured_us`, `uart_rtt_ms`, `zeta`, `damping_regime`, and `SEAL-PoPW` hardware receipts.
-2. `solve_ising_optimization`: measures up to 64 Ising spins in a time-division multiplexed analog sweep using measured equilibrium voltages against the hardware-measured `V_base` (zero PRNG, zero CPU annealing).
 
 ## Measurement Diagnosis (`diagnosis`, derived, unsealed)
 Every successful measurement response contains a `diagnosis` object computed by fixed gateway rules from the measured fields of that same response. It never changes measured or sealed fields, and HTTP 503 responses never contain it.
@@ -50,7 +49,7 @@ Every successful measurement response contains a `diagnosis` object computed by 
 
 | Code | Condition (from measured fields) | Severity |
 | :--- | :--- | :--- |
-| `CLUSTER_HEALTHY` | `cluster_alive_mask` (Ising: `ok_mask`) contains the gateway's baseline mask (`baseline_mask` in `codes[].observed`) | ok |
+| `CLUSTER_HEALTHY` | `cluster_alive_mask` contains the gateway's baseline mask (`baseline_mask` in `codes[].observed`) | ok |
 | `CLUSTER_DEGRADED` | a baseline bit is missing → `state` DEGRADED | warn |
 | `FAILOVER_USED` | `failover_skipped_nodes` is not empty | warn |
 | `SETTLED_FAST` | `measured_us` < 500 | ok |
@@ -60,7 +59,7 @@ Every successful measurement response contains a `diagnosis` object computed by 
 | `SIGNAL_LOW` | `adc_raw_16bit` < 50 | notice |
 | `SIGNAL_SATURATED` | `adc_raw_16bit` ≥ 60000 | warn |
 
-- Settling and signal codes apply to routed domain calls; Ising results get the cluster codes only (their `measured_us` is the whole solve time).
+- Settling and signal codes apply to routed domain calls.
 - `state`: DEGRADED if a cluster code is warn, else ATTENTION if any code is warn or notice, else HEALTHY.
 - `next_steps[].action` is one of `none`, `repeat_request`, `adjust_parameter` (with `param` `target_excitation_v`, `current`, `allowed_range` 0.165–2.805 V; the drive follows the request's numeric inputs through a bounded map), `operator_check`.
 - `zeta` / `damping_regime` and `entropy_ent` are not used by the rules.

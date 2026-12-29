@@ -28,7 +28,6 @@ DOMAIN_ENDPOINTS = {
     "chemistry": "/v1/chemistry/predict",
     "security": "/v1/security/trust-gate",
     "governance": "/v1/governance/audit-gate",
-    "ising": "/v1/ising/solve",
 }
 
 server = FastMCP("neoma-pcam-mcp")
@@ -91,9 +90,9 @@ async def solve_nonlinear_equilibrium(
     gradient_velocity: float,
     gradient_acceleration: float,
     active_strain: float,
-    domain: Literal["universal", "quant", "battery", "pharma", "robotics", "mobility", "chemistry", "security", "governance", "ising"] = "universal",
+    domain: Literal["universal", "quant", "battery", "pharma", "robotics", "mobility", "chemistry", "security", "governance"] = "universal",
 ) -> dict[str, Any]:
-    """10 Official Domains: Solve stiff non-linear physical equilibrium across 10 domains with a gateway-level HMAC integrity seal."""
+    """9 Official Domains: Solve stiff non-linear physical equilibrium across 9 domains with a gateway-level HMAC integrity seal."""
     ep = DOMAIN_ENDPOINTS.get(domain, "/v1/solve-universal-equilibrium")
     res = await _call_pcam_gateway(ep, {
         "flux_potential_v": flux_potential_v,
@@ -104,26 +103,6 @@ async def solve_nonlinear_equilibrium(
     if res.get("status") == "firewall_blocked":
         return res
     res["billed"] = await _safe_charge("pcam-equilibrium-solve", res["puf_dynamic_seal"])
-    return res
-
-
-@server.tool()
-async def solve_ising_optimization(
-    fields: list[float],
-    couplings: list[list[float]] | list[dict[str, Any]] | None = None,
-    num_spins: int | None = None,
-    initial_spins: list[int] | None = None,
-) -> dict[str, Any]:
-    """Domain 8 (/v1/ising/solve): Native 64-spin Ising Hamiltonian ground-state solver on analog silicon."""
-    payload: dict[str, Any] = {"fields": fields[:64], "couplings": couplings or []}
-    if num_spins is not None:
-        payload["num_spins"] = min(max(int(num_spins), 1), 64)
-    if initial_spins is not None:
-        payload["initial_spins"] = initial_spins[:64]
-    res = await _call_pcam_gateway("/v1/ising/solve", payload)
-    if res.get("status") == "firewall_blocked":
-        return res
-    res["billed"] = await _safe_charge("pcam-ising-solve", res["puf_dynamic_seal"])
     return res
 
 
@@ -142,7 +121,7 @@ async def pcam_physical_trust_gate(
     spatial_context: str = "default-enclave-zone",
     liveness_score: float = 0.99,
 ) -> dict[str, Any]:
-    """Domain 9 (/v1/security/trust-gate): Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Patent Pending)."""
+    """Domain 8 (/v1/security/trust-gate): Hardware-rooted wave-response medium physical fingerprint trusted execution gate (Patent Pending)."""
     payload = {
         "session_id": session_id,
         "action_type": action_type,
@@ -167,7 +146,7 @@ async def pcam_ai_governance_audit(
     hallucination_index: float = 0.08,
     human_oversight_active: bool = False,
 ) -> dict[str, Any]:
-    """Domain 10 (/v1/governance/audit-gate): Hardware-anchored zero-PRNG AI governance & EU AI Act regulatory compliance audit gate."""
+    """Domain 9 (/v1/governance/audit-gate): Hardware-anchored zero-PRNG AI governance & EU AI Act regulatory compliance audit gate."""
     payload = {
         "agent_id": agent_id,
         "model_id": model_id,

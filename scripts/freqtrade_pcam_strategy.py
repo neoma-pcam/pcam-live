@@ -1,9 +1,10 @@
 """
-NEOMA P-CAM Dual-Engine Quant Strategy for Freqtrade (IStrategy)
-================================================================
-Combines two room-temperature silicon physical solvers for live execution:
-  1. /v1/quant/predict : Sub-millisecond LOB/volatility shock damping (zeta, control_intensity)
-  2. /v1/ising/solve   : 64-spin Ising Hamiltonian ground-state consensus across multi-horizon signals
+NEOMA P-CAM Quant Strategy for Freqtrade (IStrategy)
+====================================================
+Uses the live physical equilibrium measurement for execution control:
+  /v1/quant/predict : Sub-millisecond LOB/volatility shock damping (zeta, control_intensity)
+The trend filter (momentum coherence) is computed locally from the candles; it is
+not a hardware measurement.
 
 Authentication:
   Set PCAM_RAPIDAPI_KEY environment variable (2,000 free calls/month via RapidAPI)
@@ -12,7 +13,7 @@ Authentication:
 import os
 import logging
 from datetime import datetime
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Optional
 from urllib.parse import urlparse
 
 import numpy as np
@@ -60,7 +61,7 @@ class NeomaPCAMQuantStrategy(IStrategy):
     timeframe: str = "5m"
     startup_candle_count: int = 64
 
-    # Base risk guardrails (dynamically modulated by live P-CAM zeta & Ising magnetization)
+    # Base risk guardrails (dynamically modulated by live P-CAM zeta and local momentum coherence)
     minimal_roi = {
         "0": 0.045,
         "30": 0.025,
@@ -71,12 +72,11 @@ class NeomaPCAMQuantStrategy(IStrategy):
     process_only_new_candles = True
 
     # Tunable physical thresholds
-    min_magnetization = DecimalParameter(0.15, 0.75, default=0.30, space="buy", optimize=False)
+    min_coherence = DecimalParameter(0.15, 0.75, default=0.30, space="buy", optimize=False)
     min_damping_zeta = DecimalParameter(0.75, 1.25, default=0.90, space="buy", optimize=False)
-    ising_horizon = IntParameter(16, 64, default=32, space="buy", optimize=False)
+    trend_horizon = IntParameter(16, 64, default=32, space="buy", optimize=False)
 
     DEFAULT_QUANT_URL = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/quant/predict"
-    DEFAULT_ISING_URL = "https://neoma-p-cam-hyper-physical-control1.p.rapidapi.com/v1/ising/solve"
     DEFAULT_RAPIDAPI_HOST = "neoma-p-cam-hyper-physical-control1.p.rapidapi.com"
 
     def __init__(self, config: dict) -> None:
@@ -84,7 +84,6 @@ class NeomaPCAMQuantStrategy(IStrategy):
         cfg = config if isinstance(config, dict) else {}
         self.rapidapi_key: Optional[str] = cfg.get("pcam_rapidapi_key") or os.getenv("PCAM_RAPIDAPI_KEY")
         self.quant_endpoint: str = cfg.get("pcam_quant_endpoint", self.DEFAULT_QUANT_URL)
-        self.ising_endpoint: str = cfg.get("pcam_ising_endpoint", self.DEFAULT_ISING_URL)
         self.timeout: float = float(cfg.get("pcam_timeout", 5.0))
         self._pair_physics_cache: Dict[str, dict] = {}
 
@@ -126,55 +125,12 @@ class NeomaPCAMQuantStrategy(IStrategy):
         resp.raise_for_status()
         return resp.json()
 
-    def compute_pcam_ising_consensus(
-        self,
-        returns: np.ndarray,
-        vol_ratios: np.ndarray,
-        zeta_gain: float,
-    ) -> Tuple[float, float, List[int], str, float]:
-        """
-        Maps multi-bar return & volume-pressure features into an N-spin Ising Hamiltonian
-        (N <= 64) and solves for ground-state spin alignment directly on P-CAM /v1/ising/solve.
-        """
-        n = min(64, max(8, int(self.ising_horizon.value), len(returns)))
-        r_slice = returns[-n:]
-        v_slice = vol_ratios[-n:]
-
-        scale = max(float(np.std(r_slice)), 1e-6)
-        fields = [
-            round(float(np.clip((r_slice[i] / scale) * (0.6 + 0.4 * v_slice[i]), -2.0, 2.0)), 5)
-            for i in range(n)
-        ]
-
-        couplings = []
-        coupling_strength = round(0.35 * min(1.5, max(0.2, zeta_gain)), 5)
-        for i in range(n - 1):
-            # Adjacent temporal coherence coupling
-            couplings.append([i, i + 1, coupling_strength])
-            # Multi-scale harmonic coupling across lookback windows
-            if i + 4 < n:
-                couplings.append([i, i + 4, round(coupling_strength * 0.5, 5)])
-
-        payload = {
-            "num_spins": n,
-            "fields": fields,
-            "couplings": couplings,
-        }
-        resp = requests.post(
-            self.ising_endpoint,
-            json=payload,
-            headers=self._build_headers(self.ising_endpoint),
-            timeout=self.timeout,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-        spins = data.get("spins", [])
-        magnetization = float(data.get("magnetization", 0.0))
-        ground_energy = float(data.get("ground_state_energy", 0.0))
-        seal_id = str(data.get("hardware_seal_id", ""))
-        reflex_ms = float(data.get("hardware_reflex_ms", 0.0))
-        return magnetization, ground_energy, spins, seal_id, reflex_ms
+    @staticmethod
+    def local_momentum_coherence(returns: np.ndarray) -> float:
+        """Signed share of up-bars minus down-bars over the window, in [-1, 1] (client-side)."""
+        if len(returns) == 0:
+            return 0.0
+        return float(np.clip(np.mean(np.sign(returns)), -1.0, 1.0))
 
     def populate_indicators(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:
         pair = metadata.get("pair", "BTC/USDT")
@@ -192,14 +148,13 @@ class NeomaPCAMQuantStrategy(IStrategy):
         dataframe["pcam_zeta"] = 1.0
         dataframe["pcam_control_intensity"] = 0.5
         dataframe["pcam_state_mode"] = 2
-        dataframe["pcam_magnetization"] = 0.0
-        dataframe["pcam_ground_energy"] = 0.0
+        dataframe["momentum_coherence"] = 0.0
 
         if len(dataframe) < 16:
             return dataframe
 
         latest = dataframe.iloc[-1]
-        n_window = min(64, max(16, int(self.ising_horizon.value)), len(dataframe))
+        n_window = min(64, max(16, int(self.trend_horizon.value)), len(dataframe))
         recent = dataframe.iloc[-n_window:]
 
         try:
@@ -214,25 +169,21 @@ class NeomaPCAMQuantStrategy(IStrategy):
             ctrl_gain = float(q_res.get("control_intensity", 0.5))
             state_mode = int(q_res.get("state_mode", 2))
 
-            mag, energy, _, seal_id, reflex_ms = self.compute_pcam_ising_consensus(
-                returns=recent["ret_1"].to_numpy(dtype=float),
-                vol_ratios=recent["vol_ratio"].to_numpy(dtype=float),
-                zeta_gain=zeta * ctrl_gain,
-            )
+            seal_id = str(q_res.get("hardware_seal_id", ""))
+            reflex_ms = q_res.get("hardware_reflex_ms")
+            coherence = self.local_momentum_coherence(recent["ret_1"].to_numpy(dtype=float))
 
             idx = dataframe.index[-1]
             dataframe.loc[idx, "pcam_zeta"] = zeta
             dataframe.loc[idx, "pcam_control_intensity"] = ctrl_gain
             dataframe.loc[idx, "pcam_state_mode"] = state_mode
-            dataframe.loc[idx, "pcam_magnetization"] = mag
-            dataframe.loc[idx, "pcam_ground_energy"] = energy
+            dataframe.loc[idx, "momentum_coherence"] = coherence
 
             self._pair_physics_cache[pair] = {
                 "zeta": zeta,
                 "control_intensity": ctrl_gain,
                 "state_mode": state_mode,
-                "magnetization": mag,
-                "ground_energy": energy,
+                "coherence": coherence,
                 "seal_id": seal_id,
                 "reflex_ms": reflex_ms,
             }
@@ -244,9 +195,8 @@ class NeomaPCAMQuantStrategy(IStrategy):
     def populate_entry_trend(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:
         dataframe.loc[
             (
-                (dataframe["pcam_magnetization"] >= float(self.min_magnetization.value))
+                (dataframe["momentum_coherence"] >= float(self.min_coherence.value))
                 & (dataframe["pcam_zeta"] >= float(self.min_damping_zeta.value))
-                & (dataframe["pcam_ground_energy"] < 0.0)
                 & (dataframe["volume"] > 0)
             ),
             "enter_long",
@@ -256,7 +206,7 @@ class NeomaPCAMQuantStrategy(IStrategy):
     def populate_exit_trend(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:
         dataframe.loc[
             (
-                (dataframe["pcam_magnetization"] <= -float(self.min_magnetization.value) * 0.5)
+                (dataframe["momentum_coherence"] <= -float(self.min_coherence.value) * 0.5)
                 | (dataframe["pcam_zeta"] < 0.70)
             ),
             "exit_long",
@@ -277,13 +227,13 @@ class NeomaPCAMQuantStrategy(IStrategy):
         **kwargs,
     ) -> float:
         """
-        Scales capital allocation using P-CAM physical control_intensity & Ising magnetization.
+        Scales capital allocation using P-CAM physical control_intensity and local momentum coherence.
         """
         phys = self._pair_physics_cache.get(pair)
         if not phys:
             return proposed_stake
 
-        coherence = min(1.0, max(0.25, abs(phys["magnetization"])))
+        coherence = min(1.0, max(0.25, abs(phys["coherence"])))
         damping_gain = min(1.25, max(0.35, phys["control_intensity"] * phys["zeta"]))
         scaled_stake = proposed_stake * coherence * damping_gain
 
@@ -308,7 +258,7 @@ class NeomaPCAMQuantStrategy(IStrategy):
         if not phys:
             return None
 
-        if phys["state_mode"] == 3 and phys["magnetization"] < 0.0:
+        if phys["state_mode"] == 3 and phys["coherence"] < 0.0:
             return -0.015
         if current_profit > 0.02 and phys["zeta"] >= 1.05:
             return -0.012
@@ -318,7 +268,7 @@ class NeomaPCAMQuantStrategy(IStrategy):
 if __name__ == "__main__":
     # Zero-PRNG deterministic smoke test against live P-CAM enclave
     print("=" * 76)
-    print(" [TEST] Freqtrade NEOMA P-CAM Dual-Engine Quant Strategy Live Verification")
+    print(" [TEST] Freqtrade NEOMA P-CAM Quant Strategy Live Verification")
     print("=" * 76)
 
     n_bars = 48
@@ -334,7 +284,6 @@ if __name__ == "__main__":
 
     strat = NeomaPCAMQuantStrategy({
         "pcam_quant_endpoint": "https://api.neoma-pcam.com/v1/quant/predict",
-        "pcam_ising_endpoint": "https://api.neoma-pcam.com/v1/ising/solve",
     })
     out = strat.populate_indicators(df, {"pair": "BTC/USDT"})
     out = strat.populate_entry_trend(out, {"pair": "BTC/USDT"})
@@ -343,8 +292,7 @@ if __name__ == "__main__":
 
     print(f" - P-CAM Damping (Zeta)      : {last['pcam_zeta']:.4f}")
     print(f" - Control Gain (Intensity)  : {last['pcam_control_intensity']:.4f}")
-    print(f" - Ising Magnetization (M)   : {last['pcam_magnetization']:.4f}")
-    print(f" - Ising Ground Energy (E0)  : {last['pcam_ground_energy']:.4f}")
+    print(f" - Momentum Coherence (local): {last['momentum_coherence']:.4f}")
     print(f" - Silicon Reflex Latency    : {cache.get('reflex_ms')} ms")
     print(f" - Hardware SEAL-PoPW Token  : {cache.get('seal_id', '')[:48]}...")
     assert cache.get("seal_id", "").startswith("SEAL-"), "Missing hardware SEAL token!"

@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "NEOMA P-CAM v7.0.0 — 17-Domain Analog HIL API",
+    "title": "NEOMA P-CAM v7.0.0 — 16-Domain Analog HIL API",
     "version": "7.0.0",
-    "description": "NEOMA P-CAM v7.0.0 — Analog HIL Cluster (response examples are real responses captured on 2026-12-14, shown unedited). Every request applies bounded physical excitation (0.165V-2.805V), samples a 16-bit analog measurement with over-voltage cutoff, reports the genuine on-chip cycle-counter measured_us (zero latency clamping) separately from uart_rtt_ms, anchors its physical kernel on resonance / wave-settling dynamics (effective_resonant_freq_hz, freq_shift_hz, resonance_q_index) with coupled C / R state variables (zeta = 1/(2Q); RESONANT_UNDERDAMPED / CRITICALLY_DAMPED_EQUILIBRIUM / CAPACITIVE_OVERDAMPED), returns HTTP 503 with status_code 6 when the wave-coupling plausibility gate fails, seals every response with gateway-level HMAC integrity seals, and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever hardware is offline or incomplete. Track B (23 Bio-Life Science domains): /bio/docs (/openapi-bio.json).\n\n### Third-party seal verification\nEvery domain and Ising response carries `seal_payload`, `seal_seq`, `seal_unix_ns`, `ed25519_signature` and `signing_public_key_ed25519` (also in `GET /v1/telemetry`). Verify the Ed25519 signature over the UTF-8 bytes of `seal_payload` with that public key, recompute `hardware_seal_id` = SHA-256(`seal_payload`), and recompute the resonance metrics from the published `measured_us`, `entropy_ent` and `adc_raw_16bit` (zeta to 6 decimals). `gw_hmac_seal` (deprecated alias `puf_dynamic_seal`) is a gateway HMAC that only the operator can verify. Resonance metrics (Q, f_eff, C, R, dielectric_charge_uv) are gateway model metrics, not direct frequency/capacitance/resistance measurements. Track mapping: `/v1/pharma/predict` (and alias) always returns `track: PHYSICAL_INDUSTRIAL`; only `/v1/bio/*` routes return `BIO_LIFE_SCIENCE` (with `regulatory_scope` and `phi_retention`)."
+    "description": "NEOMA P-CAM v7.0.0 — Analog HIL Cluster (response examples are real responses captured on 2026-12-14, shown unedited). Every request applies bounded physical excitation (0.165V-2.805V), samples a 16-bit analog measurement with over-voltage cutoff, reports the genuine on-chip cycle-counter measured_us (zero latency clamping) separately from uart_rtt_ms, anchors its physical kernel on resonance / wave-settling dynamics (effective_resonant_freq_hz, freq_shift_hz, resonance_q_index) with coupled C / R state variables (zeta = 1/(2Q); RESONANT_UNDERDAMPED / CRITICALLY_DAMPED_EQUILIBRIUM / CAPACITIVE_OVERDAMPED), returns HTTP 503 with status_code 6 when the wave-coupling plausibility gate fails, seals every response with gateway-level HMAC integrity seals, and strictly enforces Fail-Closed HTTP 503 (HARDWARE_MEASUREMENT_UNAVAILABLE) whenever hardware is offline or incomplete. Track B (22 Bio-Life Science domains): /bio/docs (/openapi-bio.json).\n\n### Third-party seal verification\nEvery domain response carries `seal_payload`, `seal_seq`, `seal_unix_ns`, `ed25519_signature` and `signing_public_key_ed25519` (also in `GET /v1/telemetry`). Verify the Ed25519 signature over the UTF-8 bytes of `seal_payload` with that public key, recompute `hardware_seal_id` = SHA-256(`seal_payload`), and recompute the resonance metrics from the published `measured_us`, `entropy_ent` and `adc_raw_16bit` (zeta to 6 decimals). `gw_hmac_seal` (deprecated alias `puf_dynamic_seal`) is a gateway HMAC that only the operator can verify. Resonance metrics (Q, f_eff, C, R, dielectric_charge_uv) are gateway model metrics, not direct frequency/capacitance/resistance measurements. Track mapping: `/v1/pharma/predict` (and alias) always returns `track: PHYSICAL_INDUSTRIAL`; only `/v1/bio/*` routes return `BIO_LIFE_SCIENCE` (with `regulatory_scope` and `phi_retention`)."
   },
   "paths": {
     "/v1/battery/predict": {
@@ -604,313 +604,6 @@
         "summary": "Hardware-Anchored AI Governance & EU AI Act Compliance Audit Gate",
         "tags": [
           "AI Governance Compliance"
-        ]
-      }
-    },
-    "/v1/ising/solve": {
-      "post": {
-        "description": "Room-temperature 64-spin analog Ising Hamiltonian ground-state optimizer (Domain 8). Directly minimizes H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i) through physical substrate charge dissipation (8-sweep on-chip time ≈ 6.8 ms on a small spin set, ≈ 45–50 ms at 16 spins; measured_us is the sum of per-spin settling) without PRNG or heuristic Monte Carlo steps. Optimal ground-state configuration is returned with Hamiltonian energy, magnetization, and hardware attestation.",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "properties": {
-                  "couplings": {
-                    "description": "Pairwise interaction coupling matrix J_ij formatted as [[i, j, weight], ...].",
-                    "example": [
-                      [
-                        0,
-                        1,
-                        1.0
-                      ],
-                      [
-                        1,
-                        2,
-                        -0.8
-                      ],
-                      [
-                        2,
-                        3,
-                        0.6
-                      ]
-                    ],
-                    "items": {
-                      "items": {
-                        "type": "number"
-                      },
-                      "type": "array"
-                    },
-                    "type": "array"
-                  },
-                  "fields": {
-                    "description": "Local magnetic field bias h_i for each active spin variable (-10.0 to 10.0).",
-                    "example": [
-                      0.5,
-                      -0.3,
-                      0.2,
-                      -0.4
-                    ],
-                    "items": {
-                      "maximum": 10.0,
-                      "minimum": -10.0,
-                      "type": "number"
-                    },
-                    "type": "array"
-                  },
-                  "num_spins": {
-                    "description": "Number of coupled spins mapped to the analog silicon core (1 to 64 spins).",
-                    "example": 4,
-                    "maximum": 64,
-                    "minimum": 1,
-                    "type": "integer"
-                  }
-                },
-                "type": "object"
-              },
-              "example": {
-                "num_spins": 4,
-                "fields": [
-                  0.5,
-                  -0.3,
-                  0.2,
-                  -0.4
-                ],
-                "couplings": [
-                  [
-                    0,
-                    1,
-                    1.0
-                  ],
-                  [
-                    1,
-                    2,
-                    -0.8
-                  ],
-                  [
-                    2,
-                    3,
-                    0.6
-                  ]
-                ]
-              },
-              "examples": {
-                "Example_1": {
-                  "summary": "Canonical 64-Spin Ising Hamiltonian Ground-State Solver payload",
-                  "value": {
-                    "num_spins": 4,
-                    "fields": [
-                      0.5,
-                      -0.3,
-                      0.2,
-                      -0.4
-                    ],
-                    "couplings": [
-                      [
-                        0,
-                        1,
-                        1.0
-                      ],
-                      [
-                        1,
-                        2,
-                        -0.8
-                      ],
-                      [
-                        2,
-                        3,
-                        0.6
-                      ]
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "required": false
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "properties": {
-                    "couplings_count": {
-                      "example": 3,
-                      "type": "integer"
-                    },
-                    "domain": {
-                      "example": "Ising-64Spin-Hamiltonian",
-                      "type": "string"
-                    },
-                    "equilibrium_converged": {
-                      "example": true,
-                      "type": "boolean"
-                    },
-                    "ground_state_energy": {
-                      "description": "Converged Hamiltonian energy H (lower value indicates a deeper, more optimal ground state).",
-                      "example": -2.4,
-                      "type": "number"
-                    },
-                    "hardware_reflex_ms": {
-                      "description": "Hardware convergence latency in milliseconds.",
-                      "example": 0.0066,
-                      "type": "number"
-                    },
-                    "hardware_seal_id": {
-                      "description": "Hardware Silicon Root-of-Trust attestation token.",
-                      "example": "SEAL-450034001751333332343933-...",
-                      "type": "string"
-                    },
-                    "magnetization": {
-                      "description": "Average magnetization of the spin system (-1.0 all down to +1.0 all up).",
-                      "example": 0.0,
-                      "type": "number"
-                    },
-                    "num_spins": {
-                      "example": 4,
-                      "type": "integer"
-                    },
-                    "relaxation_sweeps": {
-                      "description": "Analog silicon relaxation clock cycles executed.",
-                      "example": 100,
-                      "type": "integer"
-                    },
-                    "spins": {
-                      "description": "Converged ground-state spin configuration vector (+1 or -1 per spin).",
-                      "example": [
-                        1,
-                        -1,
-                        1,
-                        -1
-                      ],
-                      "items": {
-                        "type": "integer"
-                      },
-                      "type": "array"
-                    },
-                    "status": {
-                      "example": "hardware_measured_5node_tdm_ising",
-                      "type": "string"
-                    },
-                    "zeta": {
-                      "description": "Silicon physical damping ratio.",
-                      "example": 1.0,
-                      "type": "number"
-                    },
-                    "cognitive_synthesis": {
-                      "type": "string",
-                      "description": "Brain-Spine log line added to every successful /v1/* POST response. Built only from this response's measured values: Spine = P-CAM analog silicon hardware (cluster mask, measured_us); Brain = the embodied language model on the client side that consumes this state. The gateway itself runs no language model. Existing keys are unchanged.",
-                      "example": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 23.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Zero-PRNG)"
-                    }
-                  },
-                  "type": "object"
-                },
-                "example": {
-                  "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 7571.80us measured silicon reflex -> Brain: Ising-64Spin-Hamiltonian equilibrium state handed to embodied LM (Zero-PRNG)",
-                  "couplings_count": 3,
-                  "domain": "Ising-64Spin-Hamiltonian",
-                  "ed25519_signature": "fd9a40e85276e12fe049fb0dd53dd39078fdf57bec9f4049771b2d0fb49e6aec7596cc9de199473d973077b88d7a668691469b00c9f860d561fc442e675e9003",
-                  "energy_convention": "H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i)",
-                  "entropy_ent": 0.0005,
-                  "exact_ground_energy": -2.8,
-                  "failover_skipped_nodes": [
-                    2,
-                    3
-                  ],
-                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "ground_state_check": "exhaustive",
-                  "ground_state_energy": 0.2,
-                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-A8582F40556187D107921BECD03F72DF",
-                  "hardware_reflex_ms": 7.5718,
-                  "hardware_seal_id": "SEAL-450034001751333332343933-C9DF503B6673B84AA2B4578545CCDEDCE6D39825B05B60023F38C78D27FFA347",
-                  "is_ground_state": false,
-                  "magnetization": -0.5,
-                  "measured_state_energy": 0.2,
-                  "measured_us": 7571.8,
-                  "nodes": [
-                    {
-                      "bus_slot": "HIL_NODE_1",
-                      "node_index": 0,
-                      "participated": true
-                    },
-                    {
-                      "bus_slot": "HIL_NODE_2",
-                      "node_index": 1,
-                      "participated": true
-                    },
-                    {
-                      "bus_slot": "HIL_NODE_3",
-                      "node_index": 2,
-                      "participated": false
-                    },
-                    {
-                      "bus_slot": "HIL_NODE_4",
-                      "node_index": 3,
-                      "participated": false
-                    },
-                    {
-                      "bus_slot": "HIL_NODE_5",
-                      "node_index": 4,
-                      "participated": true
-                    }
-                  ],
-                  "num_spins": 4,
-                  "ok_mask": "0x13",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-A8582F40556187D107921BECD03F72DF",
-                  "seal_payload": "HIL5-Ising-64Spin-Hamiltonian-450034001751333332343933-123-1797247007945959100-0.0119-0.0005-7571.80-+----0.2000",
-                  "seal_popw": "SEAL-POPW-45003400-C9DF503B6673B84AA2B4578545CCDEDC",
-                  "seal_seq": 123,
-                  "seal_unix_ns": "1797247007945959100",
-                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
-                  "spins": [
-                    1,
-                    -1,
-                    -1,
-                    -1
-                  ],
-                  "status": "hardware_measured_5node_tdm_ising",
-                  "tdm_sweeps": 8,
-                  "telemetry": {
-                    "active_nodes": 3,
-                    "entropy_ent": 0.0005,
-                    "hardware_connected": true,
-                    "hardware_uid": "450034001751333332343933",
-                    "measured_us": 7571.8,
-                    "uart_rtt_ms": 52.933,
-                    "v_out_measured_v": 0.0119
-                  },
-                  "uart_rtt_ms": 52.933,
-                  "v_out_measured_v": 0.0119,
-                  "zero_cpu_substitution": true,
-                  "zero_prng_deterministic": true
-                }
-              }
-            },
-            "description": "Ground-state convergence success"
-          },
-          "400": {
-            "description": "Physical Boundary or Schema Violation"
-          },
-          "503": {
-            "description": "Fail-Closed: HARDWARE_MEASUREMENT_UNAVAILABLE (HIL link offline, link integrity error, over-voltage cutoff, or no node measured)",
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": "HARDWARE_MEASUREMENT_UNAVAILABLE",
-                  "code": 503,
-                  "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "ok_mask": "0x00",
-                  "expected_mask": "0x1f",
-                  "hardware_connected": false
-                }
-              }
-            }
-          }
-        },
-        "summary": "64-Spin Physical Ising Hamiltonian Ground-State Solver",
-        "tags": [
-          "Ising 64-Spin Solver"
         ]
       }
     },
@@ -1970,7 +1663,7 @@
                       "type": "boolean"
                     },
                     "hardware_reflex_ms": {
-                      "description": "On-chip settling time in milliseconds (measured_us / 1000). Single-shot: median ≈ 0.54 ms, individual readings ≈ 0.01–2.0 ms; Ising 8-sweep ≈ 6.8–50 ms depending on spin count. Excludes the link round trip (uart_rtt_ms).",
+                      "description": "On-chip settling time in milliseconds (measured_us / 1000). Single-shot: median ≈ 0.54 ms, individual readings ≈ 0.01–2.0 ms. Excludes the link round trip (uart_rtt_ms).",
                       "example": 0.0088,
                       "type": "number"
                     },
@@ -3675,7 +3368,7 @@
             "enum": [
               "Ed25519 over UTF-8 seal_payload"
             ],
-            "description": "How ed25519_signature in domain / Ising responses is produced."
+            "description": "How ed25519_signature in domain responses is produced."
           }
         },
         "required": [
@@ -3870,7 +3563,7 @@
       },
       "Diagnosis": {
         "type": "object",
-        "description": "Derived, unsealed rule-based reading of the measured fields of this same response (gateway rules, no language model). Never alters measured or sealed fields; absent on HTTP 503. The healthy baseline mask is reported in codes[].observed.baseline_mask. Settling and signal codes apply to routed domain calls; Ising results carry cluster codes only.",
+        "description": "Derived, unsealed rule-based reading of the measured fields of this same response (gateway rules, no language model). Never alters measured or sealed fields; absent on HTTP 503. The healthy baseline mask is reported in codes[].observed.baseline_mask. Settling and signal codes apply to routed domain calls.",
         "required": [
           "version",
           "derived",
@@ -3994,10 +3687,6 @@
     }
   },
   "tags": [
-    {
-      "description": "Deterministic Room-Temperature 64-Spin Ising Hamiltonian Ground-State Solver",
-      "name": "Ising 64-Spin Solver"
-    },
     {
       "description": "Non-Linear Physical Equilibrium Damping & Corrective Control",
       "name": "Universal Equilibrium"

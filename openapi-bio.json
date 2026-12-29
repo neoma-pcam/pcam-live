@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "NEOMA Bio-Life Science v7.0.0 — 23-Domain Analog HIL API",
+    "title": "NEOMA Bio-Life Science v7.0.0 — 22-Domain Analog HIL API",
     "version": "7.0.0",
-    "description": "NEOMA Bio-Life Science v7.0.0 — 23 Non-Clinical R&D Domains running on the Analog HIL Cluster (response examples are real responses captured on 2026-12-14, shown unedited). Strictly ZERO_PII_SCALAR_ONLY. Each domain request is measured by exactly one node, chosen round-robin among the nodes alive in the last cluster ping (`routed_node`, `target_channel`, `telemetry.active_nodes = 1`).\n\n### Language-Model (LLM) Grounding\nP-CAM is not a language model. It gives LLMs and AI agents a source of physically measured facts.\n- **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP) or the REST domain routes; every answer is a live, sealed hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`), so a model can cite measured values instead of generating them.\n- **Hallucination control:** when the hardware cannot measure, the gateway returns `HTTP 503` instead of a fabricated value. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.\n- **Embodied state (Brain-Spine):** every successful `/v1/*` POST response carries `cognitive_synthesis`, a one-line log of the measured Spine state handed to the client-side embodied language model (Brain). The gateway itself runs no language model.\n\n### Third-party seal verification\nEvery domain and Ising response carries `seal_payload`, `seal_seq`, `seal_unix_ns`, `ed25519_signature` and `signing_public_key_ed25519` (also in `GET /v1/telemetry`). Verify the Ed25519 signature over the UTF-8 bytes of `seal_payload` with that public key, recompute `hardware_seal_id` = SHA-256(`seal_payload`), and recompute the resonance metrics from the published `measured_us`, `entropy_ent` and `adc_raw_16bit` (zeta to 6 decimals). `gw_hmac_seal` (deprecated alias `puf_dynamic_seal`) is a gateway HMAC that only the operator can verify. Resonance metrics (Q, f_eff, C, R, dielectric_charge_uv) are gateway model metrics, not direct frequency/capacitance/resistance measurements. Track mapping: `/v1/pharma/predict` (and alias) always returns `track: PHYSICAL_INDUSTRIAL`; only `/v1/bio/*` routes return `BIO_LIFE_SCIENCE` (with `regulatory_scope` and `phi_retention`).",
+    "description": "NEOMA Bio-Life Science v7.0.0 — 22 Non-Clinical R&D Domains running on the Analog HIL Cluster (response examples are real responses captured on 2026-12-14; Molecular-Docking and Enzyme-Kinetics re-captured on 2026-12-29; shown unedited). Strictly ZERO_PII_SCALAR_ONLY. Each domain request is measured by exactly one node, chosen round-robin among the nodes alive in the last cluster ping (`routed_node`, `target_channel`, `telemetry.active_nodes = 1`).\n\n### Language-Model (LLM) Grounding\nP-CAM is not a language model. It gives LLMs and AI agents a source of physically measured facts.\n- **Grounding via MCP / API:** agents call `POST /mcp` (MCP Streamable HTTP) or the REST domain routes; every answer is a live, sealed hardware measurement (`v_out_measured_v`, `measured_us`, `entropy_ent`, `ok_mask`, `routed_node`), so a model can cite measured values instead of generating them.\n- **Hallucination control:** when the hardware cannot measure, the gateway returns `HTTP 503` instead of a fabricated value. This constrains hallucination about the physical state; it does not verify the model's own reasoning text.\n- **Embodied state (Brain-Spine):** every successful `/v1/*` POST response carries `cognitive_synthesis`, a one-line log of the measured Spine state handed to the client-side embodied language model (Brain). The gateway itself runs no language model.\n\n### Third-party seal verification\nEvery domain response carries `seal_payload`, `seal_seq`, `seal_unix_ns`, `ed25519_signature` and `signing_public_key_ed25519` (also in `GET /v1/telemetry`). Verify the Ed25519 signature over the UTF-8 bytes of `seal_payload` with that public key, recompute `hardware_seal_id` = SHA-256(`seal_payload`), and recompute the resonance metrics from the published `measured_us`, `entropy_ent` and `adc_raw_16bit` (zeta to 6 decimals). `gw_hmac_seal` (deprecated alias `puf_dynamic_seal`) is a gateway HMAC that only the operator can verify. Resonance metrics (Q, f_eff, C, R, dielectric_charge_uv) are gateway model metrics, not direct frequency/capacitance/resistance measurements. Track mapping: `/v1/pharma/predict` (and alias) always returns `track: PHYSICAL_INDUSTRIAL`; only `/v1/bio/*` routes return `BIO_LIFE_SCIENCE` (with `regulatory_scope` and `phi_retention`).",
     "contact": {
       "name": "NEOMA Bio-Life Science R&D Team",
       "email": "engineering@neoma-pcam.com",
@@ -23,11 +23,11 @@
     },
     {
       "name": "Drug Discovery",
-      "description": "Molecular Docking Ising, LNP Formulation, Microfluidic PK/PD Twin & Lyophilization Stability (B9-B12)"
+      "description": "Molecular Docking, LNP Formulation, Microfluidic PK/PD Twin & Lyophilization Stability (B9-B12)"
     },
     {
-      "name": "MedTech, Genomics & CGT",
-      "description": "Neuro-Modulation Sync, CRISPR Ising, Downstream TFF Filtration & 3D Bioprinting Rheology (B13-B16)"
+      "name": "MedTech & CGT",
+      "description": "Neuro-Modulation Sync, Downstream TFF Filtration & 3D Bioprinting Rheology (B13, B15-B16)"
     },
     {
       "name": "Cosmetics & Transdermal",
@@ -35,7 +35,7 @@
     },
     {
       "name": "FoodTech & Fermentation",
-      "description": "Precision Fermentation, Enzyme Kinetics/Probiotic Ising & Food Rheology Encapsulation (B19-B21)"
+      "description": "Precision Fermentation, Enzyme Kinetics/Probiotic Equilibrium & Food Rheology Encapsulation (B19-B21)"
     },
     {
       "name": "Elite Sports & Equine",
@@ -1422,8 +1422,8 @@
         "tags": [
           "Drug Discovery"
         ],
-        "summary": "B9 | Molecular Docking Ising Optimizer",
-        "description": "Zero-PRNG analog Ising ground-state conformational solver for ligand-pocket binding free energy and conformational damping. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "summary": "B9 | Molecular Docking Equilibrium Measurement",
+        "description": "Zero-PRNG physical equilibrium measurement of ligand-pocket binding free energy and conformational damping on the analog substrate. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "solve_molecular_docking",
         "requestBody": {
           "required": false,
@@ -1458,7 +1458,7 @@
               },
               "examples": {
                 "Example_1": {
-                  "summary": "Canonical B9 | Molecular Docking Ising Optimizer payload",
+                  "summary": "Canonical B9 | Molecular Docking Equilibrium Measurement payload",
                   "value": {
                     "ligand_mw_da": 420.0,
                     "binding_pocket_hydrophobicity": 0.68,
@@ -1479,73 +1479,129 @@
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "cluster_alive_mask": "0x13",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 2002.60us measured silicon reflex -> Brain: Molecular-Docking-Ising equilibrium state handed to embodied LM (Zero-PRNG)",
-                  "control_intensity": 0.0028,
+                  "architecture": "Analog HIL Gateway",
+                  "cluster_alive_mask": "0x10",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: P-CAM HIL (mask 0x10) 137.20us measured silicon reflex -> Brain: Molecular-Docking equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0037,
                   "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
-                  "dielectric_charge_uv": 9063.86,
-                  "domain": "Molecular-Docking-Ising",
-                  "ed25519_signature": "8af96274c482a1a6ef610890e0b0c4f6c60b7c94453221a73cc6662d194e431f7e403016d7dbb638c316600429c765167b826a045a667cc94be2cc5eb6ed6400",
-                  "effective_capacitance_pf": 282.7308,
-                  "effective_resistance_kohm": 0.001,
-                  "effective_resonant_freq_hz": 299999.989,
-                  "entropy_ent": 0.0007,
+                  "diagnosis": {
+                    "codes": [
+                      {
+                        "code": "CLUSTER_HEALTHY",
+                        "observed": {
+                          "baseline_mask": "0x10",
+                          "cluster_alive_mask": "0x10"
+                        },
+                        "severity": "ok"
+                      },
+                      {
+                        "code": "SETTLED_FAST",
+                        "observed": {
+                          "measured_us": 137.2,
+                          "routed_node": "HIL_NODE_5",
+                          "window_us": 2000
+                        },
+                        "severity": "ok"
+                      },
+                      {
+                        "code": "SIGNAL_NORMAL",
+                        "observed": {
+                          "adc_raw_16bit": 240,
+                          "target_excitation_v": 1.5262
+                        },
+                        "severity": "ok"
+                      }
+                    ],
+                    "derived": true,
+                    "next_steps": [
+                      {
+                        "action": "none",
+                        "detail": "No action needed."
+                      }
+                    ],
+                    "sealed": false,
+                    "state": "HEALTHY",
+                    "summary": "Measurement is normal.",
+                    "version": "1"
+                  },
+                  "dielectric_charge_uv": 12085.15,
+                  "domain": "Molecular-Docking",
+                  "ed25519_signature": "3e7565e7301ca3e9df653117b53ccd7f134d0543c236c0e4f0b38d461b84982510ec43bd5f3a28c45162dfaadbdc02bd08e4622fe3a3e1f72fa6830988cf580a",
+                  "effective_capacitance_pf": 283.6806,
+                  "effective_resistance_kohm": 0.0146,
+                  "effective_resonant_freq_hz": 299997.755,
+                  "entropy_ent": 0.0006,
                   "f_carrier_hz": 300000.0,
                   "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "freq_shift_hz": -0.011,
-                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-E8C59832B9A40A4F0A62949FAB53295C",
-                  "hardware_reflex_ms": 2.0026,
-                  "hardware_seal_id": "SEAL-450034001751333332343933-D979FB2D797F59D15968CEC9DECE5673CD4C22C37E6B1E9EB3F1C7FED94167C2",
-                  "mean_node_measured_us": 2002.6,
-                  "measured_us": 2002.6,
+                  "freq_shift_hz": -2.245,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-B71DE38B63FC360CCB66A2FD4166218D",
+                  "hardware_reflex_ms": 0.1372,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-18F83F653271D8E86EB331522DA2E8B65FDE4AF3ACE25A7A00165AD4F109F146",
+                  "mean_node_measured_us": 137.2,
+                  "measured_us": 137.2,
                   "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 180,
-                      "bus_slot": "HIL_NODE_1",
-                      "entropy_ent": 0.0007,
-                      "measured_us": 2002.6,
-                      "node_index": 0,
+                      "adc_raw_16bit": 240,
+                      "bus_slot": "HIL_NODE_5",
+                      "entropy_ent": 0.0006,
+                      "measured_us": 137.2,
+                      "node_index": 4,
                       "ovp_tripped": false,
                       "status_code": 0,
-                      "target_excitation_v": 1.9883,
-                      "v_out_measured_v": 0.0091
+                      "target_excitation_v": 1.5262,
+                      "v_out_measured_v": 0.0121
                     }
                   ],
-                  "ok_mask": "0x01",
+                  "ok_mask": "0x10",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-E8C59832B9A40A4F0A62949FAB53295C",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-B71DE38B63FC360CCB66A2FD4166218D",
+                  "q12": {
+                    "CTRL": 15,
+                    "ENT": 2,
+                    "SETTLE": 281,
+                    "VOUT": 50,
+                    "derived": true,
+                    "hex": {
+                      "CTRL": "0x000F",
+                      "ENT": "0x0002",
+                      "SETTLE": "0x0119",
+                      "VOUT": "0x0032"
+                    },
+                    "scale": 4096,
+                    "sealed": false,
+                    "source_node": "HIL_NODE_5"
+                  },
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "resonance_q_index": 1886.0858,
-                  "routed_node": "HIL_NODE_1",
+                  "resonance_q_index": 129.2304,
+                  "routed_node": "HIL_NODE_5",
                   "routing": "round_robin_1to1",
-                  "seal_payload": "HIL5-Molecular-Docking-Ising-450034001751333332343933-104-1797247007158035100-0.0091-0.0007-2002.60-180-HIL_NODE_1-1.9883",
-                  "seal_popw": "SEAL-POPW-45003400-D979FB2D797F59D15968CEC9DECE5673",
-                  "seal_seq": 104,
-                  "seal_unix_ns": "1797247007158035100",
+                  "seal_payload": "HIL5-Molecular-Docking-450034001751333332343933-3-1798517416980873900-0.0121-0.0006-137.20-240-HIL_NODE_5-1.5262",
+                  "seal_popw": "SEAL-POPW-45003400-18F83F653271D8E86EB331522DA2E8B6",
+                  "seal_seq": 3,
+                  "seal_unix_ns": "1798517416980873900",
                   "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
-                  "target_channel": 0,
+                  "target_channel": 4,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0007,
+                    "entropy_ent": 0.0006,
                     "hardware_connected": true,
                     "hardware_uid": "450034001751333332343933",
-                    "measured_us": 2002.6,
-                    "routed_node": "HIL_NODE_1",
-                    "target_channel": 0,
-                    "uart_rtt_ms": 30.798,
-                    "v_out_measured_v": 0.0091
+                    "measured_us": 137.2,
+                    "routed_node": "HIL_NODE_5",
+                    "target_channel": 4,
+                    "uart_rtt_ms": 8.101,
+                    "v_out_measured_v": 0.0121
                   },
                   "track": "BIO_LIFE_SCIENCE",
-                  "uart_rtt_ms": 30.798,
-                  "v_out_measured_v": 0.0091,
+                  "uart_rtt_ms": 8.101,
+                  "v_out_measured_v": 0.0121,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.000265
+                  "zeta": 0.003869
                 }
               }
             }
@@ -1560,7 +1616,7 @@
                 "example": {
                   "error": "UNAUTHORIZED",
                   "code": 401,
-                  "domain": "Molecular-Docking-Ising",
+                  "domain": "Molecular-Docking",
                   "message": "Valid API key or RapidAPI proxy secret required."
                 }
               }
@@ -2068,7 +2124,7 @@
     "/v1/bio/neuro-modulation": {
       "post": {
         "tags": [
-          "MedTech, Genomics & CGT"
+          "MedTech & CGT"
         ],
         "summary": "B13 | Neuro-Modulation Phase Sync",
         "description": "Closed-loop neural oscillation phase cancellation damping, anti-phase gain, and electrode thermal drift safety guard. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
@@ -2227,172 +2283,10 @@
         }
       }
     },
-    "/v1/bio/genomic-ising": {
-      "post": {
-        "tags": [
-          "MedTech, Genomics & CGT"
-        ],
-        "summary": "B14 | Genomic CRISPR Ising Optimizer",
-        "description": "Analog Ising ground-state gRNA spacer optimization, off-target suppression ratio, and cleavage specificity damping. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
-        "operationId": "solve_genomic_ising",
-        "requestBody": {
-          "required": false,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "gc_content_pct": {
-                    "type": "number",
-                    "example": 52.0
-                  },
-                  "off_target_candidates": {
-                    "type": "number",
-                    "example": 3
-                  },
-                  "spacer_length_nt": {
-                    "type": "number",
-                    "example": 20
-                  },
-                  "secondary_structure_dg": {
-                    "type": "number",
-                    "example": -2.8
-                  }
-                }
-              },
-              "example": {
-                "gc_content_pct": 52.0,
-                "off_target_candidates": 3,
-                "spacer_length_nt": 20,
-                "secondary_structure_dg": -2.8
-              },
-              "examples": {
-                "Example_1": {
-                  "summary": "Canonical B14 | Genomic CRISPR Ising Optimizer payload",
-                  "value": {
-                    "gc_content_pct": 52.0,
-                    "off_target_candidates": 3,
-                    "spacer_length_nt": 20,
-                    "secondary_structure_dg": -2.8
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Live hardware measurement (example captured from the live board).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HilDomainResponse"
-                },
-                "example": {
-                  "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "cluster_alive_mask": "0x13",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 223.90us measured silicon reflex -> Brain: Genomic-CRISPR-Ising equilibrium state handed to embodied LM (Zero-PRNG)",
-                  "control_intensity": 0.0042,
-                  "coupling_regime": "WAVE_RESONANCE_COUPLED",
-                  "damping_regime": "RESONANT_UNDERDAMPED",
-                  "dielectric_charge_uv": 13696.5,
-                  "domain": "Genomic-CRISPR-Ising",
-                  "ed25519_signature": "ccf072fc439a8acb84cc7f19bc1e78bd8d1e68ed1812e3730091a361f1a715814015985eef1ae0c4050a9131bb50b60bc43b07df005771044d24027370df9a04",
-                  "effective_capacitance_pf": 284.1347,
-                  "effective_resistance_kohm": 0.0089,
-                  "effective_resonant_freq_hz": 299999.157,
-                  "entropy_ent": 0.0006,
-                  "f_carrier_hz": 300000.0,
-                  "failover_skipped_nodes": [],
-                  "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "freq_shift_hz": -0.843,
-                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-786809E40A1AE59C2DB6D3B128837DA3",
-                  "hardware_reflex_ms": 0.2239,
-                  "hardware_seal_id": "SEAL-450034001751333332343933-0EBFC8D8326ED441D6A27072BE2EBD02C31EB9D5D283EA41FA65D3EA1A38524C",
-                  "mean_node_measured_us": 223.9,
-                  "measured_us": 223.9,
-                  "measurement_excluded_nodes": [],
-                  "nodes": [
-                    {
-                      "adc_raw_16bit": 272,
-                      "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0006,
-                      "measured_us": 223.9,
-                      "node_index": 4,
-                      "ovp_tripped": false,
-                      "status_code": 0,
-                      "target_excitation_v": 1.4355,
-                      "v_out_measured_v": 0.0137
-                    }
-                  ],
-                  "ok_mask": "0x10",
-                  "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-786809E40A1AE59C2DB6D3B128837DA3",
-                  "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "resonance_q_index": 210.8942,
-                  "routed_node": "HIL_NODE_5",
-                  "routing": "round_robin_1to1",
-                  "seal_payload": "HIL5-Genomic-CRISPR-Ising-450034001751333332343933-109-1797247007337938400-0.0137-0.0006-223.90-272-HIL_NODE_5-1.4355",
-                  "seal_popw": "SEAL-POPW-45003400-0EBFC8D8326ED441D6A27072BE2EBD02",
-                  "seal_seq": 109,
-                  "seal_unix_ns": "1797247007337938400",
-                  "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
-                  "status": "hardware_measured_5node_hil",
-                  "target_channel": 4,
-                  "telemetry": {
-                    "active_nodes": 1,
-                    "entropy_ent": 0.0006,
-                    "hardware_connected": true,
-                    "hardware_uid": "450034001751333332343933",
-                    "measured_us": 223.9,
-                    "routed_node": "HIL_NODE_5",
-                    "target_channel": 4,
-                    "uart_rtt_ms": 7.884,
-                    "v_out_measured_v": 0.0137
-                  },
-                  "track": "BIO_LIFE_SCIENCE",
-                  "uart_rtt_ms": 7.884,
-                  "v_out_measured_v": 0.0137,
-                  "zero_cpu_substitution": true,
-                  "zero_prng_deterministic": true,
-                  "zeta": 0.002371
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Missing / invalid API key (requests through the public tunnel).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UnauthorizedResponse"
-                },
-                "example": {
-                  "error": "UNAUTHORIZED",
-                  "code": 401,
-                  "domain": "Genomic-CRISPR-Ising",
-                  "message": "Valid API key or RapidAPI proxy secret required."
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Hardware could not measure (fail-closed, no simulated fallback).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HardwareUnavailableResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/bio/downstream-filtration": {
       "post": {
         "tags": [
-          "MedTech, Genomics & CGT"
+          "MedTech & CGT"
         ],
         "summary": "B15 | Downstream TFF Filtration",
         "description": "CGT viral vector tangential flow filtration membrane fouling damping, capsid integrity retention, and optimal flux. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
@@ -2554,7 +2448,7 @@
     "/v1/bio/bioprinting-rheology": {
       "post": {
         "tags": [
-          "MedTech, Genomics & CGT"
+          "MedTech & CGT"
         ],
         "summary": "B16 | Bioprinting Scaffold Rheology",
         "description": "3D bioink nozzle shear-thinning damping, cell viability retention, and thermal nutrient uniformity controller. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
@@ -3204,8 +3098,8 @@
         "tags": [
           "FoodTech & Fermentation"
         ],
-        "summary": "B20 | Enzyme Kinetics & Probiotic Ising",
-        "description": "Catalytic stability damping, thermal denaturation margin, and multi-strain probiotic symbiosis Ising ground-state energy. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
+        "summary": "B20 | Enzyme Kinetics & Probiotic Equilibrium",
+        "description": "Catalytic stability damping, thermal denaturation margin, and multi-strain probiotic symbiosis, measured as a physical equilibrium state. All fields are optional; empty JSON ({}), partial payloads, and state_scalars arrays normalize deterministically to HTTP 200 OK.",
         "operationId": "solve_enzyme_kinetics",
         "requestBody": {
           "required": false,
@@ -3240,7 +3134,7 @@
               },
               "examples": {
                 "Example_1": {
-                  "summary": "Canonical B20 | Enzyme Kinetics & Probiotic Ising payload",
+                  "summary": "Canonical B20 | Enzyme Kinetics & Probiotic Equilibrium payload",
                   "value": {
                     "reaction_temp_c": 42.0,
                     "substrate_conc_mm": 25.0,
@@ -3261,73 +3155,129 @@
                   "$ref": "#/components/schemas/HilDomainResponse"
                 },
                 "example": {
-                  "architecture": "5-Node Parallel Analog HIL Cluster",
-                  "cluster_alive_mask": "0x13",
-                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: 5-Node P-CAM HIL (mask 0x13) 112.00us measured silicon reflex -> Brain: Enzyme-Kinetics-Ising equilibrium state handed to embodied LM (Zero-PRNG)",
-                  "control_intensity": 0.0034,
+                  "architecture": "Analog HIL Gateway",
+                  "cluster_alive_mask": "0x10",
+                  "cognitive_synthesis": "[NEOMA Brain-Spine] Spine: P-CAM HIL (mask 0x10) 535.30us measured silicon reflex -> Brain: Enzyme-Kinetics equilibrium state handed to embodied LM (Zero-PRNG)",
+                  "control_intensity": 0.0039,
                   "coupling_regime": "WAVE_RESONANCE_COUPLED",
                   "damping_regime": "RESONANT_UNDERDAMPED",
-                  "dielectric_charge_uv": 11229.11,
-                  "domain": "Enzyme-Kinetics-Ising",
-                  "ed25519_signature": "acaf8051266e2bba77463e6bad58c1df1494069718f7806c7e37fd69ca12c53ddac762e30e2c3219f6ddf2c3c212e05fa7e188482e1f70b13c93a02c4fe04901",
-                  "effective_capacitance_pf": 283.6062,
-                  "effective_resistance_kohm": 0.0179,
-                  "effective_resonant_freq_hz": 299996.631,
-                  "entropy_ent": 0.0005,
+                  "diagnosis": {
+                    "codes": [
+                      {
+                        "code": "CLUSTER_HEALTHY",
+                        "observed": {
+                          "baseline_mask": "0x10",
+                          "cluster_alive_mask": "0x10"
+                        },
+                        "severity": "ok"
+                      },
+                      {
+                        "code": "SETTLED_SLOW",
+                        "observed": {
+                          "measured_us": 535.3,
+                          "routed_node": "HIL_NODE_5",
+                          "window_us": 2000
+                        },
+                        "severity": "notice"
+                      },
+                      {
+                        "code": "SIGNAL_NORMAL",
+                        "observed": {
+                          "adc_raw_16bit": 256,
+                          "target_excitation_v": 1.4685
+                        },
+                        "severity": "ok"
+                      }
+                    ],
+                    "derived": true,
+                    "next_steps": [
+                      {
+                        "action": "repeat_request",
+                        "detail": "Repeat the call if a faster-settled reading is needed."
+                      }
+                    ],
+                    "sealed": false,
+                    "state": "ATTENTION",
+                    "summary": "HIL_NODE_5 settled, but slower than usual.",
+                    "version": "1"
+                  },
+                  "dielectric_charge_uv": 12890.82,
+                  "domain": "Enzyme-Kinetics",
+                  "ed25519_signature": "bfb1849d1cd46f7ce105c3ea149f3a4601cb026093398f47ee9e402c2fb30f7f829c3b145b86066c2dd1a8e6d9c367eab456c08cd0414f2f020b3157c1bbb709",
+                  "effective_capacitance_pf": 283.9186,
+                  "effective_resistance_kohm": 0.0037,
+                  "effective_resonant_freq_hz": 299999.852,
+                  "entropy_ent": 0.0007,
                   "f_carrier_hz": 300000.0,
                   "failover_skipped_nodes": [],
                   "firewall_guard": "ACTIVE_GW_HMAC_GUARD",
-                  "freq_shift_hz": -3.369,
-                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-F19493FA0C2A0792FFB41FF594248C53",
-                  "hardware_reflex_ms": 0.112,
-                  "hardware_seal_id": "SEAL-450034001751333332343933-ED5ADB4152F5A45ACBBCDA0929A36D3DEE58EBBD443FBB45FB18C4A23286673F",
-                  "mean_node_measured_us": 112.0,
-                  "measured_us": 112.0,
+                  "freq_shift_hz": -0.148,
+                  "gw_hmac_seal": "SEAL-PCAM-ENCLAVE-46DE2AFD9C470ADA81E347E4DD9524BD",
+                  "hardware_reflex_ms": 0.5353,
+                  "hardware_seal_id": "SEAL-450034001751333332343933-BB169B20D1075D46F92344DFA368D606C07BFF1ED4A73A04F2C71A71934E2954",
+                  "mean_node_measured_us": 535.3,
+                  "measured_us": 535.3,
                   "measurement_excluded_nodes": [],
                   "nodes": [
                     {
-                      "adc_raw_16bit": 223,
+                      "adc_raw_16bit": 256,
                       "bus_slot": "HIL_NODE_5",
-                      "entropy_ent": 0.0005,
-                      "measured_us": 112.0,
+                      "entropy_ent": 0.0007,
+                      "measured_us": 535.3,
                       "node_index": 4,
                       "ovp_tripped": false,
                       "status_code": 0,
                       "target_excitation_v": 1.4685,
-                      "v_out_measured_v": 0.0112
+                      "v_out_measured_v": 0.0129
                     }
                   ],
                   "ok_mask": "0x10",
                   "phi_retention": "ZERO_PII_SCALAR_ONLY",
-                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-F19493FA0C2A0792FFB41FF594248C53",
+                  "puf_dynamic_seal": "SEAL-PCAM-ENCLAVE-46DE2AFD9C470ADA81E347E4DD9524BD",
+                  "q12": {
+                    "CTRL": 16,
+                    "ENT": 3,
+                    "SETTLE": 1096,
+                    "VOUT": 53,
+                    "derived": true,
+                    "hex": {
+                      "CTRL": "0x0010",
+                      "ENT": "0x0003",
+                      "SETTLE": "0x0448",
+                      "VOUT": "0x0035"
+                    },
+                    "scale": 4096,
+                    "sealed": false,
+                    "source_node": "HIL_NODE_5"
+                  },
                   "regulatory_scope": "NON_CLINICAL_RND_AND_DIGITAL_TWIN_ONLY",
-                  "resonance_q_index": 105.5048,
+                  "resonance_q_index": 504.1555,
                   "routed_node": "HIL_NODE_5",
                   "routing": "round_robin_1to1",
-                  "seal_payload": "HIL5-Enzyme-Kinetics-Ising-450034001751333332343933-115-1797247007568945200-0.0112-0.0005-112.00-223-HIL_NODE_5-1.4685",
-                  "seal_popw": "SEAL-POPW-45003400-ED5ADB4152F5A45ACBBCDA0929A36D3D",
-                  "seal_seq": 115,
-                  "seal_unix_ns": "1797247007568945200",
+                  "seal_payload": "HIL5-Enzyme-Kinetics-450034001751333332343933-4-1798517417012512500-0.0129-0.0007-535.30-256-HIL_NODE_5-1.4685",
+                  "seal_popw": "SEAL-POPW-45003400-BB169B20D1075D46F92344DFA368D606",
+                  "seal_seq": 4,
+                  "seal_unix_ns": "1798517417012512500",
                   "signing_public_key_ed25519": "f28c8e2819f411a2ddf357cac199e65b37a1419cda9d385ad60025d5be3e2ba3",
                   "status": "hardware_measured_5node_hil",
                   "target_channel": 4,
                   "telemetry": {
                     "active_nodes": 1,
-                    "entropy_ent": 0.0005,
+                    "entropy_ent": 0.0007,
                     "hardware_connected": true,
                     "hardware_uid": "450034001751333332343933",
-                    "measured_us": 112.0,
+                    "measured_us": 535.3,
                     "routed_node": "HIL_NODE_5",
                     "target_channel": 4,
-                    "uart_rtt_ms": 8.397,
-                    "v_out_measured_v": 0.0112
+                    "uart_rtt_ms": 6.841,
+                    "v_out_measured_v": 0.0129
                   },
                   "track": "BIO_LIFE_SCIENCE",
-                  "uart_rtt_ms": 8.397,
-                  "v_out_measured_v": 0.0112,
+                  "uart_rtt_ms": 6.841,
+                  "v_out_measured_v": 0.0129,
                   "zero_cpu_substitution": true,
                   "zero_prng_deterministic": true,
-                  "zeta": 0.004739
+                  "zeta": 0.000992
                 }
               }
             }
@@ -3342,7 +3292,7 @@
                 "example": {
                   "error": "UNAUTHORIZED",
                   "code": 401,
-                  "domain": "Enzyme-Kinetics-Ising",
+                  "domain": "Enzyme-Kinetics",
                   "message": "Valid API key or RapidAPI proxy secret required."
                 }
               }
@@ -3949,7 +3899,7 @@
             "enum": [
               "Ed25519 over UTF-8 seal_payload"
             ],
-            "description": "How ed25519_signature in domain / Ising responses is produced."
+            "description": "How ed25519_signature in domain responses is produced."
           }
         },
         "required": [
@@ -4330,7 +4280,7 @@
           },
           "seal_payload": {
             "type": "string",
-            "description": "Exact UTF-8 message that is signed and hashed. Domain calls: 'HIL5-{domain}-{hardware_uid}-{seal_seq}-{seal_unix_ns}-{v_out_measured_v:.4f}-{entropy_ent:.4f}-{measured_us:.2f}-{adc_raw_16bit}-{routed_node}-{target_excitation_v:.4f}'. Ising: '...-{measured_us:.2f}-{spins as +/-}-{measured_state_energy:.4f}'. hardware_seal_id = 'SEAL-' + hardware_uid + '-' + SHA256(seal_payload) (uppercase hex); seal_popw = 'SEAL-POPW-' + hardware_uid[:8] + '-' + first 32 of that hash."
+            "description": "Exact UTF-8 message that is signed and hashed. Domain calls: 'HIL5-{domain}-{hardware_uid}-{seal_seq}-{seal_unix_ns}-{v_out_measured_v:.4f}-{entropy_ent:.4f}-{measured_us:.2f}-{adc_raw_16bit}-{routed_node}-{target_excitation_v:.4f}'. hardware_seal_id = 'SEAL-' + hardware_uid + '-' + SHA256(seal_payload) (uppercase hex); seal_popw = 'SEAL-POPW-' + hardware_uid[:8] + '-' + first 32 of that hash."
           },
           "ed25519_signature": {
             "type": "string",
@@ -4353,244 +4303,6 @@
             "example": []
           }
         }
-      },
-      "IsingResponse": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string",
-            "example": "hardware_measured_5node_tdm_ising"
-          },
-          "domain": {
-            "type": "string"
-          },
-          "architecture": {
-            "type": "string"
-          },
-          "zero_cpu_substitution": {
-            "type": "boolean"
-          },
-          "zero_prng_deterministic": {
-            "type": "boolean"
-          },
-          "num_spins": {
-            "type": "integer"
-          },
-          "couplings_count": {
-            "type": "integer"
-          },
-          "tdm_sweeps": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 8,
-            "description": "TDM sweeps actually applied by the nodes (1..8). Default when omitted = 8 (node maximum); larger requests are clamped to 8."
-          },
-          "spins": {
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "enum": [
-                -1,
-                1
-              ]
-            }
-          },
-          "ground_state_energy": {
-            "type": "number",
-            "deprecated": true,
-            "description": "Deprecated alias of measured_state_energy (identical value). Despite the name it is not guaranteed to be the ground-state energy; see is_ground_state."
-          },
-          "magnetization": {
-            "type": "number"
-          },
-          "measured_us": {
-            "type": "number"
-          },
-          "hardware_reflex_ms": {
-            "type": "number"
-          },
-          "uart_rtt_ms": {
-            "type": "number"
-          },
-          "v_out_measured_v": {
-            "type": "number"
-          },
-          "entropy_ent": {
-            "type": "number",
-            "description": "Step-to-step ADC wave fluctuation index: mean |raw[k] - raw[k-1]| over the settling window, scaled *10000/65535 on the node and /10000 by the gateway (range 0..6.5535, 1e-4 resolution). Not a Shannon entropy."
-          },
-          "ok_mask": {
-            "type": "string",
-            "pattern": "^0x[0-9a-fA-F]{2}$"
-          },
-          "seal_popw": {
-            "type": "string",
-            "description": "Gateway-level SHA-256 short seal (first 32 hex) of the same measurement message."
-          },
-          "hardware_seal_id": {
-            "type": "string",
-            "description": "Gateway-level SHA-256 digest of the measurement message (domain, uid, seq, timestamp, v_out, entropy_ent, measured_us)."
-          },
-          "puf_dynamic_seal": {
-            "type": "string",
-            "deprecated": true,
-            "description": "Deprecated alias of gw_hmac_seal (identical value), kept for backward compatibility. Not an on-chip PUF or enclave output."
-          },
-          "firewall_guard": {
-            "type": "string",
-            "enum": [
-              "ACTIVE_GW_HMAC_GUARD"
-            ],
-            "description": "Gateway-level HMAC integrity guard is active for this response (seals are computed by the gateway, not on-chip)."
-          },
-          "telemetry": {
-            "$ref": "#/components/schemas/HilTelemetryBlock"
-          },
-          "measured_state_energy": {
-            "type": "number",
-            "description": "Exact Hamiltonian energy of the measured spin vector, H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i) over the request's fields h_i and couplings J_ij (s_i in {-1, +1}), 4 decimals. It is the energy of the state the hardware returned, which is not necessarily the minimum."
-          },
-          "energy_convention": {
-            "type": "string",
-            "enum": [
-              "H = -sum(J_ij * s_i * s_j) - sum(h_i * s_i)"
-            ],
-            "description": "Sign convention used for measured_state_energy and exact_ground_energy."
-          },
-          "is_ground_state": {
-            "type": "boolean",
-            "nullable": true,
-            "description": "true if measured_state_energy equals the exact minimum found by exhaustive search (num_spins <= 20); null when not checked."
-          },
-          "exact_ground_energy": {
-            "type": "number",
-            "nullable": true,
-            "description": "Exact minimum of H by exhaustive search over all 2^n states (num_spins <= 20), 4 decimals; null when num_spins > 20."
-          },
-          "ground_state_check": {
-            "type": "string",
-            "enum": [
-              "exhaustive",
-              "not_checked_num_spins_gt_20"
-            ]
-          },
-          "nodes": {
-            "type": "array",
-            "description": "Participation of each node in this sweep (from ok_mask). The Ising reply carries aggregate measurements only, so per-node values are not reported.",
-            "items": {
-              "type": "object",
-              "required": [
-                "node_index",
-                "bus_slot",
-                "participated"
-              ],
-              "properties": {
-                "node_index": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 4
-                },
-                "bus_slot": {
-                  "type": "string",
-                  "enum": [
-                    "HIL_NODE_1",
-                    "HIL_NODE_2",
-                    "HIL_NODE_3",
-                    "HIL_NODE_4",
-                    "HIL_NODE_5"
-                  ]
-                },
-                "participated": {
-                  "type": "boolean"
-                }
-              }
-            }
-          },
-          "failover_skipped_nodes": {
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 4
-            },
-            "description": "Node indices absent from ok_mask for this sweep; their share of spins was measured on HIL_NODE_5 instead. Empty when all five participated."
-          },
-          "gw_hmac_seal": {
-            "type": "string",
-            "pattern": "^SEAL-PCAM-ENCLAVE-[0-9A-F]{32}$",
-            "description": "Gateway-level integrity seal: 'SEAL-PCAM-ENCLAVE-' + first 32 hex (uppercase) of HMAC-SHA256(server secret, seal_payload). Verifiable only by the operator (needs the server secret); use ed25519_signature for third-party verification."
-          },
-          "seal_seq": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 65535,
-            "description": "Link sequence number of the measurement (also inside seal_payload)."
-          },
-          "seal_unix_ns": {
-            "type": "string",
-            "pattern": "^[0-9]+$",
-            "description": "Gateway UNIX timestamp in nanoseconds at sealing (decimal string; also inside seal_payload)."
-          },
-          "seal_payload": {
-            "type": "string",
-            "description": "Exact UTF-8 message that is signed and hashed. Domain calls: 'HIL5-{domain}-{hardware_uid}-{seal_seq}-{seal_unix_ns}-{v_out_measured_v:.4f}-{entropy_ent:.4f}-{measured_us:.2f}-{adc_raw_16bit}-{routed_node}-{target_excitation_v:.4f}'. Ising: '...-{measured_us:.2f}-{spins as +/-}-{measured_state_energy:.4f}'. hardware_seal_id = 'SEAL-' + hardware_uid + '-' + SHA256(seal_payload) (uppercase hex); seal_popw = 'SEAL-POPW-' + hardware_uid[:8] + '-' + first 32 of that hash."
-          },
-          "ed25519_signature": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{128}$",
-            "description": "Ed25519 signature (64 bytes, lowercase hex) over the UTF-8 bytes of seal_payload. Verify with signing_public_key_ed25519 (also published by GET /v1/telemetry); no secret is needed."
-          },
-          "signing_public_key_ed25519": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "description": "Gateway Ed25519 public key (32 bytes, lowercase hex). Persistent across restarts; same value as GET /v1/telemetry."
-          },
-          "cognitive_synthesis": {
-            "type": "string",
-            "description": "Deterministic one-line template built from domain, measured_us and the mask fields of this response (no language model runs in the gateway)."
-          },
-          "diagnosis": {
-            "$ref": "#/components/schemas/Diagnosis"
-          }
-        },
-        "required": [
-          "status",
-          "domain",
-          "architecture",
-          "zero_cpu_substitution",
-          "zero_prng_deterministic",
-          "num_spins",
-          "couplings_count",
-          "tdm_sweeps",
-          "spins",
-          "ground_state_energy",
-          "magnetization",
-          "measured_us",
-          "hardware_reflex_ms",
-          "uart_rtt_ms",
-          "v_out_measured_v",
-          "entropy_ent",
-          "ok_mask",
-          "seal_popw",
-          "hardware_seal_id",
-          "puf_dynamic_seal",
-          "firewall_guard",
-          "telemetry",
-          "measured_state_energy",
-          "energy_convention",
-          "is_ground_state",
-          "exact_ground_energy",
-          "ground_state_check",
-          "nodes",
-          "failover_skipped_nodes",
-          "gw_hmac_seal",
-          "seal_seq",
-          "seal_unix_ns",
-          "seal_payload",
-          "ed25519_signature",
-          "signing_public_key_ed25519",
-          "cognitive_synthesis"
-        ]
       },
       "UnauthorizedResponse": {
         "type": "object",
@@ -4664,7 +4376,7 @@
       },
       "Diagnosis": {
         "type": "object",
-        "description": "Derived, unsealed rule-based reading of the measured fields of this same response (gateway rules, no language model). Never alters measured or sealed fields; absent on HTTP 503. The healthy baseline mask is reported in codes[].observed.baseline_mask. Settling and signal codes apply to routed domain calls; Ising results carry cluster codes only.",
+        "description": "Derived, unsealed rule-based reading of the measured fields of this same response (gateway rules, no language model). Never alters measured or sealed fields; absent on HTTP 503. The healthy baseline mask is reported in codes[].observed.baseline_mask. Settling and signal codes apply to routed domain calls.",
         "required": [
           "version",
           "derived",

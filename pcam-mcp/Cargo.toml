@@ -2,7 +2,7 @@
 name = "pcam-mcp"
 version = "0.1.0"
 edition = "2021"
-description = "NEOMA P-CAM Rust MCP Server for Non-Linear Equilibrium & 64-Spin Ising Offloading"
+description = "NEOMA P-CAM Rust MCP Server for Field-Sensing Sub-Millisecond Physical Equilibrium Diagnosis/Control"
 
 [dependencies]
 tokio = { version = "1", features = ["full"] }

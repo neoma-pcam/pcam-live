@@ -2,8 +2,8 @@
     "$schema": "https://apify.com/schemas/v1/actor.ide.json",
     "actorSpecification": 1,
     "name": "neoma-pcam-mcp",
-    "title": "NEOMA P-CAM: 10-Domain Physical AI, Trust Security & 64-Spin Ising MCP",
-    "description": "Physical Ising QUBO optimizer (sub-millisecond typical single-shot settling, ~6.8-50 ms for 8-sweep Ising), quant microstructure predictor, hardware-rooted physical trust gate, and EU AI Act compliance engine across 10 official domains with 5 specialized MCP tools.",
+    "title": "NEOMA P-CAM: 9-Domain Physical AI & Trust Security MCP",
+    "description": "Field-sensing based sub-millisecond physical equilibrium diagnosis/control (typical single-shot settling ~0.54 ms median), quant microstructure predictor, hardware-rooted physical trust gate, and EU AI Act compliance engine across 9 official domains with 4 specialized MCP tools.",
     "version": "1.0",
     "buildTag": "latest",
     "usesStandbyMode": true,
@@ -13,14 +13,14 @@
     },
     "inputSchema": {
         "title": "NEOMA P-CAM Actor Input Schema",
-        "description": "Batch or Standby execution input for NEOMA P-CAM 10-domain physical co-processor.",
+        "description": "Batch or Standby execution input for NEOMA P-CAM 9-domain physical co-processor.",
         "type": "object",
         "schemaVersion": 1,
         "properties": {
             "domain": {
                 "title": "Physical Domain",
                 "type": "string",
-                "description": "Target domain out of 10 official physical domains.",
+                "description": "Target domain out of 9 official physical domains.",
                 "default": "universal",
                 "editor": "select",
                 "enum": [
@@ -32,8 +32,7 @@
                     "mobility",
                     "chemistry",
                     "security",
-                    "governance",
-                    "ising"
+                    "governance"
                 ]
             },
             "flux_potential_v": {

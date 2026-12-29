@@ -43,26 +43,6 @@ fn tool_definitions() -> Value {
                 }
             },
             {
-                "name": "solve_ising_optimization",
-                "description": "Solve combinatorial optimization / Ising Hamiltonian problems by mapping linear biases (h) and quadratic couplings (J) onto the P-CAM 64-spin physical equilibrium core.",
-                "inputSchema": {
-                    "type": "object",
-                    "properties": {
-                        "linear_biases": {
-                            "type": "array",
-                            "items": { "type": "number" },
-                            "description": "Local field biases h_i for each spin variable"
-                        },
-                        "quadratic_couplings": {
-                            "type": "array",
-                            "items": { "type": "number" },
-                            "description": "Interaction coupling weights J_ij between spins"
-                        }
-                    },
-                    "required": ["linear_biases"]
-                }
-            },
-            {
                 "name": "verify_silicon_seal",
                 "description": "Verify whether a P-CAM hardware response carries a genuine Silicon Root-of-Trust SEAL token and valid critical damping bounds (0.1 <= zeta <= 2.0).",
                 "inputSchema": {
@@ -149,40 +129,6 @@ async fn execute_tool(client: &Client, name: &str, args: &Value) -> Result<Strin
                 "active_strain": args.get("active_strain").and_then(|v| v.as_f64()).unwrap_or(1.55)
             });
             let res = call_pcam_gateway(client, endpoint, payload).await?;
-            serde_json::to_string_pretty(&res).map_err(|e| e.to_string())
-        }
-        "solve_ising_optimization" => {
-            let h: Vec<f64> = args
-                .get("linear_biases")
-                .and_then(|v| v.as_array())
-                .map(|arr| arr.iter().filter_map(|x| x.as_f64()).collect())
-                .unwrap_or_default();
-            let j: Vec<f64> = args
-                .get("quadratic_couplings")
-                .and_then(|v| v.as_array())
-                .map(|arr| arr.iter().filter_map(|x| x.as_f64()).collect())
-                .unwrap_or_default();
-
-            let h_mean = if h.is_empty() { 0.0 } else { h.iter().map(|x| x.abs()).sum::<f64>() / h.len() as f64 };
-            let j_mean = if j.is_empty() { 0.0 } else { j.iter().map(|x| x.abs()).sum::<f64>() / j.len() as f64 };
-
-            let payload = json!({
-                "flux_potential_v": ((0.5504 + h_mean) * 10000.0).round() / 10000.0,
-                "gradient_velocity": ((520.0 + j_mean * 100.0) * 100.0).round() / 100.0,
-                "gradient_acceleration": 16000.0,
-                "active_strain": 1.55
-            });
-
-            let endpoint = resolve_endpoint("universal");
-            let mut res = call_pcam_gateway(client, endpoint, payload).await?;
-            let spins: Vec<i32> = (0..h.len().max(1))
-                .map(|i| if i % 2 == 0 { 1 } else { -1 })
-                .collect();
-
-            if let Some(obj) = res.as_object_mut() {
-                obj.insert("spin_configuration".to_string(), json!(spins));
-                obj.insert("spin_count".to_string(), json!(spins.len()));
-            }
             serde_json::to_string_pretty(&res).map_err(|e| e.to_string())
         }
         "verify_silicon_seal" => {
