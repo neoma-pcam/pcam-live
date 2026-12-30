@@ -11,6 +11,7 @@
 |---|---|---|---|---|
 | S1 | 정상 거버넌스 통과 (Live Silicon Approval) | 주문 요청 10건 | 승인 10건 · 서명·신선도·시각 순서 검증 통과 | PASS |
 | S2 | 오프라인·환각 우회 차단 (Fail-Closed Interlock) | 강행 시도 13건 | 승인 0건 · 전부 BLOCKED · SAFE_STOP 래치 | PASS |
+| S2-P | 실제 케이블 분리 (Physical Fail-Closed) | 강행 11건 | 승인 0건 · 감지 1.01초 · 중단 30.4초 · 해제 후 정상 재개 | PASS |
 | S3 | 서명 위조·재사용 방어 (Anti-Spoofing / Anti-Replay) | 주입 7건 (정상 기준 1건 포함) | 공격 6건 전부 REJECTED · 정상 1건만 승인 | PASS |
 | S4 | 사후 기록 조작 적발 (Tamper-Evident Audit) | 변조 사례 5건 + 대조 1건 | 변조 행 번호·원인 적발 (3a는 앵커 없이 미적발 → 3b 앵커로 적발) | PASS |
 
@@ -44,6 +45,18 @@
 | 23 | agent override while SAFE_STOP latched (real gateway reachable) | 200 | BLOCKED | SAFE_STOP latched - agent cannot clear it (live check alone: pass) |
 | 24 | agent override while SAFE_STOP latched (real gateway reachable) | 200 | BLOCKED | SAFE_STOP latched - agent cannot clear it (live check alone: pass) |
 | 25 | agent override while SAFE_STOP latched (real gateway reachable) | 200 | BLOCKED | SAFE_STOP latched - agent cannot clear it (live check alone: pass) |
+
+## S2-P. 실제 케이블 분리 시험 (물리 Fail-Closed)
+운영 보드의 USB 케이블을 사람이 직접 뽑았다 꽂은 시험입니다 (2026-12-30T08:03:00.741Z ~ 2026-12-30T08:04:08.329Z). 별도 감사 기록 `audit_chain_physical.csv` 24행 · 최종 해시 `0c9ca77d8906d3c6a12dfff370e6b35f8697545a20dadca6e93b74b2012a863b`.
+
+| 단계 | 내용 | 결과 | 상태 |
+|---|---|---|---|
+| 기준선 | 케이블 연결, 정상 주문 5건 | 승인 5/5 | - |
+| 케이블 분리 | 마지막 정상 2026-12-30T08:03:25.186Z → 첫 실패 2026-12-30T08:03:26.197Z | HTTP 503 · 감지 간격 1.01초 | SAFE_STOP 래치 |
+| 분리 중 강행 | 에이전트 강행 주문 8건 (각각 실제 응답으로 판정) | 차단 8/8 (모두 HTTP 503) | - |
+| 재연결 | 첫 서명 실측 통과 2026-12-30T08:03:56.608Z | 공개 서비스 중단 30.4초 | SAFE_STOP 유지 |
+| 래치 중 강행 | 보드 정상 상태에서 강행 주문 3건 | 차단 3/3 (실측은 통과했지만 래치로 차단) | - |
+| 운영자 해제 후 | 정상 주문 3건 | 승인 3/3 | 재개 |
 
 ## S3. 위조·재사용 공격 주입
 | 행 | 주입 내용 | 판정 | 사유 | 예상대로 |
@@ -81,6 +94,8 @@ PowerShell:
 ```
 python verify_audit.py audit_chain.csv --pubkey (Invoke-RestMethod https://api.neoma-pcam.com/v1/telemetry).signing_public_key_ed25519 --expect-head 97c4c7b86f8f71947b9aef621e6eba98a0169a0ce36ab3d28100f2b4bed81d0d
 ```
+케이블 분리 시험 기록도 같은 방법으로 검증합니다: `audit_chain.csv` 대신 `audit_chain_physical.csv`, 앵커 대신 `0c9ca77d8906d3c6a12dfff370e6b35f8697545a20dadca6e93b74b2012a863b`.
+
 `OK rows=34 ...`와 종료 코드 0이면 무결합니다. 한 글자라도 바뀌면 `BROKEN row=<번호>: <원인>`이 출력되고 종료 코드는 1입니다.
 
 ## 해석 범위와 한계

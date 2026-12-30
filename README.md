@@ -32,6 +32,7 @@
 | **Live hardware telemetry (public, no key)** | `GET https://api.neoma-pcam.com/v1/telemetry` |
 | **Domain index** | [§3 API Domains](#3-api-domains-38-live-hil-endpoints) · [NASA B0005 benchmark](#nasa-b0005-live-benchmark-168-discharge-cycles) |
 | **AI Governance Proof Suite (S1–S4 PASS)** | [Report](https://neoma-pcam.github.io/pcam-live/experiments/pcam_ai_governance_demo/governance_proof_report.html) · anchor head `97c4c7b8…` · [verify it yourself](#ai-governance-proof-suite-s1s4-pass) |
+| **S2-P real cable-pull test (PASS)** | Cable out → HTTP 503 detected in 1.01 s, 11/11 forced orders blocked, resumed only after operator reset · [`audit_chain_physical.csv`](experiments/pcam_ai_governance_demo/audit_chain_physical.csv) anchor `0c9ca77d…` |
 | **Language models (LLM)** | [LLM grounding and MCP](#language-model-llm-grounding) · MCP endpoint `POST https://api.neoma-pcam.com/mcp` |
 
 ### Language-Model (LLM) Grounding
