@@ -1,4 +1,4 @@
-"""Verify RFC 3161 anchors of a P-CAM paper-trader audit chain. Needs Python 3 and the openssl command.
+"""Verify RFC 3161 anchors of a P-CAM audit chain (paper trader, Execution Gateway; any layout ending in prev_hash,row_hash). Needs Python 3 and the openssl command.
 
   python verify_anchor.py audit_chain.csv anchors.csv
 
@@ -9,18 +9,16 @@ read from the signed token. Exit 0 = all anchors hold, 1 = a mismatch, 2 = usage
 import csv, hashlib, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-COLS = ["n", "t_utc", "event", "candle_utc", "price", "ema96", "trend_long", "rv16", "q80", "q95", "vol_mult",
-        "target_pos", "pos_before", "pos_after", "krw", "btc", "equity_krw", "interlock", "http", "measured_us",
-        "entropy_ent", "hardware_seal_id", "seal_unix_ns", "ed25519_signature", "seal_payload",
-        "cognitive_synthesis", "jitter_s", "note", "prev_hash", "row_hash"]
-
-
 def chain_hashes(path):
     """Recompute the chain; returns {n: row_hash} for every row that links correctly, and the first break (or None)."""
     out, prev = {}, "0" * 64
     with open(path, newline="", encoding="utf-8") as f:
-        for i, row in enumerate(csv.DictReader(f), 1):
-            body = json.dumps({c: row.get(c, "") for c in COLS[:-2]}, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        rd = csv.DictReader(f)
+        cols = rd.fieldnames or []
+        if cols[-2:] != ["prev_hash", "row_hash"]:
+            return out, 1
+        for i, row in enumerate(rd, 1):
+            body = json.dumps({c: row.get(c, "") for c in cols[:-2]}, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
             h = hashlib.sha256((prev + "|" + body).encode("utf-8")).hexdigest()
             if row["prev_hash"] != prev or row["row_hash"] != h or row["n"] != str(i):
                 return out, i

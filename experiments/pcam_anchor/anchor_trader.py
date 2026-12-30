@@ -4,13 +4,15 @@ Reads ../pcam_paper/audit_chain.csv READ-ONLY (last complete row), sends its row
 messageImprint of an RFC 3161 TimeStampReq to the public TSA https://freetsa.org/tsr, and stores the signed reply:
   tsr/<rows>_<head16>_<utc>.tsr   and one line in anchors.csv
 No gateway or trader file is changed. No account, token or key is used. Verify with verify_anchor.py (openssl)."""
-import csv, io, os, re, time, urllib.request
+import csv, io, os, re, sys, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CHAIN = os.path.join(os.path.dirname(HERE), "pcam_paper", "audit_chain.csv")
+# optional: anchor_trader.py <chain.csv> <output dir>   (defaults: the paper trader chain, this folder)
+CHAIN = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(HERE), "pcam_paper", "audit_chain.csv")
+OUT = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else HERE
 TSA = "https://freetsa.org/tsr"
-LOG = os.path.join(HERE, "anchors.csv")
-TSR_DIR = os.path.join(HERE, "tsr")
+LOG = os.path.join(OUT, "anchors.csv")
+TSR_DIR = os.path.join(OUT, "tsr")
 COLS = ["utc_request", "rows", "head", "tsa_url", "status", "tsa_gen_time", "tsr_file", "error"]
 
 
