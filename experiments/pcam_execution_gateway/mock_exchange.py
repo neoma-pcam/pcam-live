@@ -4,6 +4,7 @@
   env MOCK_API_KEY / MOCK_API_SECRET: the only credentials it accepts (HMAC-SHA256 signed orders)
 
 Fixed prices so tests are deterministic: BTCUSDT 94000, ETHUSDT 3300 (labelled mock prices).
+Also /api/v3/time, /api/v3/exchangeInfo (BTC step 0.00001, ETH 0.0001, min 5 USDT) and signed GET /api/v3/order lookup.
 Test controls (local only): POST /mock/fault {"mode": "ok"|"down"|"reject"}, GET /mock/orders."""
 import argparse, hashlib, hmac, json, os, threading, time, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -31,6 +32,24 @@ class H(BaseHTTPRequestHandler):
             if q.get("symbol") not in PRICES:
                 return self._send(400, {"code": -1121, "msg": "Invalid symbol."})
             return self._send(200, {"symbol": q["symbol"], "price": f"{PRICES[q['symbol']]:.2f}"})
+        if u.path == "/api/v3/time":
+            return self._send(200, {"serverTime": int(time.time() * 1000)})
+        if u.path == "/api/v3/exchangeInfo":
+            sym = q.get("symbol")
+            if sym not in PRICES:
+                return self._send(400, {"code": -1121, "msg": "Invalid symbol."})
+            step = "0.00001000" if sym == "BTCUSDT" else "0.00010000"
+            return self._send(200, {"symbols": [{"symbol": sym, "status": "TRADING", "filters": [
+                {"filterType": "LOT_SIZE", "minQty": step, "maxQty": "9000.00000000", "stepSize": step},
+                {"filterType": "NOTIONAL", "minNotional": "5.00000000"}]}]})
+        if u.path == "/api/v3/order":                      # signed lookup by client order id
+            qs, sig = u.query.rsplit("&signature=", 1) if "&signature=" in u.query else (u.query, "")
+            good = hmac.new(SECRET, qs.encode(), hashlib.sha256).hexdigest()
+            if not KEY or self.headers.get("X-MBX-APIKEY") != KEY or not hmac.compare_digest(sig, good):
+                return self._send(401, {"code": -2015, "msg": "Invalid API-key, IP, or permissions for action."})
+            with LOCK:
+                hit = [o for o in STATE["orders"] if o["clientOrderId"] == q.get("origClientOrderId")]
+            return self._send(200, hit[0]) if hit else self._send(400, {"code": -2013, "msg": "Order does not exist."})
         if u.path == "/mock/orders":
             with LOCK:
                 return self._send(200, STATE["orders"])

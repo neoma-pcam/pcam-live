@@ -11,7 +11,8 @@ for that. Every decision is one row of a SHA-256 hash chain (verify_audit.py) th
 Secrets come only from the environment, never from config, never printed:
   EXG_AGENT_TOKEN            bearer token the agent must present (it can only submit intents)
   EXG_EXCHANGE_API_KEY/SECRET testnet or mock exchange credentials (real-money hosts are refused)
-  EXG_PCAM_API_KEY  or  EXG_PCAM_KEY_FILE (a .env file; first entry of NEOMA_DIRECT_API_KEYS)"""
+  EXG_PCAM_API_KEY  or  EXG_PCAM_KEY_FILE (a .env file; first entry of NEOMA_DIRECT_API_KEYS)
+  --env-file <file> loads EXG_* lines from a local secrets file into the environment first."""
 import argparse, csv, hashlib, hmac, json, math, os, re, sys, threading, time, urllib.error, urllib.request
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -19,7 +20,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from ed25519 import verify as ed25519_verify  # noqa: E402
-from exchange_adapter import BinanceSpotAdapter, ExchangeError  # noqa: E402
+from decimal import Decimal  # noqa: E402
+from exchange_adapter import BinanceSpotAdapter, ExchangeError, NotPlaced, Uncertain, fmt_qty  # noqa: E402
 
 COLS = ["n", "t_utc", "event", "agent_id", "client_order_id", "symbol", "side", "qty", "price", "notional_usdt",
         "verdict", "reason", "http", "measured_us", "entropy_ent", "hardware_seal_id", "seal_unix_ns",
@@ -136,6 +138,10 @@ class Gateway:
             raise SystemExit("EXG_AGENT_TOKEN missing or shorter than 16 characters")
         self.ex = BinanceSpotAdapter(cfg["exchange_base_url"], os.environ.get("EXG_EXCHANGE_API_KEY", ""),
                                      os.environ.get("EXG_EXCHANGE_API_SECRET", ""))
+        try:
+            self.ex.sync_time()
+        except ExchangeError:
+            pass                                              # orders will fail closed if the exchange is down
         self._pcam_key = read_pcam_key()
         self.il = Interlock(cfg["pcam_pubkey"], cfg["pcam_domain"], cfg["max_seal_age_s"])
         self.chain = AuditChain(os.path.join(self.state_dir, "audit_chain.csv"))
@@ -145,7 +151,7 @@ class Gateway:
         for r in self.chain.rows:                                   # restore state from the verified chain
             if r["client_order_id"]:
                 self.seen.add(r["client_order_id"])
-            if r["event"] == "ORDER" and r["verdict"] == "FILLED":
+            if r["event"] == "ORDER" and r["verdict"] in ("FILLED", "ORDER_UNCERTAIN"):
                 day = r["t_utc"][:10]; self.daily[day] = self.daily.get(day, 0.0) + float(r["notional_usdt"] or 0)
             if r["verdict"] == "APPROVED" and r["seal_unix_ns"]:
                 self.il.last_ns = max(self.il.last_ns, int(r["seal_unix_ns"]))
@@ -243,11 +249,18 @@ class Gateway:
             if sym not in self.cfg["allowed_symbols"]:
                 return done(422, "REJECTED", f"symbol not allowed (allowed: {','.join(self.cfg['allowed_symbols'])})")
             try:
-                price = self.ex.price(sym)
+                price, flt = self.ex.price(sym), self.ex.filters(sym)
             except ExchangeError as e:
-                return done(502, "EXCHANGE_ERROR", f"price unavailable: {e}")
+                return done(502, "EXCHANGE_ERROR", f"price/rules unavailable: {e}")
+            q = Decimal(str(qty))
             notional = qty * price
             base.update(price=f"{price:.2f}", notional_usdt=f"{notional:.4f}")
+            if flt["step"] > 0 and q % flt["step"] != 0:
+                return done(422, "REJECTED", f"qty {q} is not a multiple of the exchange step {flt['step'].normalize()}")
+            if q < flt["min_qty"]:
+                return done(422, "REJECTED", f"qty {q} below exchange minimum {flt['min_qty'].normalize()}")
+            if Decimal(str(notional)) < flt["min_notional"]:
+                return done(422, "REJECTED", f"order {notional:.2f} USDT below exchange minimum {flt['min_notional'].normalize()} USDT")
             if notional > self.cfg["max_order_usdt"]:
                 return done(422, "REJECTED", f"order {notional:.2f} USDT > max {self.cfg['max_order_usdt']} USDT")
             if self.today_used() + notional > self.cfg["daily_limit_usdt"]:
@@ -266,15 +279,26 @@ class Gateway:
                 self.chain.append(event=f"PCAM_CHECK_{k}", verdict="APPROVED", reason=f"signed live measurement {label}",
                                   http=http, evidence_sha256=sha(body), **{**base, **mf})
             try:
-                f = self.ex.market_order(sym, side, qty, coid)
+                f = self.ex.market_order(sym, side, fmt_qty(q, flt["step"]), coid)
+            except NotPlaced as e:
+                return done(502, "EXCHANGE_ERROR", f"order not placed: {e}", event="ORDER")
             except ExchangeError as e:
-                return done(502, "EXCHANGE_ERROR", f"order not confirmed: {e}", event="ORDER")
+                return done(502, "EXCHANGE_ERROR", f"exchange refused the order: {e}", event="ORDER")
+            except Uncertain as e:
+                day = time.strftime("%Y-%m-%d", time.gmtime())
+                self.daily[day] = self.daily.get(day, 0.0) + notional        # counted as if filled (conservative)
+                r = done(502, "ORDER_UNCERTAIN", f"{e}; counted against the daily limit; SAFE_STOP latched", event="ORDER")
+                self.latch("order state unknown after a lost exchange reply - operator must reconcile", base)
+                return r
+            if f["executed_qty"] <= 0:
+                return done(502, "EXCHANGE_ERROR", f"order {f['exchange_order_id']} not executed (status {f['status']})", event="ORDER")
             day = time.strftime("%Y-%m-%d", time.gmtime())
             self.daily[day] = self.daily.get(day, 0.0) + f["quote_qty"]
             fill = {"exchange_order_id": f["exchange_order_id"], "status": f["status"], "executed_qty": f["executed_qty"],
                     "avg_price": round(f["avg_price"], 2), "quote_qty_usdt": round(f["quote_qty"], 4)}
             base.update(price=f"{f['avg_price']:.2f}", notional_usdt=f"{f['quote_qty']:.4f}")
-            return done(200, "FILLED", f"exchange order {f['exchange_order_id']} {f['status']}; reason: {why[:120]}",
+            how = " (reply lost; confirmed by order lookup)" if f["reconciled"] else ""
+            return done(200, "FILLED", f"exchange order {f['exchange_order_id']} {f['status']}{how}; reason: {why[:120]}",
                         event="ORDER", evidence_sha256=sha(f["raw"]), fill=fill)
 
     def unauth(self, path):
@@ -327,7 +351,12 @@ def make_handler(gw):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
-    cfg = json.load(open(ap.parse_args().config, encoding="utf-8"))
+    ap.add_argument("--env-file", help="local secrets file with EXG_* lines (values are never printed)")
+    a = ap.parse_args()
+    if a.env_file:
+        import envfile
+        print("secrets loaded:", ",".join(envfile.load(a.env_file)) or "none", flush=True)
+    cfg = json.load(open(a.config, encoding="utf-8"))
     if cfg.get("bind", "127.0.0.1") != "127.0.0.1":
         raise SystemExit("prototype binds 127.0.0.1 only")
     gw = Gateway(cfg)
