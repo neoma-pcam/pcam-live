@@ -31,6 +31,7 @@
 | **OpenAPI specs** | [`openapi.json`](openapi.json) (served at `/openapi.json`) · [`openapi-bio.json`](openapi-bio.json) (served at `/bio/openapi.json`) |
 | **Live hardware telemetry (public, no key)** | `GET https://api.neoma-pcam.com/v1/telemetry` |
 | **Domain index** | [§3 API Domains](#3-api-domains-38-live-hil-endpoints) · [NASA B0005 benchmark](#nasa-b0005-live-benchmark-168-discharge-cycles) |
+| **AI Governance Proof Suite (S1–S4 PASS)** | [Report](https://neoma-pcam.github.io/pcam-live/experiments/pcam_ai_governance_demo/governance_proof_report.html) · anchor head `97c4c7b8…` · [verify it yourself](#ai-governance-proof-suite-s1s4-pass) |
 | **Language models (LLM)** | [LLM grounding and MCP](#language-model-llm-grounding) · MCP endpoint `POST https://api.neoma-pcam.com/mcp` |
 
 ### Language-Model (LLM) Grounding
@@ -103,6 +104,16 @@ All 168 discharge cycles of the unmodified NASA Ames PCoE cell **B0005** (`B0005
 **Scope of this benchmark:** it verifies end-to-end connectivity, authentication, routing and latency of live hardware measurements. The endpoint does **not** return SOH or RUL predictions, and the outputs do not track the NASA degradation trend (all |r| < 0.07); the spread in `v_out` and settling time comes from the hardware and its drive levels, not from the battery data. No prediction accuracy is claimed.
 
 > **Historical note:** an earlier run on 2026-11-25 ([`benchmarks/nasa_b0005_public_run.csv`](benchmarks/nasa_b0005_public_run.csv), kept unchanged) used an earlier board (response UID `3c0051000c51343434393332`): 168 / 168 `HTTP 200`, median round trip 142 ms, `v_out` 0 – 4.8 mV, SOH correlation |r| < 0.02. That board's receive-path detector diode (D6) was later found damaged and the board was retired, so those readings may not reflect a healthy receive path.
+
+### AI Governance Proof Suite (S1–S4 PASS)
+
+Reproducible test of a fail-closed approval interlock for an autonomous trading agent (paper orders only), run on 2026-12-30 against the live gateway route `/v1/governance/audit-gate`: S1 live signed approval 10/10, S2 fail-closed 0/13 bypasses, S3 forged / stale / replayed / attacker-key seals 6/6 rejected, S4 deleted or edited audit rows located by an independent verifier. Report: [`governance_proof_report.html`](https://neoma-pcam.github.io/pcam-live/experiments/pcam_ai_governance_demo/governance_proof_report.html) ([Markdown](experiments/pcam_ai_governance_demo/governance_proof_report.md)), including its scope and limits. Anchored final hash of [`audit_chain.csv`](experiments/pcam_ai_governance_demo/audit_chain.csv) (34 rows): `97c4c7b86f8f71947b9aef621e6eba98a0169a0ce36ab3d28100f2b4bed81d0d`.
+
+Verify independently (Python 3 standard library only; the public key is fetched from the public telemetry endpoint), from `experiments/pcam_ai_governance_demo/`:
+
+```bash
+curl -s https://api.neoma-pcam.com/v1/telemetry | python3 -c "import sys,json;print(json.load(sys.stdin)['signing_public_key_ed25519'])" | xargs -I{} python3 verify_audit.py audit_chain.csv --pubkey {} --expect-head 97c4c7b86f8f71947b9aef621e6eba98a0169a0ce36ab3d28100f2b4bed81d0d
+```
 
 ---
 
