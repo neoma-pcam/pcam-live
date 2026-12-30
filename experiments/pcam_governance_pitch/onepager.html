@@ -40,12 +40,13 @@ code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 7.5pt;
 <h2>What we offer — a pure server interface</h2>
 <p style="margin:0 0 1mm 0">We do <b>not</b> sell hardware. Our analog P-CAM boards stay in our own server enclave; you integrate one API.</p>
 <div class="flow">AI agent ─intent─▶ Execution Gateway ─▶ exchange
+  · limits: allow-list, per order, per day, rate
   · live board check before the order
     and again right before the fill
   · Ed25519 seal, ≤5 s fresh, newer than last
   · any failure → BLOCKED + SAFE_STOP latch
   · hash-chained audit + hourly RFC 3161 anchor</div>
-<p style="margin:0">In the PoC the gateway holds the exchange keys, so an agent has no order path that skips the interlock.</p>
+<p style="margin:0"><b>Verified on Binance Spot Testnet</b> (41/41 PASS, 17/17 fills matched, 0/21 blocked or rejected orders reached the exchange, F1–F3 timeout / lost-reply reconciliation): the agent sends intents only and the gateway alone holds the exchange keys.</p>
 
 <h2>Why an analog board, not a software heartbeat</h2>
 <ul>
@@ -55,7 +56,7 @@ code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 7.5pt;
 <li>We do <b>not</b> claim the analog board predicts market risk; trading decisions stay with your strategy.</li>
 </ul>
 <h2>Verify it yourself — one line, Python stdlib</h2>
-<p style="margin:0 0 .8mm 0">Public key from the public endpoint <code>/v1/telemetry</code>; chain heads: S1–S4 <code>97c4c7b8…bed81d0d</code>, S2-P <code>0c9ca77d…2a863b</code>.</p>
+<p style="margin:0 0 .8mm 0">Public key from the public endpoint <code>/v1/telemetry</code>; chain heads: S1–S4 <code>97c4c7b8…bed81d0d</code>, S2-P <code>0c9ca77d…2a863b</code>, Testnet <code>e09de3d9…fb236c</code>.</p>
 <div class="flow" style="white-space:pre-wrap;word-break:break-all">python verify_audit.py audit_chain.csv --pubkey &lt;key&gt; --expect-head 97c4c7b86f8f71947b9aef621e6eba98a0169a0ce36ab3d28100f2b4bed81d0d</div>
 <p style="margin:0">Live RFC 3161 anchoring (freetsa.org) of the paper-trading chain every hour since 2026-12-30; checked with <code>openssl ts -verify</code>.</p>
 
@@ -70,6 +71,7 @@ code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 7.5pt;
 <tr><td><b>S2-P Real cable pull</b></td><td>cable pulled by hand → HTTP 503 caught <b>1.01 s</b> after the last good check; 8 forced orders while out + 3 after re-plug (latch still set); resumed only after operator reset</td><td class="r">11/11 blocked</td></tr>
 <tr><td>S3 Spoofing / replay</td><td>bit-flipped signature, edited value, attacker key, 6 s stale seal, replay, unsigned “approval”</td><td class="r">6/6 rejected</td></tr>
 <tr><td>S4 Tamper evidence</td><td>loss row deleted, one price digit changed, signed value edited and chain recomputed, full rewrite</td><td class="r">5/5 detected*</td></tr>
+<tr><td><b>Gateway on Testnet</b></td><td>live board + Binance Spot Testnet: limits, board faults, gateway restart, exchange refusal, reply lost after fill / request lost / both lost; every order id looked up at the exchange</td><td class="r">41/41 PASS</td></tr>
 </table>
 <p style="margin:1mm 0 0 0;font-size:7.6pt">0 approvals out of 30 injected failures and attacks. *The full-rewrite case is detected only against an anchored head — which is why anchoring runs hourly.</p>
 
@@ -79,7 +81,7 @@ code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 7.5pt;
 <li>Today the signing key is a file on our gateway host, not a secure element (roadmap).</li>
 <li>The interlock protects orders that go through the gateway; keep exchange keys behind it.</li>
 <li>Anchors make a rewritten history detectable, not impossible.</li>
-<li>Results above are from one run on one board; paper orders only.</li>
+<li>Results above are from one run each on one board; paper and testnet orders only — testnet prices and liquidity differ from live markets.</li>
 </ul></div>
 
 <h2>Pricing</h2>
@@ -90,10 +92,10 @@ code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 7.5pt;
 </div>
 </div>
 
-<div class="cta"><b>1-week PoC on your paper-trading setup:</b> we connect your agent to the Execution Gateway, you pull the cable and watch every order stop, and your auditor verifies the full log with one command.</div>
+<div class="cta"><b>1-week PoC on your paper-trading or testnet setup:</b> we connect your agent to the Execution Gateway, you pull the cable and watch every order stop, and your auditor verifies the full log with one command.</div>
 
 <div class="foot">
-<span>Full report: neoma-pcam.github.io/pcam-live/experiments/pcam_ai_governance_demo/governance_proof_report.html<br>Code &amp; verifier: github.com/neoma-pcam/pcam-live</span>
+<span>Reports: neoma-pcam.github.io/pcam-live/experiments/ + pcam_ai_governance_demo/governance_proof_report.html<br>+ pcam_execution_gateway/exec_gateway_testnet_report.html · Code &amp; verifiers: github.com/neoma-pcam/pcam-live</span>
 <span style="text-align:right">contact@neoma-pcam.com<br>AWS Marketplace: NEOMA P-CAM (prod-3co2hw6gj4e6c)</span>
 </div>
 </body></html>
