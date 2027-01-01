@@ -5,6 +5,7 @@
 [![neoma-pcam/pcam-live MCP server](https://glama.ai/mcp/servers/neoma-pcam/pcam-live/badges/score.svg)](https://glama.ai/mcp/servers/neoma-pcam/pcam-live)
 [![AWS Marketplace — Public](https://img.shields.io/badge/AWS_Marketplace-Public-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/marketplace/pp?sku=1jf9a5uzkidll54e6e0650xaf)
 [![NEOMA P-CAM Physical AI MCP server](https://mcprush.com/badge/neoma-p-cam-analog-hil-cluster-mcp/card.svg)](https://mcprush.com/to/neoma-p-cam-analog-hil-cluster-mcp?ref=badge)
+[![NEOMA P-CAM Physical AI MCP on mcprush](https://mcprush.com/badge/neoma-p-cam-analog-hil-cluster-mcp/score.svg)](https://mcprush.com/to/neoma-p-cam-analog-hil-cluster-mcp?ref=badge)
 [![Live Console (Physical 16D)](https://img.shields.io/badge/Live_Console_(Physical_16D)-10b981?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/)
 [![Bio-Life Science (22D)](https://img.shields.io/badge/Bio--Life_Science_(22D_·_38_Total)-06b6d4?style=for-the-badge)](https://neoma-pcam.github.io/pcam-live/bio.html)
 [![Physical Swagger Docs](https://img.shields.io/badge/Physical_Swagger_(16D)-3b82f6?style=for-the-badge)](https://api.neoma-pcam.com/docs)
